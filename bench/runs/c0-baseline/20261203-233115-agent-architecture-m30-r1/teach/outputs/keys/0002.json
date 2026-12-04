@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 3000,
+      "tolerance": 0,
+      "rationale": "Input is 3,000 + 21,000 + 5,000 = 29,000 tokens, and the reply shares the window: 32,000 - 29,000 = 3,000."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "A new call knows only its training and its input; last week's preference is in neither unless the program saved it and loaded it back. Options a and b assume memory is automatic.",
+      "distractors": {"a": "M3", "b": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": 3740,
+      "tolerance": 0,
+      "rationale": "Call 1 input is 1,500 + 100 = 1,600. Call 2 input is 1,600 + 40 + 500 = 2,140. Total 3,740. An answer of 2,140 counts only the final context, not each time it was sent."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "After compaction the model receives the summary, not the removed history; a detail left out and not saved elsewhere is not in its input. Option a assumes the model remembers earlier calls.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "Search the manuals for the passages about changing the vinyl cutter blade and add only those to the model's context.",
+      "accepted": [
+        "Use retrieval to find the relevant chunks and put them in the context.",
+        "Retrieve the relevant section of the vinyl cutter manual and include it in the model's input."
+      ],
+      "rationale": "Full credit needs both parts: find the relevant part (search or retrieval, including a search tool the agent calls) and put only that into the model's input. Naming only one part is partial. Putting all the manuals in, or relying on the model's training or memory, is wrong."
+    }
+  ]
+}

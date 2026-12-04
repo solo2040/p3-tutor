@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; background: var(--bg); color: var(--text); font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; } body { font-size: 11pt; padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+  <h2>Sizes</h2>
+  <ul>
+    <li>English text: 1 token is about 4 characters; 100 tokens about 75 words (estimate).</li>
+    <li>In the window: system prompt, tool definitions, messages, tool results, documents, and the reply.</li>
+    <li>Billed input for a task = the sum of every call's input, not just the last one.</li>
+    <li>Prompt caching changes price, not the space used.</li>
+  </ul>
+  <h2>Where information lives</h2>
+  <table>
+    <tr><th>Kind</th><th>Lasts</th><th>Use for</th></tr>
+    <tr><td>Message history (short-term)</td><td>One session, resent by the program</td><td>Requests, tool results, decisions</td></tr>
+    <tr><td>Notes (long-term)</td><td>Across sessions, once loaded back</td><td>Preferences, unfinished work</td></tr>
+    <tr><td>Official records, calendar</td><td>Owned by that system</td><td>Training status, bookings: look up live</td></tr>
+    <tr><td>Retrieval over manuals</td><td>Stored outside, fetched on demand</td><td>The few relevant chunks</td></tr>
+  </table>
+  <h2>When context gets crowded</h2>
+  <ul>
+    <li><strong>Clear tool results:</strong> drop bulky, already-used output.</li>
+    <li><strong>Compact:</strong> summarize and restart; keep decisions and open problems.</li>
+    <li><strong>Take notes:</strong> save what must survive outside the window.</li>
+  </ul>
+  <h2>Retrieval checks</h2>
+  <ul>
+    <li>Keyword search for codes and part numbers; embeddings for meaning; or both.</li>
+    <li>Keep machine name, section and page with each chunk.</li>
+    <li>When an answer is wrong, check which chunks came back first.</li>
+  </ul>
+  <p>Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">contextual retrieval</a>, <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">counting tokens</a>.</p>
+</body>
+</html>

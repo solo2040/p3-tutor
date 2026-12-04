@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--rule:#e4dfd4;--accent:#9a4517}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--rule:#36332e;--accent:#eaa77a}}
+body{max-width:40rem;margin:0 auto;padding:2rem 1.25rem;background:var(--bg);color:var(--text);font-family:Charter,Cambria,Georgia,serif;line-height:1.5}
+h2{color:var(--accent);font-size:1.15rem}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:.35rem .5rem}
+a{color:var(--accent)}
+@media print{:root{--bg:#fff;--text:#000;--rule:#ccc;--accent:#000}body{padding:0;font-size:11pt}}
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<h2>Core rule</h2>
+<p>The model works from its training plus this call's context. Your program decides what is in it.</p>
+<h2>What fills the window</h2>
+<p>System prompt, tool definitions, messages, tool requests and results, retrieved passages, and the reply.</p>
+<h2>Where to keep things</h2>
+<table>
+<tr><th>Information</th><th>Place</th></tr>
+<tr><td>This chat's turns</td><td>Session history (short-term)</td></tr>
+<tr><td>Useful facts for next visit</td><td>Notes per student, dated (long-term)</td></tr>
+<tr><td>Training status</td><td>Official record, read by tool</td></tr>
+<tr><td>Availability</td><td>Calendar, checked live</td></tr>
+<tr><td>Manual content</td><td>Searchable chunks with machine, heading, page</td></tr>
+</table>
+<h2>When history gets long</h2>
+<p>Clear old tool results, trim stale messages, or compact into a summary that keeps decisions, what was tried and what is open.</p>
+<h2>Retrieval</h2>
+<p>Chunk, index, search, add the best few. Keyword search for exact codes; embeddings for similar meaning; combine if needed. A small knowledge base may fit in the prompt whole: compare cost.</p>
+<h2>Cost estimate</h2>
+<p>Add up the input of <em>every</em> call, then multiply by the price per token. Add output separately.</p>
+<p>From <a href="../lessons/0001-context-and-memory.html">the lesson</a>.</p>
+</body>
+</html>

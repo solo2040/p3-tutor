@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model directs the process: it decides the next step from what has come back. In the other three designs the code fixes the order of steps, even though a model is called and, in some, tools or checks are involved.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "workflow.", "a workflow.", "it is a workflow", "fixed workflow", "a fixed workflow"],
+      "rationale": "This is routing, a workflow pattern: the model picks a label, but the code defines every path and what happens next. Answering agent shows the idea that any choice by the model makes the system an agent (M8)."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The reminder job has the same known steps every time, so a fixed path is predictable and cheaper. In the other jobs the number and choice of steps depend on what turns up along the way, which suits an agent."
+    },
+    {
+      "id": "q4",
+      "answer": 6,
+      "tolerance": 0,
+      "rationale": "The agent uses 5 - 2 = 3 extra calls per question, so 3 x 200 = 600 extra calls, which at 1 cent each is 6 dollars. An answer of 600 is in cents; 10 is the agent's whole cost, not the difference."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "An agent pays off when the steps cannot be set in advance because each depends on earlier results. More traffic (a) raises the cost of extra calls, a fixed layout (d) calls for no run-time choice of steps, and a more capable model (c) does not change whether the steps are predictable.",
+      "distractors": {"c": "M9"}
+    },
+    {
+      "id": "q6",
+      "answer": "the program code",
+      "accepted": ["code", "the code", "program code", "the program", "program", "a fixed workflow", "fixed workflow", "a workflow", "workflow", "the workflow", "a fixed workflow in code", "a fixed workflow in the program code"],
+      "rationale": "Only a path fixed in code, where the booking step is reached after the check passes, guarantees the order. Relying on the model, or on stronger or longer instructions to it, leaves the model owning the control flow, so the check can still be skipped."
+    }
+  ]
+}

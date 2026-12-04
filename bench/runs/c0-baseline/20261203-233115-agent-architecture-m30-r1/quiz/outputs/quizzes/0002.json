@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Four designs for your makerspace assistant answer a question from the machine manuals. Which one is a workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "The model reads each question, then picks tools until it can answer"},
+        {"id": "b", "text": "The code always searches the manuals, then asks the model to answer"},
+        {"id": "c", "text": "The model has one search tool and chooses when to stop searching"},
+        {"id": "d", "text": "The model plans its own steps, then revises them after each result"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your program asks the model to label each message as 'booking' or 'manual question'. An if statement in your code then runs a fixed series of steps for that label. Nothing else is left to the model's choice. What is this design, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model's label decides which steps run next"},
+        {"id": "b", "text": "An agent, because the program calls a model and then uses tools"},
+        {"id": "c", "text": "A workflow, because the code defines every possible path in advance"},
+        {"id": "d", "text": "A workflow, because the model's output has no effect on the path"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "For the same questions, a fixed workflow makes exactly 2 model calls per question, while an agent averages 5 model calls per question. Assume every call costs 0.4 cents and there are 600 questions a month. How many dollars per month does the workflow save compared with the agent? Give your answer to the nearest cent.",
+      "unit": "dollars"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these jobs is the best fit for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Compiling a usage report from the same three records every Friday"},
+        {"id": "b", "text": "Diagnosing a print fault where each finding decides the next check"},
+        {"id": "c", "text": "Guiding an unusual student project whose steps nobody can predict beforehand"},
+        {"id": "d", "text": "Chasing a strange software bug through whatever leads happen to appear"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student's training record must be checked before every laser cutter booking. A teammate proposes an agent whose prompt says 'Always check training before booking.' In one sentence, why is it safer to have a fixed workflow do the booking?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your code always runs three stages in order: read the question, research it, write the reply. Inside the research stage only, the model repeatedly chooses what to search for next and when it has found enough. Who owns the control flow inside the research stage: the code or the model?"
+    }
+  ]
+}

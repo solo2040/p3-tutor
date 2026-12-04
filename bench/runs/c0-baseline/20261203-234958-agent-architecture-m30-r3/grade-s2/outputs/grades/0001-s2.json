@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: what makes it an agent is the loop, where the model picks an action, it gets run, and the result comes back. A longer prompt or a bigger model can improve a single call, but neither one creates that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model outputs only a request, such as 'call check_calendar with the laser cutter and tomorrow's date'. The program around the model reads that request and does the actual lookup. Hold on to this idea, because it is the one to apply in q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Letting it run longer won't help: it keeps making the same edit and getting the same failure, so more steps mostly add cost. It is tempting to think an agent will get there eventually, but nothing guarantees that. The answer is b, a step limit: for example, the program stops after a set number of model calls and reports what was tried, so a person can step in."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, and so is the order: three tool requests, then a fourth call for the answer. The reason is off: the model does not run any tool, not even one per call. In each of the first three calls it only writes a request; the program runs the tool and sends the result back in the next call, just as you described in your q2 choice and your q5 answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both halves: the result goes back to the model as input, and the reason is so it can decide what to do next. Your group chat picture works well. The program is what posts the reply and then calls the model again to take its turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does help, but it is only part of what the model gets. The program gives it a description of each tool: its name, what it does, and its parameters (the inputs it needs, such as machine and date). A name alone can mislead: 'check_calendar' doesn't say whether it covers machine bookings or class dates, so write that in the description."
+    }
+  ],
+  "summary": "You have the shape of the loop: the model asks for a tool, and the result goes back to it so it can choose the next step. The main thing to fix is who runs the tool: always the program, never the model. Also remember that a loop needs a way to stop it, such as a step limit, and that the model chooses tools from their full descriptions, not just their names. Next step: for 'Is the laser cutter free Friday?', write out each step of the loop and label it 'model' or 'program'."
+}

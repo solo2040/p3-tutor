@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 21869,
+  "stop_reason": "end_turn",
+  "session_id": "ec31cc5a-3ed6-4817-a9a6-969f23e6541e",
+  "total_cost_usd": 0.1526893,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 28040,
+    "cache_read_input_tokens": 123233,
+    "output_tokens": 2819,
+    "output_tokens_details": {
+      "thinking_tokens": 1234
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28040,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 497,
+        "cache_read_input_tokens": 41840,
+        "cache_creation_input_tokens": 1394,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1394
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2819,
+      "cacheReadInputTokens": 123233,
+      "cacheCreationInputTokens": 28040,
+      "webSearchRequests": 0,
+      "costUSD": 0.1526893,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28040,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture your sink is leaking, and you phone a friend who knows plumbing. Your friend can't see your kitchen or touch anything. All they can do is talk.\n\nYou say, \"There's water under the sink.\" Your friend says, \"Put a dry paper towel around the lower joint and tell me if it gets wet.\" **You** do it and report back: \"It's soaked.\" Now your friend knows something new and picks the next step: \"Try hand-tightening that nut.\"\n\nYour friend is the **model**, the AI that reads text and writes text. You are the **program**, the ordinary software around it. The things you can do (look, test, tighten) are the **tools**.\n\nA **tool call** is your friend asking you to do one of those things, with the details: *which* action, on *what*. Asking isn't doing. Nothing happens to the sink until you act, and your friend learns the outcome only if you tell them.\n\nHow does your friend know what to ask for? At the start you tell them what you have: \"I've got a wrench, a flashlight and paper towels.\" The model likewise gets a list of tools, each with a name and a short description of what it does and what details it needs.\n\nWhere the analogy breaks: your friend remembers the whole phone call. A model keeps nothing between calls, so the program has to send the conversation so far every time.\n\nTry it for your makerspace: in plain words, how would you describe a \"book equipment\" tool to that friend on the phone? Say what it does and what they must tell you to use it.\n\nAlso, your two attempts at quiz 0001 are still ungraded. I can grade them whenever you like.",
+  "ttft_ms": 987,
+  "type": "result",
+  "duration_ms": 22166,
+  "uuid": "1329a5e1-7d8f-4788-bd04-bbf70c56e0c9",
+  "ttft_stream_ms": 583,
+  "time_to_request_ms": 167,
+  "first_content_frame_ms": 583,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2819,
+      "cacheReadInputTokens": 123233,
+      "cacheCreationInputTokens": 28040,
+      "webSearchRequests": 0,
+      "costUSD": 0.1526893,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28040,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-27T18:34:13.920Z",
+  "written_at": "2026-12-03T23:49:38.513Z"
+}

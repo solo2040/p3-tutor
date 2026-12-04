@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: what makes it an agent is the loop, where the model picks an action, it gets run, and the result comes back. A longer prompt or a bigger model changes what a single call can do, but doesn't create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model can't open the booking system: it only takes text in and writes text out. Here it writes a request such as 'call check_calendar with the laser cutter and tomorrow's date' (answer c). Your program reads that request, runs the function, and sends the calendar entries back to the model."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: a step limit ends a loop that has stopped making progress and reports back so a person can step in. More room or a firmer prompt wouldn't guarantee that it ever stops."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1, because the model doesn't run tools itself. Call 1 asks for check_calendar, call 2 asks for search_manuals, call 3 asks for check_training_record, and call 4 writes the final answer. Between calls, your program runs the requested tool and passes the result back."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You got what happens: the program sends the result back to the model. The question also asked why, and that part is missing: the model is called again with the result in its input, so it can decide its next step or write the final answer. For example, once it sees that the cutter is booked, it can tell the student."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets each tool's name and description and picks the one that fits. The second is wrong: the model doesn't remember on its own what it picked in earlier sessions. It only knows its training and the text it is given now, so any history has to be saved by your program and put back into its input."
+    }
+  ],
+  "summary": "You have the shape of the loop, why it needs a step limit, and how tool descriptions guide the model's choice. The main thing to fix is who does what: the model only writes text, including requests for tools, and your program runs them. Also, the model doesn't remember earlier sessions by itself. Next step: on paper, trace the laser cutter request from question 4, labelling every line 'model' or 'program' and numbering each model call."
+}

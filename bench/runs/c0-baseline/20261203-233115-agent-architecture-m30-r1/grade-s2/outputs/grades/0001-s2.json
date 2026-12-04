@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop is what makes it an agent. For your assistant, that means it can check the calendar, see what came back, and then decide what to do next. A longer prompt or a bigger model would only change what happens inside one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model only outputs a request, here the tool name check_calendar plus the arguments (the laser cutter and tomorrow's date). Your program is what actually runs the function. Hold on to this one, because your reason on q4 says something different."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Not this one: running longer is unlikely to help an agent that keeps making the same edit and getting the same failure, and each extra step costs you another model call. The answer is b, a step limit: for example, your program stops after a set number of steps and reports what was tried, so a person can take over. An agent needs a stopping condition that your program enforces, not just the hope that the model will finish."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right: three calls that each request a tool, plus one that writes the answer. The reason is wrong, because the model never runs a tool itself. In call 1 it only asks for check_calendar; your program runs it and sends the result back in call 2, and so on, just as you described in q2 and q5."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both parts: the result goes back to the model as input, and the reason is so it can decide what to do next (or write the final answer). Your group chat picture works well. Remember that it is your program that puts the 'reply' into the chat and calls the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but the model is given more: a tool description, meaning the text that says the tool's name, what it does and what inputs it takes. For example, check_calendar could be described as 'Shows when a machine is booked on a given date; needs machine and date.' A name alone can mislead (is check_training_record about the student or the machine?), so next time say the model chooses from the whole description."
+    }
+  ],
+  "summary": "You have the shape of the loop: what makes an agent, that the model requests a tool, and that the result goes back into the next call. The main thing to fix is who runs the tool: your program does, never the model (your q4 reason). Also remember that the program needs a stopping condition such as a step limit (q3), and that the model picks tools from their full descriptions, not just their names (q6). Next step: sketch the laser cutter request from q4 as a list of steps, label each one 'model' or 'program', and mark where the program would stop the loop if it ran too long."
+}

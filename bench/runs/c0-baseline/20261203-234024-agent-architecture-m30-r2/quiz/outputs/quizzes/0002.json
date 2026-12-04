@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace program asks a model to label each student question as \"booking\" or \"manual\". Code then runs the fixed steps written for that label: the booking steps call the calendar tool, and the manual steps search the manuals and ask the model to write a reply. Which description fits this system?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model picks which path runs"},
+        {"id": "b", "text": "A workflow, because the code fixes the possible paths"},
+        {"id": "c", "text": "An agent, because the program calls the model twice"},
+        {"id": "d", "text": "A workflow, because the program never calls any tools"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program gives a model a student's request and three tools. The model chooses a tool, reads the result, and then chooses what to do next, repeating until it writes a final answer. The program's code also stops the run after 10 steps. Is this system a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team can build one of these jobs as a fixed workflow, with its steps written in code ahead of time. Which job is best suited to that?",
+      "options": [
+        {"id": "a", "text": "Sending reminders: look up bookings, draft messages, send"},
+        {"id": "b", "text": "Diagnosing a failed print with many possible causes"},
+        {"id": "c", "text": "Fixing an unfamiliar bug spread across unknown files"},
+        {"id": "d", "text": "Helping a student whose project goals keep changing"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "You are comparing two designs for answering manual questions. In the workflow, code searches the manual and then calls the model once to write the answer. In a typical agent run, the model is called once to request a search, once to request a second search, and once to write the answer. Assume every model call costs 0.5 cents and searching is free. For 200 questions a day, how many more dollars per day does the agent design cost than the workflow?",
+      "unit": "dollars per day"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant must never book a machine for a student who has not been trained on it. Which design choice enforces this rule most reliably?",
+      "options": [
+        {"id": "a", "text": "Instruct the agent firmly to check training before booking"},
+        {"id": "b", "text": "Use a larger model that follows instructions more reliably"},
+        {"id": "c", "text": "Give the agent a step limit to stop runs"},
+        {"id": "d", "text": "Have code run the check before any booking happens"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Complete the sentence with a short phrase: \"A fixed workflow is usually a better choice than an agent when the steps a task needs can be ______.\""
+    }
+  ]
+}

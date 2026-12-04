@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; background: var(--bg); color: var(--text);
+           font-family: Charter, "Sitka Text", Cambria, Georgia, serif; line-height: 1.5; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>Chunk of text; about three quarters of an English word on average</td></tr>
+    <tr><td>Context window</td><td>All the text the model can use for a response, including the response; limited</td></tr>
+    <tr><td>Short-term memory</td><td>History of one conversation, sent again on each call</td></tr>
+    <tr><td>Long-term memory</td><td>Stored outside the model, loaded into later sessions</td></tr>
+    <tr><td>Compaction</td><td>Summarize a full history and continue from the summary</td></tr>
+    <tr><td>Tool result clearing</td><td>Drop old, bulky tool outputs</td></tr>
+    <tr><td>Retrieval (RAG)</td><td>Search documents and add the best chunks to the context</td></tr>
+    <tr><td>Keyword search (BM25)</td><td>Good for exact codes and technical terms</td></tr>
+    <tr><td>Embedding search</td><td>Good for similar meaning in different words</td></tr>
+  </table>
+  <h2>Where does a piece of information go?</h2>
+  <ol>
+    <li>Needed on nearly every call: keep it in the context.</li>
+    <li>Held by an official source or document: fetch it when needed.</li>
+    <li>New, useful next time, held nowhere else: save a dated note.</li>
+    <li>None of these: let it go.</li>
+  </ol>
+  <h2>Cost</h2>
+  <p>Total input tokens = the sum of every call's input, not just the last call's.</p>
+</body>
+</html>

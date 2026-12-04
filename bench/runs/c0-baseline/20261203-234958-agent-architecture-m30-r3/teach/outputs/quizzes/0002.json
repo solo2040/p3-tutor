@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they are building a drone frame. On Friday they start a new session. What has to have happened for the assistant to know about the frame?",
+      "options": [
+        {"id": "a", "text": "The model itself stored that fact inside it during Monday's chat"},
+        {"id": "b", "text": "The program saved that fact and added it to Friday's input"},
+        {"id": "c", "text": "The context window stayed open and kept everything from Monday's chat"},
+        {"id": "d", "text": "The student's account uses a model with a much larger window"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one run of your assistant the model is called 3 times. The first call's input is 800 tokens. Each later call's input is the previous call's input plus 500 new tokens. How many input tokens are sent in total across the 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A language model keeps nothing from one call to the next. In one sentence, how can it use, on the third call of a run, a tool result that came back after the first call?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks which belt has the part number HTD-3M-15. That exact string appears once in your large set of manuals. Which approach is most directly suited to finding that passage?",
+      "options": [
+        {"id": "a", "text": "Embedding search, ranking passages by similarity of meaning"},
+        {"id": "b", "text": "Asking the model to answer from training memory"},
+        {"id": "c", "text": "Sending only the first page of every manual"},
+        {"id": "d", "text": "Keyword search, matching the exact characters in passages"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which of these is the best thing to save in your assistant's long-term notes about a student, for use in later sessions?",
+      "options": [
+        {"id": "a", "text": "That the student prefers all measurements in metric units"},
+        {"id": "b", "text": "Whether the 3D printer is free at this moment"},
+        {"id": "c", "text": "The full text of every manual the student opened"},
+        {"id": "d", "text": "Every raw tool result from the student's last visit"}
+      ]
+    }
+  ]
+}

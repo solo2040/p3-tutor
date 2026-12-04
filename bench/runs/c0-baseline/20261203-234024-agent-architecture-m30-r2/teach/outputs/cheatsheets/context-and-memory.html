@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+    body { margin:0 auto; max-width:42rem; padding:2rem 1.25rem; background:var(--bg); color:var(--text); font-family:Charter, Cambria, Georgia, serif; line-height:1.5; }
+    h1, h2 { line-height:1.25; } h2 { font-size:1.15rem; margin-top:1.75rem; }
+    a { color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:0.95rem; }
+    th, td { text-align:left; vertical-align:top; padding:0.35rem 0.5rem; border-bottom:1px solid var(--rule); }
+    @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } body { font-size:11pt; padding:0; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Token</th><td>Unit of text a model reads and writes; the unit of size and cost</td></tr>
+    <tr><th>Context window</th><td>Limit on all the text the model can refer to on a call, answer included</td></tr>
+    <tr><th>Context rot</th><td>Recall gets worse as the context grows</td></tr>
+    <tr><th>Short-term memory</th><td>History within one conversation, kept by the program and sent again</td></tr>
+    <tr><th>Long-term memory</th><td>Saved across sessions; useful only once loaded into context</td></tr>
+    <tr><th>Retrieval</th><td>Fetch the relevant pieces of a large store when needed</td></tr>
+  </table>
+
+  <h2>Cost of one request</h2>
+  <p>Input for a call = fixed part + question + all earlier requests and results.<br>
+  Total input = the sum over every call, not just the last one.</p>
+
+  <h2>Shrinking a history</h2>
+  <table>
+    <tr><th>Trim</th><td>Drop old messages. Risk: early details vanish.</td></tr>
+    <tr><th>Clear tool results</th><td>Drop old raw output. Risk: must fetch again.</td></tr>
+    <tr><th>Compact</th><td>Summarize and restart. Risk: summary misses something.</td></tr>
+  </table>
+
+  <h2>Where does it go?</h2>
+  <table>
+    <tr><th>Needed on every call</th><td>System prompt, tool descriptions (keep short)</td></tr>
+    <tr><th>Said in this chat</th><td>Conversation history</td></tr>
+    <tr><th>Lasting and about this user</th><td>Saved note, loaded at the start</td></tr>
+    <tr><th>Changes, or has an official record</th><td>Live tool lookup</td></tr>
+    <tr><th>Large documents</th><td>Retrieval of a few chunks, with headings</td></tr>
+  </table>
+
+  <h2>Search</h2>
+  <p>Keyword: matches words; good for codes and names. Embedding: matches meaning; handles different wording.<br>
+  2-step RAG: program always searches first. Agentic RAG: model decides when to search.</p>
+</body>
+</html>

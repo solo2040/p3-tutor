@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A model's context window is 32,000 tokens and must hold the input and the reply together. A request has a system prompt and tool definitions of 3,000 tokens, a message history of 21,000 tokens and a retrieved manual section of 5,000 tokens. What is the most tokens the reply can use?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Last week a student told your assistant that they only want answers in Spanish. Today they start a new session. The program sends the model only the system prompt, the tool definitions and today's message, none of which mention this, and the model calls no tools. Will the model know about the preference?",
+      "options": [
+        {"id": "a", "text": "Yes, because the model learned it last week"},
+        {"id": "b", "text": "Yes, because the context window spans all sessions"},
+        {"id": "c", "text": "No, because the preference never reached its input"},
+        {"id": "d", "text": "No, because a model cannot follow language preferences"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The system prompt and tool definitions total 1,500 tokens and a student's question is 100 tokens. On the first model call, the model writes a 40-token tool request. The tool returns 500 tokens. On the second call, which resends everything so far, the model writes its answer. Nothing is removed or cached. How many input tokens are billed across both calls combined?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your program compacts a long conversation: it replaces the history with a summary. The summary leaves out the exact thickness a student measured early on, and it was not saved anywhere else. On the next call, what is true of that number?",
+      "options": [
+        {"id": "a", "text": "The model still recalls it from earlier calls"},
+        {"id": "b", "text": "The model cannot see it unless told again"},
+        {"id": "c", "text": "The summary lets the model rebuild it exactly"},
+        {"id": "d", "text": "The context window keeps a hidden backup copy"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your makerspace manuals total about 600,000 tokens, far more than your model's context window. A student asks how to change the blade on the vinyl cutter. In one or two sentences, what should the program do so the model can answer from the manual?"
+    }
+  ]
+}

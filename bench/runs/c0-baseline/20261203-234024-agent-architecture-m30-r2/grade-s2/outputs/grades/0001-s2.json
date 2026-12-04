@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is what makes it an agent: the model picks an action, it gets run, and the result comes back. A longer prompt or a bigger model changes what one call can do, but doesn't create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only writes a request, something like check_calendar(\"laser cutter\", \"tomorrow\"). The program around the model (the code your team writes) reads that request and does the actual booking lookup."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Not this one: the answer is b, a step limit that stops the loop and reports what happened. Running longer is tempting because retrying sometimes works, but here 40 steps have produced the same edit and the same failure, so there's no sign more will help. Like a vending machine that has rejected your bill 40 times, it's time to stop and get a person, especially when every extra step is another model call you pay for."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right, and so is the pattern of three tool requests followed by a fourth call that writes the answer. The wrong part is that the model runs a tool itself: it only outputs a request, and the program runs it, just as you chose in q2. For example, call 1 returns \"please run check_calendar\", your code runs it, and call 2 receives the result."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both halves: the result goes back in as input, and the reason is so the model can decide what to do next (or write its final answer). Your group chat picture works well, as long as you remember that the program is the one posting the tool's reply."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does help, but it's only part of what the model gets. The program also gives it a description of what each tool does and its parameters (the inputs it takes, such as machine and date). With tools named check_calendar and check_training_record, or a vaguer name like lookup, the description is what tells the model which one fits and how to use it."
+    }
+  ],
+  "summary": "You have the shape of the loop: what makes an agent, that the model asks for a tool with a request, and that the result goes back in for its next turn. Three things to tighten: the program, never the model, runs the tools (q4); a loop needs a limit that stops it (q3); and the model chooses tools from their full descriptions, not just their names (q6). Next step: write out the \"Is the laser cutter free tomorrow?\" request line by line, label each line \"model\" or \"program\", and add the rule that makes the program give up."
+}

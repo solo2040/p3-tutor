@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between sessions, so the program must have saved the fact outside the model and put it into the new session's input. Option a is the belief that memory happens automatically (M3).",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 3900,
+      "tolerance": 0,
+      "rationale": "The inputs are 800, 1,300 and 1,800 tokens, which sum to 3,900. An answer of 1,800 counts only the last call and misses that the history is sent again each time."
+    },
+    {
+      "id": "q3",
+      "answer": "The program keeps the result in the history and sends it again as part of the input to the third call.",
+      "accepted": [
+        "The program includes the earlier tool result in the input of every later call.",
+        "The result is still in the context because the program resends the conversation history."
+      ],
+      "rationale": "Full credit needs the idea that the earlier result is resent as part of the later call's input, normally by the program or a service holding the history. Saying the model remembers or stores it is wrong."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Keyword search matches the exact identifier. Embedding search ranks by meaning and can miss exact strings, and the model cannot be relied on to know this from training."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A stable preference that no other system holds is worth saving. Availability changes and should be looked up, manuals should be retrieved, and raw tool results are bulky and go stale."
+    }
+  ]
+}

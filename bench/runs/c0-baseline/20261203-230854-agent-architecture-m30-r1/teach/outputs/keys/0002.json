@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Calls are stateless, so the fact must be saved by the program and placed in today's context. Saving without loading (d) is not enough, and the model keeps nothing itself (a).",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 3060,
+      "tolerance": 0,
+      "rationale": "The second call resends everything: 2,000 + 100 + 60 + 900 = 3,060. An answer of 900 or 960 assumes the earlier input is remembered without being sent."
+    },
+    {
+      "id": "q3",
+      "answer": "Save the printer as a note or summary of earlier messages and include it in every call along with the recent messages.",
+      "accepted": [
+        "Keep a running summary of older messages that includes the printer and send it with the last four messages.",
+        "Store key facts such as the printer outside the history and add them to each call's context."
+      ],
+      "rationale": "Full credit: any way to keep the key fact in the context cheaply (note, summary or compaction, pinned fact, or retrieving the relevant earlier message). Sending the whole history again does not keep costs low, so it is partial. Expecting the model to remember it shows M3."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Keyword search matches the exact string. Embedding search captures meaning and can miss exact codes; training and chat history need not contain the passage."
+    },
+    {
+      "id": "q5",
+      "answer": "It costs fewer input tokens on every call, and a smaller context fits the window and keeps the model's accuracy and focus better.",
+      "accepted": [
+        "It is cheaper, and all the manuals may not fit in the context window.",
+        "It costs less per call, and the model answers less accurately when the context is very long."
+      ],
+      "rationale": "Full credit needs two distinct reasons among: lower cost (or faster), may exceed the window, accuracy and recall degrade with more context. One reason only is partial."
+    }
+  ]
+}

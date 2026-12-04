@@ -1,0 +1,162 @@
+{
+  "duration_api_ms": 29078,
+  "stop_reason": "end_turn",
+  "session_id": "271f38d4-7210-4c85-964e-6e2c2b94fba8",
+  "total_cost_usd": 0.1876441,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 31236,
+    "cache_read_input_tokens": 201014,
+    "output_tokens": 3074,
+    "output_tokens_details": {
+      "thinking_tokens": 994
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31236,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1096,
+        "cache_read_input_tokens": 44438,
+        "cache_creation_input_tokens": 1992,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1992
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3074,
+      "cacheReadInputTokens": 201014,
+      "cacheCreationInputTokens": 31236,
+      "webSearchRequests": 0,
+      "costUSD": 0.1758134,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 994,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31236,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13312,
+      "outputTokens": 999,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118307,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 351,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_0132QSL2LRp2gikQAghAHJGC",
+      "tool_input": {
+        "command": "cd \"C:/Users/jack8/AppData/Local/Temp/p3-0ei9ddq2\"; ls -R . | grep -v '^./.claude'; for f in FORMATS.md MISSION.md PREFERENCES.md NOTES.md learning-records/* .claude/skills/teach/references/TUTORING.md .claude/skills/teach/references/LEARNING-RECORD-FORMAT.md; do echo \"=== $f\"; cat \"$f\"; done",
+        "description": "List workspace and read learner files and guides"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I'm checking that my correction won't give away anything on your ungraded quiz, then I'll send the answer.Not quite, Riley: a language model doesn't remember earlier conversations on its own. Your assistant will only \"remember\" what you build it to save and give back to the model.\n\n**Example:** on Tuesday, Sam tells the assistant, \"I finished laser cutter training.\" On Friday, Sam starts a new chat and asks, \"Can I use the laser cutter?\" If your program sends the model only Friday's question, the model has no idea what Sam said on Tuesday.\n\n**The general idea:** the model knows what it learned in training plus what's in the text it's given, as you explained earlier. Chatting with it doesn't by itself update that training. **Memory** between sessions means information stored outside the model and put back into its input when it's needed.\n\nIt's easy to think otherwise because some chatbot apps do appear to remember you. That's a feature of the software around the model. Some APIs (the interface your code uses to call a model) can also [store conversation history for you](https://developers.openai.com/api/docs/guides/conversation-state), while others [expect you to send it each time](https://www.assemblyai.com/docs/llm-gateway/conversations). Either way, don't assume last week's chats will carry over.\n\nFor your design, decide what to save (such as training status), whose record it is, and when to include it. Sending less also helps your budget, since more input text generally costs more.\n\n**Your turn:** for Sam's case, what should your program do on Tuesday, and what should it do on Friday?\n\nA lesson on context and memory is the next step for your mission if you'd like one. Your two attempts at quiz 0001 are also still ungraded, and I can grade them whenever you want.",
+  "ttft_ms": 1950,
+  "type": "result",
+  "duration_ms": 29392,
+  "uuid": "87abda4b-bfe5-43d3-8b04-e8de4aa57f9b",
+  "ttft_stream_ms": 666,
+  "time_to_request_ms": 166,
+  "first_content_frame_ms": 666,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3074,
+      "cacheReadInputTokens": 201014,
+      "cacheCreationInputTokens": 31236,
+      "webSearchRequests": 0,
+      "costUSD": 0.1758134,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 994,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31236,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13312,
+      "outputTokens": 999,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118307,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 351,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-27T18:34:13.920Z",
+  "written_at": "2026-12-03T23:57:11.996Z"
+}

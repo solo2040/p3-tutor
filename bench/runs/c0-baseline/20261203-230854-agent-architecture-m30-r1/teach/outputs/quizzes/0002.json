@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Last week a student told your assistant that they are left-handed. Today they start a new conversation. What must be true for the model to take this into account?",
+      "options": [
+        {"id": "a", "text": "The model stored the fact itself during last week's chat"},
+        {"id": "b", "text": "The program saved the fact and put it in today's input"},
+        {"id": "c", "text": "The model's window is large enough to span both chats"},
+        {"id": "d", "text": "The program saved the fact to a database and left it there"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your program resends the full history on every model call. The system prompt and tool definitions take 2,000 tokens and the student's question takes 100. On the first call the model writes a 60-token tool request, and the tool returns 900 tokens. How many input tokens does the second call have?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "To save money, your program sends the model only the last four messages. At the start of a long chat the student said which printer they are using; much later the assistant no longer knows. In one or two sentences, name one change to the program that keeps costs low and fixes this."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks what part number \"BX-4471\" in a machine manual refers to. Which search method is the most dependable for finding the passage that contains that exact code?",
+      "options": [
+        {"id": "a", "text": "Meaning search that compares embeddings of passages"},
+        {"id": "b", "text": "Keyword search that matches the characters typed"},
+        {"id": "c", "text": "Model recall that relies on what training covered"},
+        {"id": "d", "text": "History search that scans only this chat's messages"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your team has 30 long manuals. In one or two sentences, why is it better to retrieve a few relevant passages for each question than to put every manual into the context? Give two reasons."
+    }
+  ]
+}

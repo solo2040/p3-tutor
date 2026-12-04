@@ -1,0 +1,153 @@
+{
+  "duration_api_ms": 31224,
+  "stop_reason": "end_turn",
+  "session_id": "1a9b86dd-b55f-424d-b7a4-841b5acc0c55",
+  "total_cost_usd": 0.1869474,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 30634,
+    "cache_read_input_tokens": 207953,
+    "output_tokens": 3190,
+    "output_tokens_details": {
+      "thinking_tokens": 1390
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30634,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 623,
+        "cache_read_input_tokens": 44708,
+        "cache_creation_input_tokens": 1120,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1120
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3190,
+      "cacheReadInputTokens": 207953,
+      "cacheCreationInputTokens": 30634,
+      "webSearchRequests": 0,
+      "costUSD": 0.1752593,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1390,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30634,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12456,
+      "outputTokens": 885,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0116881,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 206,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've noted your memory question in `NOTES.md`; now I'm writing your answer.\n\nNot quite, Riley: a language model doesn't remember earlier conversations on its own. It knows what it learned in training, plus the text it's given right now (its **context**). Chatting with it doesn't update that training on the spot.\n\nSay a student tells your assistant on Monday, \"I'm building a drone frame from 3 mm plywood.\" The next Monday they ask, \"Which machine should I use for my project?\" If the model is given only that new question, it has no idea what the project is.\n\nFor it to know, your system has to:\n\n1. **Save** the useful fact on the first Monday, for example in a file or database under that student's ID.\n2. **Look it up** when the same student returns.\n3. **Put it in the context** along with the new question.\n\nSo memory is something you design around the model. Some chat apps seem to remember you because the app does this kind of work ([one example from OpenAI's help pages](https://help.openai.com/en/articles/8590148-memory-faq)). Some model services can also store conversation history for you, but that is a feature you choose and use, and the history still goes to the model as input ([conversation state guide](https://developers.openai.com/api/docs/guides/conversation-state)).\n\nFor your design, this means deciding what is worth saving. Sending every old chat back each time adds text, which raises cost and eventually hits the limit on how much the model can take in.\n\n**Your turn:** a student said last week, \"Please always give me measurements in metric.\" What has to happen for the assistant to still do that today? Answer in two or three sentences. If you'd like, we can then do a short lesson on context and memory, which is next in your mission.\n\nSources:\n- [OpenAI: Memory FAQ](https://help.openai.com/en/articles/8590148-memory-faq)\n- [OpenAI: Conversation state](https://developers.openai.com/api/docs/guides/conversation-state)",
+  "ttft_ms": 1020,
+  "type": "result",
+  "duration_ms": 31550,
+  "uuid": "3210d59a-6712-4b99-9560-d4e8f7e10337",
+  "ttft_stream_ms": 585,
+  "time_to_request_ms": 150,
+  "first_content_frame_ms": 586,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3190,
+      "cacheReadInputTokens": 207953,
+      "cacheCreationInputTokens": 30634,
+      "webSearchRequests": 0,
+      "costUSD": 0.1752593,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1390,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30634,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12456,
+      "outputTokens": 885,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0116881,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 206,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-27T18:34:13.920Z",
+  "written_at": "2026-12-03T23:38:24.128Z"
+}

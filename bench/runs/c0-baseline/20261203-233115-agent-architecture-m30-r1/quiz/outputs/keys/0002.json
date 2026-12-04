@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In b the code fixes which step comes next, so it is a workflow even though a model writes the answer. In a, c and d the model decides what to do next or when to stop, which makes each an agent; choosing c may suggest that having only one tool makes a design a workflow."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The model's label picks a branch, but the code wrote every branch and the steps inside it, so the code owns the control flow (this pattern is called routing). Calling it an agent because the model influences the path or because tools are used shows M7.",
+      "distractors": {"a": "M7", "b": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": 7.2,
+      "tolerance": 0.005,
+      "rationale": "The workflow saves 5 - 2 = 3 calls per question: 3 x 0.4 cents x 600 = 720 cents = 7.20 dollars. An answer of 720 is in cents; 12 is the agent's whole cost and 4.80 the workflow's whole cost."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The report needs the same steps every time, so they can be written in code, which is predictable and avoids spending model calls on deciding what to do. In the other three jobs the steps depend on what is found along the way, which is where an agent's flexibility helps."
+    },
+    {
+      "id": "q5",
+      "answer": "The code guarantees the training check runs before every booking, whereas an agent's model decides its own steps and might skip it despite the prompt.",
+      "accepted": [
+        "In a workflow the code forces the check every time, but a prompt instruction cannot guarantee the model will do it.",
+        "The model in an agent could skip the check; code cannot be talked out of it and always runs it first."
+      ],
+      "rationale": "Full credit needs the contrast: code enforces the step every time, while a prompt only asks a model that chooses its own steps and may not comply. Saying only that workflows are more reliable or predictable, with no reason, is partial; claiming a firm enough prompt guarantees the check shows M8. A code check inside the booking tool is also a valid safeguard and should not be marked wrong if the answer mentions it."
+    },
+    {
+      "id": "q6",
+      "answer": "the model",
+      "accepted": ["model", "the language model", "the llm", "llm"],
+      "rationale": "The model chooses each next search and when to stop, so it owns the control flow within that stage, even though the code owns the order of the three stages. Answering the code suggests the learner judges the whole system by its outer structure."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chatted with your assistant last week. Today they open a new chat. Your program saved nothing from last week and sends only today's instructions, tool descriptions and message. What does the model know about last week's chat?",
+      "options": [
+        {"id": "a", "text": "Everything, since the model stores each chat it has had"},
+        {"id": "b", "text": "The gist, since models keep a summary of past chats"},
+        {"id": "c", "text": "Nothing, since none of that chat is in its input"},
+        {"id": "d", "text": "Only tool results, since those are saved inside the model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Instructions and tool descriptions total 800 tokens and the question is 100 tokens. Call 1 produces a 40-token tool request, whose result is 600 tokens. Call 2 produces another 40-token tool request, whose result is 300 tokens. Call 3 produces the final answer. Every call sends everything so far, with nothing removed or cached. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer questions from manuals totalling 900 pages. Each question usually concerns one or two sections. Which design is best for accuracy and cost?",
+      "options": [
+        {"id": "a", "text": "Search the manuals and add only the matching sections"},
+        {"id": "b", "text": "Paste all the manuals into every single model call"},
+        {"id": "c", "text": "Send all manuals once and rely on model recall"},
+        {"id": "d", "text": "Send only the manual titles and let it guess"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A conversation is close to filling the context window. The program summarizes it and continues in a fresh context that starts from the summary. What is this technique called? Answer in one word."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks, \"How do I stop the spinning bit?\" The right manual section is headed \"Halting tool rotation\" and uses none of the student's key words. Which search method is most likely to find it?",
+      "options": [
+        {"id": "a", "text": "Keyword search that matches the exact words typed"},
+        {"id": "b", "text": "Embedding search that compares the meaning of texts"},
+        {"id": "c", "text": "Title search that matches words in section headings"},
+        {"id": "d", "text": "Date search that returns the newest pages first"}
+      ]
+    }
+  ]
+}

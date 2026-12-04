@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Here are four designs for parts of your makerspace assistant. Which one is an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "The model gets manual pages that the code always searches for before calling it"},
+        {"id": "b", "text": "The model drafts a reply and then checks it, as the code always requests both"},
+        {"id": "c", "text": "The model reads each result and then chooses which tool, if any, comes next"},
+        {"id": "d", "text": "The model fills in the booking details, and then the code checks and saves them"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one design, the model reads a student's question and labels it \"manual\" or \"booking\". The program code then runs a fixed series of steps written for that label, and nothing else. Is this design a workflow or an agent? Answer with one of those two words."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team can build only one of these jobs as a fixed workflow and will build the others as agents. Which job is best suited to the fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Finding why a student's 3D print failed, following up on whatever they report"},
+        {"id": "b", "text": "Helping a student plan a new project when the machines are not yet chosen"},
+        {"id": "c", "text": "Tracing an unusual machine fault by searching until a likely cause turns up"},
+        {"id": "d", "text": "Sending daily reminders by listing bookings, writing each note, and sending it"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your assistant gets 200 questions a week. A fixed workflow uses exactly 2 model calls per question. An agent would use 5 model calls per question on average. Assume every model call costs 1 cent. How many dollars more per week would the agent cost than the workflow?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant answers manual questions with a fixed workflow: search the manuals once, then have the model write an answer. Which finding would best justify replacing this workflow with an agent?",
+      "options": [
+        {"id": "a", "text": "Students are asking far more questions each week than the team had first expected"},
+        {"id": "b", "text": "Many questions need further searches that depend on what the earlier search found"},
+        {"id": "c", "text": "The team can now afford a larger and more capable model for writing the answers"},
+        {"id": "d", "text": "Students want every answer in the same layout, with the manual page number cited"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A machine must never be booked unless the student's training check has passed. Your agent's instructions say this, but you want a guarantee that the check cannot be skipped. What should control the order of the check and the booking? Answer in a few words."
+    }
+  ]
+}

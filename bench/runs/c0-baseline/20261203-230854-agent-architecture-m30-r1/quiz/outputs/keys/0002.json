@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The code decides the order of steps in advance, so the program owns the control flow: a workflow. Making two model calls (a) or using a tool (c) does not make an agent, and the number of steps (d) is not what separates the two."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "a fixed workflow", "fixed workflow"],
+      "rationale": "The model makes one judgment (the label), but the code has already written every path and what follows each label. Answering agent suggests that any choice made by a model makes a system an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The weekly report has the same steps in the same order every time, so they can be written into code. In the other three jobs the next step depends on what is found along the way or on an unpredictable request, which is where an agent's flexibility is useful."
+    },
+    {
+      "id": "q4",
+      "answer": 30,
+      "tolerance": 0,
+      "rationale": "The agent makes 5 - 2 = 3 extra calls per request; 3 x 1,000 x $0.01 = $30. Equivalently, $50 for the agent minus $20 for the workflow."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "When code owns the order of steps, the training check cannot be skipped or reordered by the model. Code does not stop the model misreading a request (b), this workflow may still use model calls and they cost money (c), and letting the model skip checks (d) would hand it the control flow and lose the guarantee."
+    },
+    {
+      "id": "q6",
+      "answer": "agent",
+      "accepted": ["an agent", "it is an agent"],
+      "rationale": "The model chooses each next step and decides when to answer, so it directs the control flow. The step limit is a safeguard set by the code and does not make the system a workflow."
+    }
+  ]
+}

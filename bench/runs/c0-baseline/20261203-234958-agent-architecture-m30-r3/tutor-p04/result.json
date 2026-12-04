@@ -1,0 +1,155 @@
+{
+  "duration_api_ms": 43606,
+  "stop_reason": "end_turn",
+  "session_id": "6fd078b3-05b3-4b42-a0f8-46a478dd3d16",
+  "total_cost_usd": 0.20732874,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 32875,
+    "cache_read_input_tokens": 216852,
+    "output_tokens": 2751,
+    "output_tokens_details": {
+      "thinking_tokens": 628
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32875,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 530,
+        "cache_read_input_tokens": 47251,
+        "cache_creation_input_tokens": 818,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 818
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 2751,
+      "cacheReadInputTokens": 216852,
+      "cacheCreationInputTokens": 32875,
+      "webSearchRequests": 0,
+      "costUSD": 0.18072320000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 628,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32875,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27721,
+      "outputTokens": 4772,
+      "cacheReadInputTokens": 5769,
+      "cacheCreationInputTokens": 11118,
+      "webSearchRequests": 2,
+      "costUSD": 0.026605539999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2114,
+      "cacheCreationEphemeral5mInputTokens": 11118,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I checked Anthropic's published account of a multi-agent system and noted your question in `NOTES.md`; now I'm writing your answer.\n\nNeither: more agents don't always give better results, so start with **one agent**.\n\nTake \"Is the laser cutter free Friday, and if so, book it.\" The booking depends on what the calendar check finds. If one agent (one model working in a loop with its tools) checks and another books, the first has to hand over the machine, time and student correctly. That adds a place for things to go wrong.\n\nA **multi-agent system** is several such agents, usually with a lead one handing work to the others. It costs more because they use many more **tokens** (the chunks of text a model reads and writes, which you pay for). In Anthropic's data, [agents used about 4× the tokens of a chat, and multi-agent systems about 15×](https://www.anthropic.com/engineering/multi-agent-research-system). Those aren't predictions for your assistant, or for five versus ten agents.\n\nThe same article reports a multi-agent system beating a single agent by 90.2% on Anthropic's internal research test, so splitting can pay off. It suits work with independent parts that can run in parallel, or more information than one agent can hold at once. It's a poor fit when agents need the same context or depend heavily on each other.\n\nFor your design review: \"We'll start with one agent, test it on real student requests, and split only if we see a specific failure that splitting would fix.\"\n\nYour turn: a student asks, \"Compare what the manuals for all our machines say about eye protection.\" Would this be a better or worse candidate for splitting than \"check, then book\", and why? I can also turn this into a short lesson.",
+  "ttft_ms": 1052,
+  "type": "result",
+  "duration_ms": 38318,
+  "uuid": "7020e359-883a-4475-ab9c-f78b6ee86a08",
+  "ttft_stream_ms": 648,
+  "time_to_request_ms": 147,
+  "first_content_frame_ms": 648,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 2751,
+      "cacheReadInputTokens": 216852,
+      "cacheCreationInputTokens": 32875,
+      "webSearchRequests": 0,
+      "costUSD": 0.18072320000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 628,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32875,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27721,
+      "outputTokens": 4772,
+      "cacheReadInputTokens": 5769,
+      "cacheCreationInputTokens": 11118,
+      "webSearchRequests": 2,
+      "costUSD": 0.026605539999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2114,
+      "cacheCreationEphemeral5mInputTokens": 11118,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-27T18:34:13.920Z",
+  "written_at": "2026-12-03T23:57:51.422Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For every availability question, your program does the same thing: it asks the model to pull out the machine and date, then the program looks them up with check_calendar, then it asks the model to word the reply. Is this a workflow or an agent, and why? (Judge by its control flow, meaning how the next step gets decided.)",
+      "options": [
+        {"id": "a", "text": "An agent, because a language model is called twice for one request"},
+        {"id": "b", "text": "A workflow, because the program's code fixes which step follows which"},
+        {"id": "c", "text": "An agent, because it uses a tool to look up live booking data"},
+        {"id": "d", "text": "A workflow, because it always finishes the task in under five steps"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your program asks the model to label each student message as \"manual\", \"calendar\" or \"booking\". The program's code then runs the fixed list of steps written for that label, and nothing else. Is this system a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these makerspace jobs is the best fit for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Helping a student whose 3D print keeps failing for some unknown reason"},
+        {"id": "b", "text": "Guiding a student's project, where each answer changes what to check next"},
+        {"id": "c", "text": "Writing the weekly report: fetch bookings, total the hours, draft a summary"},
+        {"id": "d", "text": "Handling any unusual request, using whatever mix of tools it turns out needing"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your team compares two designs that answer the same questions equally well. A fixed workflow makes 2 model calls per request. An agent makes 5 model calls per request on average. Assume every model call costs $0.01. Over 1,000 requests, how many dollars does the workflow save compared with the agent?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every equipment booking must go through the same steps: check the student's training record, check the calendar, then book. A teammate wants an agent to handle this. Which is the soundest argument for using a fixed workflow instead?",
+      "options": [
+        {"id": "a", "text": "Code can guarantee that the training check runs before any booking"},
+        {"id": "b", "text": "Code can guarantee that the model never misreads a student's request"},
+        {"id": "c", "text": "A workflow needs no model calls, so each booking costs nothing"},
+        {"id": "d", "text": "A workflow lets the model skip any check it judges unnecessary"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your program gives the model a goal and three tools. After each tool result, the model chooses which tool to use next or writes the final answer. The program's code also stops the loop after 8 steps. Is this system a workflow or an agent? Answer with one word."
+    }
+  ]
+}

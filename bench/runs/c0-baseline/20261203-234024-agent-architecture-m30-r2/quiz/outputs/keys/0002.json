@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "This is routing, a workflow pattern: the model supplies a label, but code defines the paths and what happens on each. Choosing a label inside paths written in code does not hand the model the control flow (a), the number of model calls does not make an agent (c), and the system does call tools (d).",
+      "distractors": {"a": "M7", "c": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "agent",
+      "accepted": ["an agent", "it is an agent", "it's an agent", "agent.", "an agent."],
+      "rationale": "The model decides which step comes next and when to answer, so it owns the control flow. The 10-step limit is a safeguard in code and does not choose the steps, so it does not turn the system into a workflow."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Reminders need the same known steps every time, so code can fix their order, even if a model drafts the message. The other jobs need next steps that depend on what is found along the way. Choosing one of them suggests the learner has not yet connected a fixed workflow with steps that can be known before the run.",
+      "distractors": {}
+    },
+    {
+      "id": "q4",
+      "answer": 2,
+      "tolerance": 0.005,
+      "rationale": "Workflow: 200 x 1 call x $0.005 = $1.00 a day. Agent: 200 x 3 calls x $0.005 = $3.00 a day. The difference is $2.00. An answer of 3 gives the agent's total rather than the difference; 200 gives the difference in cents. Equal cost per call is a simplification: later calls in a loop usually carry more input."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A check that code always runs before booking cannot be skipped by the model. An instruction (a) or a more capable model (b) makes skipping less likely but does not guarantee the order, and a step limit (c) bounds how long a run lasts, not which steps it takes.",
+      "distractors": {"a": "M8", "b": "M8"}
+    },
+    {
+      "id": "q6",
+      "answer": "known in advance",
+      "accepted": [
+        "known ahead of time",
+        "known beforehand",
+        "known up front",
+        "predicted",
+        "predicted in advance",
+        "predicted ahead of time",
+        "predicted beforehand",
+        "defined in advance",
+        "determined in advance",
+        "decided in advance",
+        "specified in advance",
+        "planned in advance",
+        "written in advance",
+        "written down in advance",
+        "listed in advance",
+        "fixed in advance",
+        "predefined",
+        "hardcoded",
+        "written in code ahead of time"
+      ],
+      "rationale": "When the steps are predictable, code can own the control flow, which gives more consistent behaviour and usually lower cost. Any wording meaning the steps are knowable before the run is correct; saying only that the task is simple or short misses the point, since a short task can still have unpredictable steps."
+    }
+  ]
+}
