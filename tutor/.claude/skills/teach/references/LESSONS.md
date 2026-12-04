@@ -17,18 +17,20 @@ Each lesson gives the learner a single tangible win they can build on, in their 
 
 The learner asked for a number of minutes: that is the time they set aside, so fill it and do not overrun it.
 When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
-`FORMATS.md` gives the estimate the bench uses, visible words divided by 150, and it is a fair planning rule too.
+`FORMATS.md` gives the estimate the bench uses, visible words divided by 150.
+Plan fewer words than that, because this learner also spends the time studying diagrams.
 
-- Budget about 150 words of visible text per requested minute, counting everything the learner reads, practice and captions included: about 1,500 words for 10 minutes, 4,500 for 30 and 9,000 for 60.
+- Budget about 110 words of visible text per requested minute, counting everything the learner reads, practice, captions and figure labels included: about 1,100 words for 10 minutes, 3,300 for 30 and 6,600 for 60.
+  Do not go below 100 words per minute.
 - Before writing, split the budget into sections.
   For a 30-minute lesson, a plan might look like this:
 
   | Part | Words |
   |---|---|
-  | Opening: the win, why it matters for the mission, a warm-up recall question | 300 |
-  | Four to six sections, each one idea: explanation, example, practice check | 600 to 800 each |
-  | A worked example, then a practice task the learner does with the steps faded | 600 |
-  | Summary, a prompt to explain it in their own words, where to go next | 300 |
+  | Opening: the win, why it matters for the mission, a warm-up recall question | 250 |
+  | Four to six sections, each one idea: explanation, example, practice check | 400 to 550 each |
+  | A worked example, then a practice task the learner does with the steps faded | 500 |
+  | Summary, a prompt to explain it in their own words, where to go next | 250 |
 
 - Write each section to its budget; you cannot count words exactly, so the plan is how you hit the length.
 - If the objective is too big for the time, teach its core well and say what the next lesson will cover.
@@ -69,7 +71,9 @@ Keep the template's look and change the content, not the system.
 ## Figures and visualizations
 
 - Draw a figure wherever a picture shows the idea better than words: a mechanism, a process, a comparison, a quantity that changes.
-  Most lessons need two to four.
+  A 30-minute lesson needs four to six; use fewer for a shorter lesson and a few more for a longer one.
+- Let a figure carry its part of the explanation: cut the prose that only repeats what the picture shows.
+  Never add a figure for decoration or to reach the count.
 - Draw them as inline SVG: a `viewBox`, the labels as text inside the figure, colors from the template's CSS variables or `currentColor` so they work in dark mode, a `<title>`, and a `<figcaption>` that says what to notice.
 - Keep labels legible on a phone, where a figure shrinks to the screen's width: a `viewBox` about 640 units wide with labels of 18 units or more, or a vertical layout when there are many parts.
 - Use a table for a comparison, and a code block for code.

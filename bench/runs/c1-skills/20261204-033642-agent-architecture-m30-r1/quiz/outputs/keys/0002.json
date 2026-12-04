@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In c the model decides, from what came back, what happens next, so the model owns the control flow. In a the model's label selects a branch, but the code defines the branches and what follows (routing); b and d run an order fixed in code, however many model calls they make."
+    },
+    {
+      "id": "q2",
+      "answer": "agent",
+      "accepted": ["an agent", "it is an agent", "it's an agent"],
+      "rationale": "The code supplies only the loop and a step limit; the model's reply decides which tool runs next and when to finish. Answering workflow suggests that any control structure written in Python makes the path fixed."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Booking has steps that are known before the request arrives, so code can fix them, which is cheaper and more predictable. In the other three jobs, what to do next depends on what each check reveals."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The program assumes the message names a machine; choosing one needs a step that its fixed path does not contain. The other messages supply or allow it to find a machine and time, and its existing checks cover their conditions."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Only when code owns the order is the check certain to happen and its result certain to gate the reservation. Prompts, tool descriptions and stronger models make the right choice more likely, but the model still makes it."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "The path has proved to be the same every time, so code can own it and avoid model calls spent deciding the next step. Keeping the agent saves nothing, and more agents or a stronger model would be likely to raise cost."
+    }
+  ]
+}

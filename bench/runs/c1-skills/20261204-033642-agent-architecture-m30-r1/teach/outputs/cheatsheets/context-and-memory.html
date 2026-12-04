@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .4rem .5rem; border-bottom: 1px solid #8886; }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson and sources</a></p>
+<h2>Terms</h2>
+<table>
+  <tr><th>Token</th><td>Unit of text the model works with; about 3.5 English characters on average</td></tr>
+  <tr><th>Context window</th><td>Capacity of one call: system prompt, tool definitions, messages, tool results, documents and the reply</td></tr>
+  <tr><th>Context rot</th><td>Recall of details declines as the token count grows</td></tr>
+  <tr><th>Short-term memory</th><td>Retained within one session, chiefly message history</td></tr>
+  <tr><th>Long-term memory</th><td>Stored outside the context; usable across sessions once loaded</td></tr>
+  <tr><th>Retrieval</th><td>Selecting stored material and placing it in the context when needed</td></tr>
+</table>
+<h2>Where should a fact live?</h2>
+<table>
+  <tr><th>If it is</th><th>Then</th></tr>
+  <tr><td>Needed on every call (rules, tool definitions)</td><td>System prompt or tool definitions</td></tr>
+  <tr><td>Part of the current task</td><td>Message history</td></tr>
+  <tr><td>Stable, reusable, about a person</td><td>Note keyed to that person</td></tr>
+  <tr><td>Owned by another system (bookings, training)</td><td>Query that system when needed</td></tr>
+  <tr><td>A large reference (manuals)</td><td>Retrieve the relevant chunks</td></tr>
+</table>
+<h2>Window filling up</h2>
+<ol>
+  <li>Clear old, used tool results.</li>
+  <li>Trim stale messages.</li>
+  <li>Compact: summarise and restart from the summary. Check what the summary loses.</li>
+</ol>
+<h2>Cost</h2>
+<p>Input tokens for a request = the sum of the input of <em>every</em> call, not the size of the final context. Output is billed in addition.</p>
+<h2>Search</h2>
+<p>Meaning (embeddings) for paraphrased questions; keywords (such as BM25) for codes and technical terms; often both. Keep title, section and page with each chunk.</p>
+</body>
+</html>

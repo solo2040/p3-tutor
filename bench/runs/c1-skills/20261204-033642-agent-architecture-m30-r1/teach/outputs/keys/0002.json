@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only what is left out of the request stops being read. Saving a copy while still sending it changes nothing, an instruction to forget leaves the tokens in the input, and a larger window raises the limit without shrinking the input."
+    },
+    {
+      "id": "q2",
+      "answer": 12000,
+      "tolerance": 0,
+      "rationale": "3,000 + 4,000 + 5,000 = 12,000. An answer of 5,000 counts only the final context and misses that earlier tokens are processed again on each call."
+    },
+    {
+      "id": "q3",
+      "answer": "The summary may leave out a detail that is needed later, which the model then cannot see.",
+      "accepted": [
+        "Important details can be lost.",
+        "Information needed later may be dropped from the summary."
+      ],
+      "rationale": "Compaction is lossy: whatever the summary omits or distorts is no longer in the context. Naming loss or distortion of needed information is enough."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The chunk lost the context that says which machine it applies to; labelling restores it for both search and the model. More unlabeled chunks or a larger window do not identify the machine, and saving answers could preserve the error."
+    },
+    {
+      "id": "q5",
+      "answer": "Save the preference to storage outside the context, under that student, and load it into the context of the new conversation.",
+      "accepted": [
+        "Write it to long-term memory and read it back into the context in the later session."
+      ],
+      "rationale": "Full credit needs both the write (persistent, outside the context) and the later load or retrieval into the model's input. Only one of them is partial. Saying the model will remember it by itself shows M3."
+    }
+  ]
+}

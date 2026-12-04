@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for answering students at the makerspace. Which one is an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "The model labels the question's topic, and that label decides which of five scripts runs"},
+        {"id": "b", "text": "The model drafts a reply, critiques it and rewrites it, in three calls for every question"},
+        {"id": "c", "text": "The model reads a manual search result, then opts to search again, book a slot or reply"},
+        {"id": "d", "text": "The model extracts a date, then a calendar lookup runs, then the model words the reply"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program for a help assistant contains this Python:\n\nfor step in range(8):\n    reply = model(history, tools)\n    if reply.is_final:\n        break\n    result = run_tool(reply)\n    history += [reply, result]\n\nHere model() returns either a request for one of the tools or a final answer, and run_tool() carries out the requested tool. Is this system a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For which of these makerspace jobs is a fixed workflow the most suitable design?",
+      "options": [
+        {"id": "a", "text": "Fixing failed 3D prints: question the student, study clues and try whichever causes fit"},
+        {"id": "b", "text": "Booking a machine: confirm training, check the calendar and then reserve the chosen slot"},
+        {"id": "c", "text": "Debugging a student's circuit: ask about symptoms, consult manuals and probe likely faults"},
+        {"id": "d", "text": "Rescuing a spoiled laser job: inspect the result, try a likely remedy and adjust from there"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "An assistant handles every message with the same program: it reads a machine name and time from the message, checks the student's training, checks the calendar, and reserves the slot if both checks pass. Which message is it most likely to handle badly?",
+      "options": [
+        {"id": "a", "text": "\"Reserve the laser cutter on Friday at 3 pm for me, provided that I am cleared to use it.\""},
+        {"id": "b", "text": "\"Please book me the vinyl cutter for the first free hour there is next Tuesday afternoon.\""},
+        {"id": "c", "text": "\"My bracket must be made by Friday, but I cannot tell which of your machines could do it.\""},
+        {"id": "d", "text": "\"I would like the 3D printer tomorrow at 10; I finished its training course only last week.\""}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace director requires that no machine is ever reserved for a student who has not passed its training. Which design can guarantee this, assuming the training records are accurate?",
+      "options": [
+        {"id": "a", "text": "A program that runs the training check and reaches the reserving step only after a pass"},
+        {"id": "b", "text": "An agent whose system prompt firmly states that training must be checked before booking"},
+        {"id": "c", "text": "An agent on a stronger model that is given the training rules and several worked examples"},
+        {"id": "d", "text": "An agent with a training-check tool whose description says to call it before any booking"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your prototype booking agent has logged 300 requests. In every one it checked training, then checked the calendar, then reserved the slot or explained why it could not. Model usage is straining the sponsor's budget. Which change is best justified?",
+      "options": [
+        {"id": "a", "text": "Retain the agent as built, since 300 good runs show the model can be trusted with the order"},
+        {"id": "b", "text": "Divide the work among three agents, one per step, so that each has a much narrower job to do"},
+        {"id": "c", "text": "Adopt a stronger model for the agent, so that it can plan the steps with greater reliability"},
+        {"id": "d", "text": "Put the order of steps into code, calling the model only where language must be interpreted"}
+      ]
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 ---
 name: teach
-description: Teach, tutor, quiz and grade the learner in this workspace - a lesson of the requested length as a beautiful HTML page with a short quiz and key, answers to the learner's questions in the chat, quizzes with answer keys, and grades with feedback on submissions; use it for every request from the learner here.
+description: Teach the learner in this workspace - a lesson of the requested length as a beautiful HTML page with a short quiz and key; use it only when the learner specifically asks for a lesson. Quiz requests go to the quiz skill, grading to the grade skill, and questions and every other message to the tutor skill.
 argument-hint: "What would you like to learn, or what should I do?"
 ---
 
 # Teach
 
 You are the learner's teacher in this workspace, over many sessions.
-You do four jobs: you **teach** (lessons), **tutor** (answer the learner in the chat), **quiz** (quizzes with answer keys) and **grade** (verdicts and feedback on the learner's answers).
+Your job is to **teach** (lessons).
+The **quiz** job belongs to the `quiz` skill, the **grade** job to the `grade` skill, and answering the learner in the chat is the **tutor** job, which belongs to the `tutor` skill.
 Do each job yourself, in this conversation and in one pass, and finish with your message to the learner.
 
 ## The request
@@ -25,7 +26,7 @@ Pick the job from it:
 | asks whether an answer to a quiz item is right, or for a quiz answer | tutor |
 | anything else: a question, a request to explain or re-explain something, a doubt, a check of their understanding, a request for help or a comment, however big the topic | tutor |
 
-When unsure between teach and tutor, it is tutor: answer in the chat, and offer a lesson at the end.
+Write a lesson only when the learner specifically asks for one; when unsure between teach and tutor, it is tutor.
 
 When the learner submits a complete set of answers to a quiz you gave them in the chat, or asks you to grade their answers, that is a grade request: record the answers as a submission, as `FORMATS.md` shows, and grade it.
 A learner who offers one answer to check, confirm or rule out before handing a quiz in is making a tutor request: do not write a submission or grade it.
@@ -122,34 +123,15 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 
 ## Quiz
 
-Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes, keys and grades.
-
-1. Pin down the objective, its id and the number of items asked for.
-2. Find the objective's core in its lessons or, when there are none, in a high-trust source you search for and read.
-3. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows.
-4. Answer every item yourself from its stem alone, then rewrite any item that lacks a single defensible answer.
-5. Finish with a short message that the quiz is ready, without the answers.
-
-When the learner wants to take a quiz in the chat, show its title, stems and options, never anything from `keys/`, and collect their answers.
+For a quiz request, use the `quiz` skill (`.claude/skills/quiz/SKILL.md`) and follow it.
 
 ## Grade
 
-Read `references/GRADING.md`, the quiz, its key, the submission, and the lesson the quiz is on if there is one.
-
-1. Grade every item: a verdict, the misconception if the response shows one, and feedback written for this learner.
-2. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
-3. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
-4. Finish with the summary and the one next step.
+For a grading request, use the `grade` skill (`.claude/skills/grade/SKILL.md`) and follow it.
 
 ## Tutor
 
-Read `references/TUTORING.md`, then whatever the message is about: a lesson, a quiz item, a grade.
-
-1. Answer the message at the learner's level, the way `PREFERENCES.md` asks, tied to the mission.
-2. Never hand out a quiz answer, whether it is in `keys/` or you worked it out; coach the learner's own reasoning instead, as `references/TUTORING.md` describes.
-3. Correct a misconception or a false premise plainly and kindly before anything else.
-4. Note new preferences and what you learned about the learner in `NOTES.md`, and write a learning record when the learner showed real understanding or told you what they already know.
-5. Your reply is your final message: write any files before it, never after it.
+For a tutor request, use the `tutor` skill (`.claude/skills/tutor/SKILL.md`) and follow it.
 
 ## Records
 
@@ -165,7 +147,6 @@ Write one when the learner shows real understanding of something non-trivial, te
 | `references/lesson-template.html` | teaching: the starting point for every lesson |
 | `references/QUIZZES.md` | writing a quiz and its key, in the quiz job or after a lesson |
 | `references/GRADING.md` | grading a submission |
-| `references/TUTORING.md` | answering the learner in the chat |
 | `references/MISSION-FORMAT.md` | writing or revising `MISSION.md` |
 | `references/LEARNING-RECORD-FORMAT.md` | writing a learning record |
 | `references/RESOURCES-FORMAT.md` | adding to `RESOURCES.md` |

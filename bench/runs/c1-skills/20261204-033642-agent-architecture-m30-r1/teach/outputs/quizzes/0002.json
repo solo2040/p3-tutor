@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A long conversation with your assistant is expensive because each model call reads many tokens. Which change reduces the input tokens on later calls?",
+      "options": [
+        {"id": "a", "text": "Saving old messages to a database while still sending them"},
+        {"id": "b", "text": "Asking the model in its prompt to forget old results"},
+        {"id": "c", "text": "Removing old tool results from the messages the program sends"},
+        {"id": "d", "text": "Switching to a model that has a much larger window"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A program calls a model three times for one request and sends the whole history each time. The first call's input is 3,000 tokens. Each later call's input is the previous call's input plus 1,000 new tokens. How many input tokens are processed in total over the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your program replaces the first 60 messages of a session with a short summary and continues from that summary. In one sentence, what is the main risk?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant retrieves a passage that says only \"Set the speed to 40% for this material\" and applies it to the wrong machine. Which change addresses the cause most directly?",
+      "options": [
+        {"id": "a", "text": "Label each chunk with its machine and section before indexing"},
+        {"id": "b", "text": "Retrieve twice as many unlabeled chunks for every student question"},
+        {"id": "c", "text": "Move to a model with a much larger context window"},
+        {"id": "d", "text": "Save each of the assistant's answers as a long-term note"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student says they are left-handed and want left-side workstations. The assistant should act on this in a new conversation next week. In one sentence, what two things must the program do?"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+A skill that made the biggest difference was splitting the work for building the lesson plan vs tutoring the student by making seperate skills for both. Before the division, the tutor would specifically go on about a topic, as shown by " the agent loop you have already traced for the laser cutter booking:\n\n`\ngoal → model requests an action → program runs it → result enters context → model again\n`\n\nHere, **context** means the text the model is given on each call.\n\nApply the same test to **each** of the four options, in writing:\n\n1". This mansplains everything about the topic, where the student really only needs a quick refresher(and if they need more they can ask). In a run after dividing the skills into tutor and lesson planner, the tutor only stated "In the larger picture, the agent loop consists of a model that proposes actions and a surrounding program that executes them and governs the loop." This immensly shortened the response and provided a quick reminder to the student, eliminating the case where a student was just somewhat stuck.
 
 ---
 

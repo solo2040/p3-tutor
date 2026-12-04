@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is structural: a loop in which the model selects an action, the action is executed, and the result is returned to the model. A longer prompt, stored memory or a larger model does not by itself create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model's output is only a request naming check_calendar and its arguments; the program surrounding the model executes it. Apply this same principle to your reasoning in q4, which contradicts it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Incorrect. Forty steps have produced the same edit and the same failure, and nothing in that pattern indicates that further steps will differ or that the loop will end. The program needs a stopping condition, here a step limit that halts the loop and reports what was attempted, so that a person can intervene. For your project this also bounds cost, since every additional step is another model call to pay for."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count of 4 and the order of events are correct; the stated mechanism is wrong. The model runs no tool, not even one per call: its output is text, here a request, and the program executes it. Consider a tabletop role-playing game: the player (model) declares an action (tool request), the game master (program) resolves it and reports the outcome (tool result), and the player takes another turn (model call). Three declared actions and one closing statement make four turns."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both required parts: the result becomes input to the next model call, and the model uses it to decide what to do next. In your group-chat comparison, note that the model has the earlier messages only because they are included in the input it is given on that call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is one clue the model receives, but your answer omits the main one: the program supplies each tool's description (what it does) and its parameters (the inputs it takes). A name alone can mislead: check_training_record could suggest that it reports whether a machine requires training, whereas a description can state that it reports whether a particular student has completed that training."
+    }
+  ],
+  "summary": "Three answers are correct (q1, q2, q5), two are partial (q4, q6) and one is wrong (q3). You identify the loop and the return of results to the model. The priority is the division of labour: the model only produces requests and answers, while the program executes tools and must also enforce when the loop stops. Next, sketch the laser-cutter request from q4 as four model calls, label each action as performed by the model or the program, and mark where a step limit is checked."
+}

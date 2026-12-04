@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop: the model selects an action, the action is carried out, and the result returns to the model. A longer prompt or a larger model changes what a single call can do, not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: the model cannot open the booking system, because it only produces text. Its output here is a structured request naming check_calendar, with the laser cutter and tomorrow's date as arguments (the input values); the surrounding program runs the tool and returns the entries (option c). By analogy, a physician (the model) completes a test order (the tool request), the laboratory (the program and its tool) performs the test, and the report (the result) comes back for the physician to read."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Repeating one edit against one failing test shows that further steps are unlikely to help, and a step limit ends the loop and reports what happened. The same safeguard bounds cost, since each further step requires another model call."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: the answer is 4, not 1. The model does not run tools; each tool request ends a model call (one pass of input to the model and output from it), and the program must run the tool and call the model again with the result. In the physician analogy, each consultation of the chart is one model call: the first yields order 1, the readings after reports 1 and 2 yield orders 2 and 3, and the reading after report 3 yields the final answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The destination is right: the result goes back to the model. You omitted the reason, which the question required. The program adds the result to the model's input and calls the model again, because the model can only use what is in its input to choose the next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first sentence is correct: the model chooses from the names and descriptions of the tools it is given. The second is false: the model does not by itself remember anything from earlier sessions. It sees only its training and its current input, so any record of past choices would have to be saved by the program and placed in that input again."
+    }
+  ],
+  "summary": "You identified what defines an agent and why a loop needs a step limit. The principal error, seen in q2 and q4, is the belief that the model runs tools itself: the model only requests, the program executes, and each result requires a further model call. Two lesser points remain: state the reason when asked for it (q5), and do not assume that the model remembers earlier sessions (q6). Next, trace one makerspace request step by step, labelling each step 'model' or 'program' and numbering the model calls."
+}
