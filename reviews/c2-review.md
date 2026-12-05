@@ -39,6 +39,34 @@ The review definently helped in eliminating vaugeness in questions and an answer
 - Files: tutor/.claude/skills/quiz/SKILL.md
 - Why: The quiz review helped but cost too much, so the loop now runs one review instead of up to two, and the drafts are written with the Write tool, because a rejected shell command had wasted a reviewer start.
 
+### Round 3
+
+**Run:** bench/runs/\_live/20261205-201515-agent-architecture-m30-r1, scenarios quiz with reviewer
+
+**My thoughts:**
+
+The review costs less and still managed to achieve the solution to the problem that I originally pointed out. For the grader, not every incorrect explaination requires an analogy. If the explaination is simple, then no need for an analogy.
+
+**What changed:**
+
+- Kind: new subagent
+- Files: tutor/.claude/agents/grade-reviewer.md, tutor/.claude/skills/grade/SKILL.md
+- Why: Not every incorrect explanation needs an analogy, so the grade skill now uses one only when the plain explanation is hard to follow, and a grade reviewer checks that, along with the feedback criteria, in one review.
+
+### Round 4
+
+**Run:** bench/runs/\_live/20261205-212319-agent-architecture-m30-r1, scenarios grader with reviewer
+
+**My thoughts:**
+
+The review did a great job of removing unnessesary analogies but using them when nessesary. For the lesson reviewer, it needs to verify that paragraphs don't introduce too much cognitive load on the reader.
+
+**What changed:**
+
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: The lesson reviewer needs to verify that paragraphs do not overload the reader, so it checks cognitive load paragraph by paragraph, along with the four lesson criteria, in one review.
+
 ## Major review
 
 **Run:** bench/runs/c2-review/TODO

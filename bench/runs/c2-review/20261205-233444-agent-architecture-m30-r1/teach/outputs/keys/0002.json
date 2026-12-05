@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 8500,
+      "tolerance": 0,
+      "rationale": "The calls carry 2,000, then 2,500, then 4,000 input tokens: 8,500 in total. An answer of 4,000 counts only the last call's input and overlooks that each call is billed for what it resends."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls, so a fact reaches a later session only if the program saves it and places it in the new context. Options c and d assume the model holds the memory itself.",
+      "distractors": {"c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "All input is billed by the token on every call, so adding every manual raises the cost of each. A larger window does not teach the model anything lasting, does not guarantee accuracy, and output still counts toward it.",
+      "distractors": {"b": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "No, because the model sees only what is in its context, and that page was never placed there.",
+      "accepted": [
+        "no",
+        "No, the page is not in its context.",
+        "No, it only sees the retrieved passages."
+      ],
+      "rationale": "Full credit: no, with the reason that only retrieved text is in the context and a makerspace-specific setting cannot be relied on from training. 'No' without a reason is partial; it may guess, but cannot reliably state it."
+    },
+    {
+      "id": "q5",
+      "answer": "keyword search",
+      "accepted": ["keyword", "key word search", "keyword (exact match) search", "BM25"],
+      "rationale": "Keyword search matches the exact string, which suits identifiers such as part numbers; embedding search matches similar meaning and may miss a specific code."
+    }
+  ]
+}

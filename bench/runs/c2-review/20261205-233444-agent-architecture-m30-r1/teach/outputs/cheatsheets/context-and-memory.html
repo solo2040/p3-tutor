@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; background: #fffdf8; color: #1f1d1a; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    a { color: #9a4517; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } a { color: #eaa77a; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Context window</th><td>All text the model can refer to on a call, including its reply; limited in tokens.</td></tr>
+    <tr><th>Short-term memory</th><td>The session history your program keeps and resends.</td></tr>
+    <tr><th>Long-term memory</th><td>Stored outside the window; survives across sessions once reloaded.</td></tr>
+    <tr><th>Compaction</th><td>Summarise a long history and continue from the summary. Light form: clear old tool results.</td></tr>
+    <tr><th>Retrieval</th><td>Fetch only relevant material into the context. Keyword search: exact words. Embedding search: similar meaning.</td></tr>
+  </table>
+  <h2>Where does information go? Stop at the first "yes"</h2>
+  <ol>
+    <li>Short and needed on most calls: system prompt.</li>
+    <li>Arose this session: history (and a note if it must outlast the session).</li>
+    <li>Exact fact owned by a trusted system: look it up by tool.</li>
+    <li>Long document needed in parts: search it.</li>
+    <li>Learned about a user and useful later: note.</li>
+  </ol>
+  <h2>Cost</h2>
+  <p>Total input = sum of every call's input. Text added early is billed again on each later call. Rough planning figure: 400 tokens per page (count with your model).</p>
+  <p><a href="../lessons/0001-context-and-memory.html">Full lesson</a> &middot; <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Primary source</a></p>
+</body>
+</html>

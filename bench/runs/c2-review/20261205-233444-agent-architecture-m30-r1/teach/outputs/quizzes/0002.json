@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's first model call has 2,000 input tokens and ends in a tool request. The request and its result add 500 tokens. The second call ends in another tool request, which with its result adds 1,500 tokens. The third call writes the final answer. Every call resends everything before it, with nothing removed. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they are left-handed. In a new session on Thursday it shows no sign of knowing this. Your program saves nothing between sessions. What best explains it?",
+      "options": [
+        {"id": "a", "text": "Monday's chat overflowed the window limit"},
+        {"id": "b", "text": "Nothing carried Monday's words into Thursday"},
+        {"id": "c", "text": "The model's memory needs settling time"},
+        {"id": "d", "text": "Thursday's question failed to remind it"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team moves to a model with a far larger context window and now includes every machine manual in every call. Which consequence should you expect?",
+      "options": [
+        {"id": "a", "text": "Each call now costs much more"},
+        {"id": "b", "text": "One call teaches it the manuals"},
+        {"id": "c", "text": "Answers become reliably more accurate overall"},
+        {"id": "d", "text": "Replies stop using any window space"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A search returns three passages from a 90-page manual into the context. The needed setting is stated only on a page that was not returned, and nothing else is fetched. The setting is specific to your makerspace's machine. Can the model reliably state it from that manual? Answer yes or no, with a short reason."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks about replacement part \"LC-90417\", and the manual prints that exact code once. Which kind of search is best suited to finding it: keyword search or embedding search?"
+    }
+  ]
+}

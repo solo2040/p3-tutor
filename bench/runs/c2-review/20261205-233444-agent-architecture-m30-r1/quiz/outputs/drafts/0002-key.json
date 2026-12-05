@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only in c does the model decide the next step (search again or stop) from what it has seen. In a, b and d the program's code fixes the sequence or the stopping test, however many model calls or repeats there are."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "fixed workflow"],
+      "rationale": "This is routing: the model picks one of two branches, but the code defines the branches and every step within them. Answering 'agent' treats any model decision as ownership of the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Diagnosing a warped print has no path known in advance: each finding determines what to check next. The other tasks involve several steps or much material, but their steps can be written down beforehand."
+    },
+    {
+      "id": "q4",
+      "answer": 300,
+      "tolerance": 0,
+      "rationale": "A uses 2 model calls per request and B uses 4 (three tool requests and the reply), so the difference is 2 x 150 = 300. An answer of 150 suggests miscounting one call; 600 is B's total, not the difference."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Chains of references mean the number and targets of searches depend on what each page says, which a single fixed search cannot cover. Varied wording (a), a stale source (b) and long answers (c) are fixed by the model call, the document set and the prompt."
+    },
+    {
+      "id": "q6",
+      "answer": "agent",
+      "accepted": ["an agent", "it is an agent"],
+      "rationale": "The model chooses which tool to use, in what order and when to finish; the limit is only a safeguard on that loop and does not set the path. Answering 'workflow' mistakes any control in code for ownership of the control flow."
+    }
+  ]
+}

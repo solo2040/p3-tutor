@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct (d). An agent is defined by the structure around the model: a loop in which the model chooses an action, the action is carried out, and the result returns to the model until it finishes or a limit stops it. A longer prompt or a larger model changes what a call can do, but does not by itself create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: you chose (a); the answer is (c). A model only produces output text and cannot open the booking system on its own. Here it writes a tool call, that is, a structured request such as check_calendar(machine=\"laser cutter\", date=\"tomorrow\"); your program (the ordinary code around the model) runs the function and passes the calendar entries back to the model as input."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct (b). The agent already sees all 40 steps and is still repeating itself, so more room or more time is no safeguard. A step limit is a stopping condition enforced by the program, and its report returns the problem to a person; it also caps what a stuck run can cost your budget."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: the answer is 4 model calls, not 1. The model does not run tools; each time it requests one, that call ends, the program runs the tool, and the program must call the model again with the result. The sequence is call 1 requests check_calendar, call 2 requests search_manuals, call 3 requests check_training_record, and call 4 writes the final answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The action is right: the program sends the result back to the model. You omitted the reason, which the question asked for: the model has not seen the result until it is given as input, and it needs it to decide the next step or to write the final answer. A complete answer: \"The program adds the result to the model's input and calls it again, so that the model can decide what to do next or answer.\""
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first sentence is right: the model is given each tool's name and description and picks the one that fits. The second is wrong: a model does not remember on its own which tool it picked in earlier sessions. It knows only its training and the text it is given now, so any record of past choices would have to be saved by your program and placed back into its input."
+    }
+  ],
+  "summary": "You recognise the agent loop and the need for a stopping condition. The main fault is in who does what inside the loop: in q2 and q4 you had the model running tools itself, whereas the model only requests a tool and the program runs it and then calls the model again. Separately, q6 assumes memory between sessions that the model does not have on its own, and q5 gave an action without its reason. Next step: on paper, trace \"Is the laser cutter free tomorrow, and do I need training?\", labelling every step as either MODEL or PROGRAM and numbering each model call."
+}

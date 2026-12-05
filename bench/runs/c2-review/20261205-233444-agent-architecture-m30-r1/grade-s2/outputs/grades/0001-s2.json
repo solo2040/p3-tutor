@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop: the model selects an action, the action is executed, and the result returns to the model. A longer prompt or a larger model changes what a single call can do, but does not by itself create that cycle."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model's output is only a structured request: the tool's name and its arguments (the values passed to it, here the machine and the date). The surrounding program executes check_calendar and returns the result to the model."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Incorrect: choosing (c) assumes that an agent needs no stopping condition because further steps will eventually succeed. Persistence can seem reasonable, but this run repeats the same edit and receives the same failing test, so nothing indicates progress, while each model call adds cost. The answer is (b), a step limit enforced by the program, which ends the loop and reports what happened so that a person can intervene; a limit of 10 steps would have halted this run 30 steps earlier."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count of 4 is correct, but the stated reason is wrong: the model does not run any tool. In each of the first three calls it only writes a request; the program runs that tool and passes the result into the next call. The fourth call writes the final answer, so the total is three requests plus one answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct on both parts: the result becomes part of the model's next input, and the model uses it to decide the next step, which may be another tool request or the final answer. As this question states, the program runs the tool that the model asked for. Apply the same division to q4, where your reason has the model running the tools."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is one clue the model uses, so this is partly right, but it omits the main one. The program gives the model a description of each tool: its name, what it does, and its parameters (the inputs it accepts). A name alone can mislead; check_calendar does not say whether it reads bookings or creates them, or which calendar it consults."
+    }
+  ],
+  "summary": "You identify the loop, the form of a tool request, and the return of results correctly. The main matter to correct is who runs the tools: the program does, never the model (q4). The lesser gaps are the need for an enforced stopping condition (q3) and the role of the full tool description (q6). Next step: write out the laser cutter request from q4 line by line, labelling each line 'model' or 'program'."
+}

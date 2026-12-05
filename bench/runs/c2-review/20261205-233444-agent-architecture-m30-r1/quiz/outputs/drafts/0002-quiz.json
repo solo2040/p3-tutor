@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Four prototype help systems are described below. Which one is best classified as an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "A model drafts a reply, a second critiques it, a third rewrites it"},
+        {"id": "b", "text": "A model extracts a date, the program runs a calendar tool, a model replies"},
+        {"id": "c", "text": "A model reads each search result, then searches again or writes its answer"},
+        {"id": "d", "text": "A model writes a script, the program runs tests and re-asks until they pass"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In a video game's support system, a model first labels each message 'billing' or 'bug'. For 'billing', the program looks up the purchase record and then has a model write a reply. For 'bug', the program searches the crash logs and then has a model write a ticket. Is the system a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A university makerspace is planning four features. For which one is the case for an agent, rather than a fixed workflow, the strongest?",
+      "options": [
+        {"id": "a", "text": "Finding out why one student's prints warp, following wherever each clue leads"},
+        {"id": "b", "text": "Finding out why one booking failed, checking training, calendar and unpaid fees"},
+        {"id": "c", "text": "Finding out which machine had most faults, by counting one week's log entries"},
+        {"id": "d", "text": "Finding out whether one manual's translation is complete, comparing it page by page"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Each booking request requires the calendar, then the training record, then the booking tool. In design A, one model call extracts the machine and time, the program runs the three tools, and one further model call writes the reply. In design B, the model is called in a loop and requests exactly one tool per call; after the third tool result, the program calls the model once more, and that call writes the reply. Assuming no errors or retries, how many more model calls does design B make than design A over 150 requests?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "An IT desk sets up each new student account with five steps from a written checklist, which has covered every case so far. The budget for model usage is small. A colleague proposes giving a model the five steps as tools and letting it run the setup in a loop. What is the best recommendation?",
+      "options": [
+        {"id": "a", "text": "Use the agent, since a task with five separate steps needs planning"},
+        {"id": "b", "text": "Use the agent, since it can call the same tools a program would"},
+        {"id": "c", "text": "Use a program, since a model cannot reliably request tools in sequence"},
+        {"id": "d", "text": "Use a program, since the path is known and need not be rediscovered"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A model receives a robot arm's fault report and three tools: read_sensor, read_log and move_joint. The program runs whichever tool the model requests, returns the result and calls the model again, until the model writes a diagnosis. The program also halts any run that reaches 15 tool requests. Is this system a workflow or an agent? Answer in one word."
+    }
+  ]
+}

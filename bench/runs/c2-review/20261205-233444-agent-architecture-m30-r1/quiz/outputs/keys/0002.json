@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only in c does the model decide the next step (search again or answer) from what it has seen. In a, b and d the program's code fixes the sequence or the stopping test, however many model calls, tools or repeats there are."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "fixed workflow", "a fixed workflow"],
+      "rationale": "This is routing: the model picks one of two branches, but the code defines the branches and every step within them. Answering 'agent' treats any model decision as ownership of the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "A warp that has survived earlier fixes has no path known in advance: each finding determines what to check next. In b, c and d the records or pages to examine can be listed beforehand, however many there are."
+    },
+    {
+      "id": "q4",
+      "answer": 300,
+      "tolerance": 0,
+      "rationale": "A uses 2 model calls per request and B uses 4 (three tool requests and the reply), so the difference is 2 x 150 = 300. An answer of 600 is B's total, not the difference; 150 suggests one call was miscounted."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The checklist fixes the steps and their handling in advance, so code can follow it predictably without paying for a model to choose each step. The number of steps does not decide the matter (a, c), and being able to call the same tools (b) gives no reason to hand over control."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "The model chooses which tool to request, in what order and when to finish. The program running the tools (a) and capping the requests (c) execute and bound the loop without setting its path; having several tools used repeatedly (d) can equally be true of a workflow."
+    }
+  ]
+}

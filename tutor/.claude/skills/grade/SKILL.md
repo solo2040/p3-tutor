@@ -27,13 +27,26 @@ If the answers came in the chat, first record them as a submission, as `FORMATS.
 1. Grade every item: a verdict, the misconception if the response shows one, and feedback.
 2. For each wrong or partial answer, state directly, in a sentence, the fact that shows why it falls short, then give the right idea.
 3. Check every analogy, as below.
-4. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
-5. Write a learning record for what the grades show, as `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md` describes, and update `NOTES.md`.
-6. Finish with the summary and the one next step.
+4. Write the draft to `drafts/NNNN-sN-grades.json`, in the shape `FORMATS.md` shows, with the Write tool, not a shell command.
+5. Run the review loop, as below.
+6. Write the final `grades/NNNN-sN.json` with the Write tool, once, exactly as `FORMATS.md` shows.
+7. Write a learning record for what the grades show, as `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md` describes, and update `NOTES.md`.
+8. Finish with the summary and the one next step.
+
+## The review loop
+
+1. Start the `grade-reviewer` subagent with the Agent tool, in the foreground.
+   Give it the paths of the draft, the quiz, its key and the submission, and nothing about your reasoning.
+2. Wait for its report before you go on.
+3. If it ends in `REVISE`, fix each finding, or note why you did not.
+4. Run one review only: do not start a second reviewer.
+5. Write `review-records/NNNN-sN-grade.md`: what the review flagged and what you changed.
 
 ## Analogies
 
-Use an analogy only when it makes the answer easier to understand than the direct explanation alone.
+Not every wrong answer needs an analogy, even a repeated one.
+If the direct explanation is simple, give it and stop.
+Use an analogy only when the idea stays hard to follow after the direct explanation; this narrows what `PREFERENCES.md` says about analogies for repeated mistakes.
 
 - Pick a situation that works the same way as the question: it has the same parts, doing the same jobs, in the same order.
   Before using it, check that each part of the question has an obvious counterpart in the analogy.
