@@ -26,8 +26,20 @@ Then read `.claude/skills/teach/references/QUIZZES.md` and follow it.
 2. Find the objective's core in its lessons or, when there are none, in a high-trust source you search for and read.
 3. Draft the items and decide each answer.
 4. Check every draft item for giveaways, as below, and reword each one that has any.
-5. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows.
-6. Finish with a short message that the quiz is ready, without the answers.
+5. Write the draft to `drafts/NNNN-quiz.json` and `drafts/NNNN-key.json`, in the shapes `FORMATS.md` shows, with the Write tool, not a shell command.
+6. Run the review loop, as below.
+7. Write the final quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json` with the Write tool, once, exactly as `FORMATS.md` shows.
+8. Finish with a short message that the quiz is ready, without the answers.
+
+## The review loop
+
+1. Start the `quiz-reviewer` subagent with the Agent tool, in the foreground.
+   Give it the two draft paths, the objective's id and text, and nothing about your reasoning or which items you doubt.
+2. Wait for its report before you go on.
+3. If it ends in `REVISE`, fix each finding in the drafts, or note why you did not.
+4. Run one review only: do not start a second reviewer.
+   Instead, run the giveaway check below yourself on each item you changed, and confirm it still has one defensible answer.
+5. Write `review-records/NNNN-quiz.md`: what the review flagged and what you changed.
 
 ## The giveaway check
 

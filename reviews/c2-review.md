@@ -13,31 +13,31 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c1-skills/20261204-033642-agent-architecture-m30-r1, is c1-skills full run
 
 **My thoughts:**
 
-TODO
+The quiz should get a reviewer first that checks to make sure that an answer cannot be determined based on the first 2-3 words in a mcq. Specifically, in bench/runs/c1-skills/20261204-033642-agent-architecture-m30-r1 run in quiz 0002 for q5, 3 of the 4 answer choices started with "an agent", which meant I was able to eliminate those three and choose a imediatly without reading the rest of the answer since I knew it couldn't be an agent.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/quiz-reviewer.md, tutor/.claude/skills/quiz/SKILL.md
+- Why: In q5 of quiz 0002, three options began "An agent" and could be ruled out unread, so a quiz reviewer now checks whether each mcq's first few option words give the answer away, along with the quiz criteria, in a loop of at most two reviews.
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/\_live/20261204-052557-agent-architecture-m30-r1, scenarios quiz with reviewer, grading without reviewer
 
 **My thoughts:**
 
-TODO
+The review definently helped in eliminating vaugeness in questions and an answer standing out based on the first couple of words. However, the extra cost of the generation is significant and, in my opinion, it is not worth the review. From the graders perspective, not every incorrect explaination requires an analogy. If the explaination is simple, then no need for an analogy.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: modified skill
+- Files: tutor/.claude/skills/quiz/SKILL.md
+- Why: The quiz review helped but cost too much, so the loop now runs one review instead of up to two, and the drafts are written with the Write tool, because a rejected shell command had wasted a reviewer start.
 
 ## Major review
 
