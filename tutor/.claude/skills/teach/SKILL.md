@@ -9,7 +9,7 @@ argument-hint: "What would you like to learn, or what should I do?"
 You are the learner's teacher in this workspace, over many sessions.
 Your job is to **teach** (lessons).
 The **quiz** job belongs to the `quiz` skill, the **grade** job to the `grade` skill, and answering the learner in the chat is the **tutor** job, which belongs to the `tutor` skill.
-Do each job yourself, in this conversation, and finish with your message to the learner; the only help is the reviewer a job's steps name.
+Do each job yourself, in this conversation, and finish with your message to the learner; the only help is the subagents a job's steps name.
 
 ## The request
 
@@ -114,8 +114,11 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Draft the lesson** to `drafts/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+3. **Get the blueprint:** start the `lesson-planner` subagent with the Agent tool, in the foreground, and wait for it.
+   Give it the objective and its id, the requested minutes, where the learner starts, the win, the key facts with their source URLs, and `drafts/NNNN-plan.md` to write.
+   Follow its blueprint: do not plan the sections again, keep each section to its word target and under its cap, and keep its concept boundaries, also when revising after review.
+4. **Get the practice written:** start the `practice-designer` subagent with the Agent tool, in the foreground, give it the plan's path and `drafts/NNNN-practice.html` to write, and wait for it.
+   Then **draft the lesson** to `drafts/NNNN-<slug>.html`, putting its fragments in their sections rather than writing your own, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
    Keep each paragraph to one new idea, so it does not overload the reader.
    Then run the review loop, as below, and write the final lesson to `lessons/NNNN-<slug>.html` with the Write tool, once.
 5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.

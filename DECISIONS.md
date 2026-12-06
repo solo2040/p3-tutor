@@ -36,9 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
-
----
+## On the automated metrics, none of the reviewer loops in c2-review truly earned their cost, though grade was the least wasteful. The grade reviewer added 107.8k tokens over c1-skills (611.0k vs. 503.2k, +21.4%) and caught nothing on the automated rubric, since c1-skills already scored 1.00 on verdict agreement and misconception hit with 0.00 false wrongs. By contrast, the teach reviewer clearly did not earn its cost, adding 649.8k tokens (1.44M vs. 790.2k, +82.2%) and nearly doubling runtime from 3.8 to 7.3 minutes while catching nothing that improved the automated checks—in fact, teach facts regressed from 1.00 to 0.83, with misconceptions (0) and dead links (0) unchanged and length ratio shifting slightly within the target band (0.71 to 0.75). The quiz loop similarly failed to justify its extra 192.3k tokens (431.6k vs. 239.3k, +80.4%), catching nothing on key agreement, wrong keys, or ambiguous items.
 
 ## 3. Step 3: whether splitting the teach job paid
 

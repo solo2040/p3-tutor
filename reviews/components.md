@@ -81,3 +81,21 @@ An example of a finished entry:
 - With and without: bench/runs/c1-skills/20261204-033642-agent-architecture-m30-r1 (without) and the c2-review full run (with); added in reviews/c2-review.md, Round 4
 - Review: TODO
 - Kept in final: TODO
+
+### practice-designer
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### lesson-planner
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 2 (without) and Round 3 (with)
+- Review: TODO
+- Kept in final: TODO
