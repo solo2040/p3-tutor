@@ -1,0 +1,59 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "2D Coordinate Frames and Homogeneous Transforms",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A 2D point is transformed by a 90-degree counterclockwise rotation and a translation of (3, 1) meters. How does the order of these two operations affect the final point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The order does not matter; rotating then translating always produces the same final point as translating then rotating."
+        },
+        {
+          "id": "b",
+          "text": "The order matters because rigid-body transform multiplication is non-commutative, so the two orders generally produce different final points."
+        },
+        {
+          "id": "c",
+          "text": "The order only matters when inverting the transform, because the inverse of any homogeneous transform is its transpose."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "Start with the 2D point (2, 0) meters. First rotate it 90 degrees counterclockwise about the origin, then translate it by (3, 1) meters. What is the new x-coordinate?",
+      "unit": "meters"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "In one or two sentences, why do we use 3x3 homogeneous transformation matrices instead of 2x2 matrices to represent 2D rigid-body transforms?"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A 2D point at (3, 4) meters is rotated 37 degrees counterclockwise about the origin with no translation. What is its distance from the origin after the rotation?",
+      "unit": "meters"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Given a 2D homogeneous transformation matrix T with 2x2 rotation block R and 2x1 translation vector p, what are the rotation block and translation vector of its inverse T^-1?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Is the inverse of a pure 2D rotation matrix R equal to its transpose R^T? Answer yes or no and briefly explain why."
+    }
+  ]
+}

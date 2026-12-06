@@ -1,0 +1,72 @@
+{
+  "id": "intro-to-robotics",
+  "title": "Introduction to Robotics: Transforms and Planar Kinematics",
+  "learner_summary": "An undergraduate computer science student with solid linear algebra, trigonometry, and Python skills who is taking their first robotics course. They understand 2D vectors and basic matrix multiplication, and have just finished a unit on 2D coordinate frames and homogeneous transformations.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": ["s1"],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Represent 2D positions and orientations using rotation matrices and homogeneous transformation matrices, and compose transforms in the correct order."
+    },
+    {
+      "id": "O2",
+      "text": "Compute the end-effector pose and reachable workspace of a planar 2-link (2R) revolute manipulator using forward kinematics."
+    },
+    {
+      "id": "O3",
+      "text": "Distinguish inverse kinematics from forward kinematics, identify multiple solutions (such as elbow-up vs. elbow-down), and recognize kinematic singularities."
+    },
+    {
+      "id": "O4",
+      "text": "Explain how proportional, integral, and derivative (PID) terms affect joint-space tracking error and stability in a closed-loop controller."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "For a planar 2R arm with link lengths L1 and L2 and relative joint angles theta1 and theta2, the end-effector position is x = L1*cos(theta1) + L2*cos(theta1 + theta2) and y = L1*sin(theta1) + L2*sin(theta1 + theta2)."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "In a planar 2R serial manipulator, the end-effector orientation angle in the base frame equals the sum of the joint angles, phi = theta1 + theta2."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "Forward kinematics maps any given set of joint angles to one unique end-effector pose (position and orientation)."
+    },
+    {
+      "id": "F2.4",
+      "objective": "O2",
+      "text": "The reachable workspace of a planar 2R arm with unrestricted joint limits is an annulus with outer radius L1 + L2 and inner radius |L1 - L2|."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "Rigid-body transform composition is commutative, so rotating then translating gives the same result as translating then rotating.",
+      "correction": "Matrix multiplication for rigid-body transforms is non-commutative; changing the order of rotation and translation changes the final pose."
+    },
+    {
+      "id": "M2",
+      "text": "The inverse of a homogeneous transformation matrix T is simply its transpose T^T.",
+      "correction": "Only pure rotation matrices are orthogonal (R^-1 = R^T); the inverse of a homogeneous transform with rotation R and translation p has rotation R^T and translation -R^T * p."
+    },
+    {
+      "id": "M3",
+      "text": "The second joint angle theta2 in a planar 2R arm is measured relative to the fixed base x-axis rather than relative to link 1.",
+      "correction": "In a serial manipulator, theta2 is measured relative to link 1, so link 2's angle in the base frame is theta1 + theta2."
+    },
+    {
+      "id": "M4",
+      "text": "Every reachable end-effector position has a single unique inverse kinematics solution.",
+      "correction": "A reachable pose can have multiple valid joint configurations (such as elbow-up and elbow-down in a 2R arm) or infinitely many in redundant manipulators."
+    }
+  ]
+}

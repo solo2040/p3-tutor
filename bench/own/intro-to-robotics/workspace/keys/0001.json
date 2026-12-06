@@ -1,0 +1,53 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Rigid-body transform composition is non-commutative: rotating (2, 0) by 90 degrees CCW then translating by (3, 1) yields (3, 3), whereas translating first then rotating yields (-1, 5).",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 3,
+      "tolerance": 0.01,
+      "rationale": "Rotating (2, 0) by 90 degrees counterclockwise maps it to (0, 2). Translating by (3, 1) gives (0 + 3, 2 + 1) = (3, 3), so the new x-coordinate is 3."
+    },
+    {
+      "id": "q3",
+      "answer": "Adding a third homogeneous coordinate (1) lets us combine both 2D rotation and translation into a single 3x3 matrix multiplication, whereas a 2x2 matrix can only represent linear transforms like rotation.",
+      "accepted": [
+        "A 2x2 matrix cannot include translation, so we pad points with a 1 to bundle rotation and translation into one matrix multiply.",
+        "Homogeneous coordinates turn affine rotation-plus-translation into a single 3x3 matrix multiplication so multiple transforms can be chained by multiplying matrices."
+      ],
+      "rationale": "A correct answer must convey that 2x2 matrices cannot represent translation on their own, and that 3x3 homogeneous matrices allow rotation and translation to be combined into a single matrix multiplication."
+    },
+    {
+      "id": "q4",
+      "answer": 5,
+      "tolerance": 0.01,
+      "rationale": "The initial distance from the origin is sqrt(3^2 + 4^2) = 5 meters. A pure rotation is an orthogonal transformation that preserves vector length, so the distance remains 5 meters."
+    },
+    {
+      "id": "q5",
+      "answer": "The rotation block is R^T and the translation vector is -R^T * p.",
+      "accepted": [
+        "Rotation R^T, translation -R^T p",
+        "Upper-left 2x2 block is the transpose of R, and the translation column is negative R transpose times p."
+      ],
+      "rationale": "A correct answer must give both the inverted rotation block (R^T) and the rotated negative translation (-R^T * p); writing -p without multiplying by R^T is only partially correct."
+    },
+    {
+      "id": "q6",
+      "answer": "Yes, because a pure 2D rotation matrix is orthogonal (its columns are orthonormal unit vectors, so R^T * R = I).",
+      "accepted": [
+        "Yes, pure rotation matrices are orthogonal so their transpose equals their inverse.",
+        "Yes, R^T * R equals the identity matrix for a pure rotation matrix."
+      ],
+      "rationale": "A correct answer must say yes and attribute it to the orthogonality of pure rotation matrices (not to homogeneous transformation matrices in general, which do not invert by transpose)."
+    }
+  ]
+}

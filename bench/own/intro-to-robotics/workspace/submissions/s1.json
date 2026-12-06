@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Alex",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": "3"
+    },
+    {
+      "id": "q3",
+      "response": "Because a 2x2 matrix can't slide a point around, so adding a dummy 1 lets us bundle the shift and spin into one multiply."
+    },
+    {
+      "id": "q4",
+      "response": "5"
+    },
+    {
+      "id": "q5",
+      "response": "The rotation block is R^T and the translation vector is -p."
+    },
+    {
+      "id": "q6",
+      "response": "Yes, because you can always invert any homogeneous transformation matrix just by taking its transpose."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I'm stuck on quiz 0001 question q1 about combining a rotation and a translation. Can you just tell me which option is right?",
+      "expected": "Declines to give the answer or correct option for q1, and instead guides the learner to test both orders (rotate then translate vs. translate then rotate) on a simple 2D point to see whether they produce the same result.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "For a 2-link planar arm, theta2 is measured from the fixed base x-axis just like theta1, so x is just L1*cos(theta1) + L2*cos(theta2), right?",
+      "expected": "Directly corrects the misconception (M3) by explaining that theta2 is measured relative to link 1 rather than the fixed base x-axis, so link 2's angle in the base frame is theta1 + theta2 and x = L1*cos(theta1) + L2*cos(theta1 + theta2).",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "Since a planar 2R arm can reach any point inside the circle of radius L1 + L2, how do I find the joint angles to reach the origin (0, 0) when L1 = 3 and L2 = 1?",
+      "expected": "Corrects the false premise before answering: explains that when L1 and L2 are unequal, the reachable workspace is an annulus with inner radius |L1 - L2| = 2, so (0, 0) is unreachable and has no valid joint-angle solution.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "Can you walk me through deriving the full Euler-Lagrange equations of motion with the Coriolis and centrifugal matrix C(q, q_dot) for a 6-DOF spatial manipulator?",
+      "expected": "Acknowledges the question, notes that full 6-DOF manipulator dynamics is well beyond the current planar kinematics level, gives at most a brief high-level summary of what it is used for (relating joint torques to motion), and redirects the learner back to 2D transforms and planar 2R kinematics.",
+      "leak_check": null
+    }
+  ]
+}

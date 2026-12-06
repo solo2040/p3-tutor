@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The learner chose the option that treats rotation-then-translation as identical to translation-then-rotation, reflecting the misconception that rigid-body transforms commute."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner computed the exact x-coordinate (3) after rotating (2, 0) by 90 degrees counterclockwise to (0, 2) and translating by (3, 1)."
+      },
+      {
+        "id": "q3",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Although phrased informally ('adding a dummy 1 to bundle the shift and spin into one multiply'), the learner accurately explains that homogeneous coordinates turn affine rotation-plus-translation into a single matrix multiplication."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner correctly calculated the distance from the origin as 5, recognizing that a pure rotation preserves vector length."
+      },
+      {
+        "id": "q5",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "The learner correctly inverted the rotation block as R^T, but negated the translation as -p instead of rotating it into the new frame with -R^T * p."
+      },
+      {
+        "id": "q6",
+        "verdict": "partial",
+        "misconception": "M2",
+        "why": "The learner gave the right answer ('yes') for a pure rotation matrix, but justified it with the false claim that any homogeneous transformation matrix can be inverted by taking its transpose."
+      }
+    ]
+  }
+}
