@@ -69,94 +69,72 @@ The review did a great job of removing unnessesary analogies but using them when
 
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:** bench/runs/c2-review/20261205-233444-agent-architecture-m30-r1
 
 **Live tries:**
-
-TODO
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Pedagogy
 
-Rating: TODO
-
-TODO
+Rating: 4
 
 #### Alignment with the learning goal
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+Adding a blank memory-plan decision table at the end of the practice section would definently help
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+Could make q2 a 1 sentence justification to make sure students understand why rather than just a 50/50
 
 #### Coverage of the lesson's core
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Wording and possible misreadings
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Writing quality
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Alignment with the learning goal
 
-Rating: TODO
-
-TODO
+Rating: 4
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
-TODO
+Include a concise model answer for q6—matching the format used in q5—that mentions parameter schemas alongside tool names and descriptions so the learner has a clear benchmark for full credit.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 ### Compared with the previous step
 
-TODO
-
 ### What the next step should fix
 
-TODO
+The next refinement pass should focus on closing the gap between understanding and demonstrating the skill, while adding lightweight deterministic checks across the pipeline.
