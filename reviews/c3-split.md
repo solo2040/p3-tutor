@@ -40,42 +40,30 @@ Subagent helped with both making more readable, cleaner check yourself questions
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261206-005524-agent-architecture-m30-r1
 
 **Live tries:**
-
-TODO
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Pedagogy
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Alignment with the learning goal
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Overall quality
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 ### Compared with the previous step
 
-TODO
-
 ### What the next step should fix
 
-TODO
+Next steps should focus on adding cheap deterministic checks that keep the quality to improve cost metrics

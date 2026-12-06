@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop: the model selects an action, the action is run, and the result returns to the model. A longer prompt or a larger model changes what a single call can do, but does not by itself create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model's output is only a request naming the tool and its arguments (the input values, here the machine and the date). The program then runs check_calendar; hold this against your reasoning in question 4, which contradicts it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Incorrect. After 40 steps the agent is still making the same edit and receiving the same failing test, so there is no sign of progress and no guarantee that further steps will produce any; each one still costs money. The agent program needs a stopping condition (a rule that ends the loop), here a step limit that halts and reports what has happened so that a person can intervene."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count of 4 is correct, but the reason is wrong: the model runs no tool, because it can only take in text and produce text. In each of three calls it writes a request, and the program, which holds the tool's code, runs it and returns the result; the fourth call writes the answer. When tracing a run, record 'model requests' and 'program runs' as two separate steps."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct on both parts: the result becomes input to the model, and the model uses it to decide what to do next. In precise terms, the program adds the result to the model's input and calls the model again, so each 'turn' in your description is a separate model call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly correct: the name is one thing the model reads, but it is not the only one. The program also gives it each tool's description (what the tool does) and its parameters (the inputs it accepts), and the model chooses from all of these. A name alone can mislead: check_calendar does not say whether it covers machine bookings or class dates, whereas a description such as 'Returns the bookings for a machine on a given date' does."
+    }
+  ],
+  "summary": "You have the structure of the loop, the form of a tool request and the return of results. The priority is to separate two roles: the model requests a tool, and the program runs it; your answer to question 4 still assigns the running to the model. Also revisit stopping conditions (question 3) and what a tool description contains (question 6). Next step: trace the laser cutter request in four model calls, writing beside each step whether the model or the program performs it."
+}

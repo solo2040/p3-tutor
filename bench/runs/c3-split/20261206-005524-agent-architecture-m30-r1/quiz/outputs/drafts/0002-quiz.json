@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this program, model() calls a language model, which sees the conversation so far, and run() executes a tool:\n\nreply = model(question, tools)\nsteps = 0\nwhile reply.wants_tool and steps < 8:\n    result = run(reply.tool, reply.args)\n    reply = model(result, tools)\n    steps += 1\n\nWhich classification, with its reason, is correct?",
+      "options": [
+        {"id": "a", "text": "Workflow: the program's own code is what runs each tool that gets requested"},
+        {"id": "b", "text": "Workflow: the program's step limit ensures that the loop ends by eight steps"},
+        {"id": "c", "text": "Agent: the program calls the model repeatedly while handling a single question"},
+        {"id": "d", "text": "Agent: the model's replies determine which tools are run and in what order"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a prototype, the model reads each message and labels it \"booking\" or \"manual question\". Python code then runs the series of steps written for that label, which includes tool calls and further model calls, and finishes. A teammate asks whether this is an agent. Which reply is best?",
+      "options": [
+        {"id": "a", "text": "Yes, because the model's label changes which series of steps is run next"},
+        {"id": "b", "text": "Yes, because the system combines several model calls with working tools"},
+        {"id": "c", "text": "No, because the code lays out what follows each label and when to finish"},
+        {"id": "d", "text": "No, because the model itself never runs any of the tools in those steps"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For which of these makerspace jobs is there the strongest case for using an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Reserving the laser cutter for a trained student at the time they request"},
+        {"id": "b", "text": "Finding why a student's 3D prints keep failing, using replies and manuals"},
+        {"id": "c", "text": "Sending every member a monthly total of the hours they booked per machine"},
+        {"id": "d", "text": "Translating all 200 pages of the laser cutter manual into Spanish, in order"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your team compares two designs for handling bookings. The agent design uses 4 model calls per booking; the fixed workflow design uses 2. Assume every model call costs 0.4 cents and the assistant handles 3,000 bookings per month. How many dollars per month does the workflow design save in model costs?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "An agent has the tools check_training and book_machine. Its instructions say to book only for trained students, yet in testing it occasionally books without checking. In one sentence, what change to the design would guarantee that this cannot happen?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your agent answers manual questions. In the logs of 500 requests, it always searched the manuals, then opened the top page, then wrote an answer, and this served the students well. In one or two sentences, what design change would you propose, and what is one benefit?"
+    }
+  ]
+}

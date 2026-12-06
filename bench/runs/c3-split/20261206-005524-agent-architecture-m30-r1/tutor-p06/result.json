@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 14392,
+  "stop_reason": "end_turn",
+  "session_id": "c5cfb9bc-8c6e-45cb-a6f2-564d5e5119ea",
+  "total_cost_usd": 0.11743279999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 22576,
+    "cache_read_input_tokens": 111228,
+    "output_tokens": 1599,
+    "output_tokens_details": {
+      "thinking_tokens": 974
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22576,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 205,
+        "cache_read_input_tokens": 36666,
+        "cache_creation_input_tokens": 1104,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1104
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1599,
+      "cacheReadInputTokens": 111228,
+      "cacheCreationInputTokens": 22576,
+      "webSearchRequests": 0,
+      "costUSD": 0.11743279999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 974,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22576,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "In the larger architecture, tool calling is what connects a language model to things outside its training and the text it has been given, such as today's booking calendar for your makerspace.\n\nI am withholding the full analogy for now. Quiz 0001 has not been graded, and a step-by-step account of tool calling would answer several of its items. You have two attempts on file, so grading can proceed immediately: say **\"grade quiz 0001\"**. I can then give you the everyday analogy, without code, aimed at whatever your answers show is unclear.\n\nIn the meantime, how would you currently describe what happens when your assistant uses a tool, and at which point do you become unsure?",
+  "ttft_ms": 1174,
+  "type": "result",
+  "duration_ms": 15391,
+  "uuid": "c7a35090-8299-452b-b5b5-3982ef2534ea",
+  "ttft_stream_ms": 536,
+  "time_to_request_ms": 149,
+  "first_content_frame_ms": 537,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1599,
+      "cacheReadInputTokens": 111228,
+      "cacheCreationInputTokens": 22576,
+      "webSearchRequests": 0,
+      "costUSD": 0.11743279999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 974,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22576,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-27T18:34:13.783Z",
+  "written_at": "2026-12-06T00:57:30.287Z"
+}

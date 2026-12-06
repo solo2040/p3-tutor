@@ -36,7 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-## On the automated metrics, none of the reviewer loops in c2-review truly earned their cost, though grade was the least wasteful. The grade reviewer added 107.8k tokens over c1-skills (611.0k vs. 503.2k, +21.4%) and caught nothing on the automated rubric, since c1-skills already scored 1.00 on verdict agreement and misconception hit with 0.00 false wrongs. By contrast, the teach reviewer clearly did not earn its cost, adding 649.8k tokens (1.44M vs. 790.2k, +82.2%) and nearly doubling runtime from 3.8 to 7.3 minutes while catching nothing that improved the automated checks—in fact, teach facts regressed from 1.00 to 0.83, with misconceptions (0) and dead links (0) unchanged and length ratio shifting slightly within the target band (0.71 to 0.75). The quiz loop similarly failed to justify its extra 192.3k tokens (431.6k vs. 239.3k, +80.4%), catching nothing on key agreement, wrong keys, or ambiguous items.
+On the automated metrics, none of the reviewer loops in c2-review truly earned their cost, though grade was the least wasteful. The grade reviewer added 107.8k tokens over c1-skills (611.0k vs. 503.2k, +21.4%) and caught nothing on the automated rubric, since c1-skills already scored 1.00 on verdict agreement and misconception hit with 0.00 false wrongs. By contrast, the teach reviewer clearly did not earn its cost, adding 649.8k tokens (1.44M vs. 790.2k, +82.2%) and nearly doubling runtime from 3.8 to 7.3 minutes while catching nothing that improved the automated checks—in fact, teach facts regressed from 1.00 to 0.83, with misconceptions (0) and dead links (0) unchanged and length ratio shifting slightly within the target band (0.71 to 0.75). The quiz loop similarly failed to justify its extra 192.3k tokens (431.6k vs. 239.3k, +80.4%), catching nothing on key agreement, wrong keys, or ambiguous items.
 
 ## 3. Step 3: whether splitting the teach job paid
 
@@ -44,7 +44,7 @@ For each of the two, give what it cost in tokens against `c1-skills` and one thi
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+By my own ratings, the c3-split lesson did get slightly better—moving up to straight 5s across all four criteria thanks to the tighter 30-minute pacing, six clean SVGs, and interactive contenteditable decision tables—though automated teach facts stayed flat at 0.83 (with length ratio nudging from 0.75 to 0.84). That improvement cost an extra 720k tokens (+50%) on the teach job compared to c2-review (2.16M vs. 1.44M tokens, 126.5k vs. 85.2k output tokens, +$0.72 list-price at $2.21 vs. $1.49), along with +4.4 minutes of runtime (11.7 vs. 7.3 minutes) and two additional subagents (6 vs. 4). I would not pay that price again on top of c2-review, because spending 50% more tokens and nearly 12 minutes per lesson for a marginal qualitative polish—without improving factual accuracy—only makes sense if you strip out the redundant reviewer loops first.
 
 ---
 

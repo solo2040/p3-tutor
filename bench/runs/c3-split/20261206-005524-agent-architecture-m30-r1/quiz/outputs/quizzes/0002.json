@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this program, model() calls a language model, which sees the conversation so far, and run() executes a tool:\n\nreply = model(question, tools)\nsteps = 0\nwhile reply.wants_tool and steps < 8:\n    result = run(reply.tool, reply.args)\n    reply = model(result, tools)\n    steps += 1\n\nWhich classification, with its reason, is correct?",
+      "options": [
+        {"id": "a", "text": "Workflow: the program's own code is what runs each tool that gets requested"},
+        {"id": "b", "text": "Workflow: the model's turns are cut off by the program after eight steps"},
+        {"id": "c", "text": "Agent: the program calls the model repeatedly while handling a single question"},
+        {"id": "d", "text": "Agent: the model's replies determine which tools are run and in what order"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a prototype, the model reads each message and labels it \"booking\" or \"manual question\". For a booking, Python code then has the model pick out the date, checks the calendar, and has the model word a reply. For a manual question, the code searches the manuals and has the model answer from the page found. A teammate asks whether this is an agent. Which reply is best?",
+      "options": [
+        {"id": "a", "text": "Yes, because the model's label changes which series of steps is run next"},
+        {"id": "b", "text": "Yes, because the system combines several model calls with working tools"},
+        {"id": "c", "text": "No, because once the label is given, the model cannot alter what comes next"},
+        {"id": "d", "text": "No, because the model itself never runs any of the tools in those steps"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For which of these makerspace jobs is there the strongest case for using an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Checking whether a student may use the laser cutter in the slot they name"},
+        {"id": "b", "text": "Finding why a student's 3D prints keep failing, by questions and manuals"},
+        {"id": "c", "text": "Finding which members are overdue for retraining, from their training dates"},
+        {"id": "d", "text": "Finding every safety warning in a 200-page manual, going page by page"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A student reports a broken machine. Handling this takes three tools: find_machine, check_open_reports and create_ticket. In design A, an agent, each model call either requests exactly one tool or writes the final reply. In design B, a fixed workflow, the model is called only to read the student's message and to write the final reply. Each model call costs 0.4 cents and there are 3,000 such reports per month. How many dollars per month does design B save in model costs?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "An agent has the tools check_training and book_machine. Its instructions say to book only for trained students, yet in testing it occasionally books without checking. In one sentence, what change to the design would guarantee that this cannot happen?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your model budget is small. Your agent answers manual questions, and in the logs of 500 requests it always searched the manuals, then opened the top page, then wrote an answer, which served the students well. In one or two sentences, what change to who decides the order of steps would you propose, and what is one benefit?"
+    }
+  ]
+}

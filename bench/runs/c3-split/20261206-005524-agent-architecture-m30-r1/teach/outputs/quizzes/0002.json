@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Midway through a visit, your program drops the student's first message from the list it sends. That message named the student's material. On the next request, what can the model do about the material?",
+      "options": [
+        {"id": "a", "text": "Recall it, since it already read that message"},
+        {"id": "b", "text": "Know it only if other input states it"},
+        {"id": "c", "text": "Fetch it from its own copy of chats"},
+        {"id": "d", "text": "Keep it until the visit has fully ended"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A model has an 8,000-token context window. Instructions and tool descriptions take 1,200 tokens, the history 4,300 and the new question 100. You must leave 800 tokens for the reply. What is the largest number of whole 400-token manual chunks you can add?",
+      "unit": "chunks"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Yesterday your agent wrote a note saying that printer 3's nozzle had been replaced. Today a new session starts and the note file is intact. Complete in one or two words: the model can use this fact only if the note's text is placed in its ____."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A search returns the chunk \"Preheat for ten minutes before starting.\" It names no machine, and the assistant applies it to the wrong one. Which change addresses the cause most directly?",
+      "options": [
+        {"id": "a", "text": "Cut all the manuals into much smaller chunks"},
+        {"id": "b", "text": "Retrieve many more chunks for every single question"},
+        {"id": "c", "text": "Attach the machine and section names to chunks"},
+        {"id": "d", "text": "Tell the model to remember each machine's rules"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Every request currently includes a 6,000-token reference document. You replace it with three retrieved chunks of 300 tokens each. Input costs 1 invented cent per 1,000 tokens, with no caching. How many invented cents do you save over 20 requests?",
+      "unit": "invented cents"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct (d). The defining feature is the cycle of choosing an action, having it run and receiving the result; a longer prompt or a larger model changes what one call can do, but does not by itself create that cycle."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: you chose (a), but the model cannot open the booking system; its output is only text. The answer is (c): it outputs a tool call, meaning a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments (the input values). The program around the model runs the function and returns the calendar entries to the model."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct (b). A step limit is a stopping condition enforced by the program, so it holds even when the model keeps repeating the same edit; reporting what happened lets a person take over."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: the answer is 4, not 1. The model does not run tools; each time it requests one, its output ends there, the program runs the tool, and the model must be called again to see the result. The sequence is: call 1 requests check_calendar, call 2 requests search_manuals, call 3 requests check_training_record, call 4 writes the final answer. This matters for your budget, because every one of those calls is paid model usage."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The action is right: the program sends the result back to the model. The reason, which the question also asked for, is missing. The model has not seen the result until it arrives as input to a further call; with it, the model decides whether to request another tool or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first sentence is correct: the model chooses from the tool names and descriptions it is given (descriptions also list each tool's parameters, the inputs it takes). The second is false: a model retains nothing from earlier sessions on its own. For past tool choices to influence a new request, the program must save them and include them in the model's input."
+    }
+  ],
+  "summary": "Score: 2 correct, 2 partial, 2 wrong. You identified the defining loop and the need for a step limit. The main error, seen in q2 and q4, is the belief that the model carries out tools itself: the model only requests, the program executes, and each result reaches the model through another call. Separately, memory between sessions is not automatic (q6), and an answer that is asked for a reason needs one (q5). Next step: write out the laser cutter request from q4 as a two-column trace, 'model outputs' and 'program does', one row per model call."
+}

@@ -1,0 +1,259 @@
+<!-- Shared style for the blank tables: move into the lesson's <style> block. -->
+<style>
+  table.fill th, table.fill td { border: 1px solid var(--rule); }
+  table.fill td { height: 2.6rem; }
+  table.fill td[contenteditable]:focus { outline: 2px solid var(--accent); }
+</style>
+
+
+<!-- Section: P0, id "start" (warm-up) -->
+<div class="check">
+  <span class="label">Recall</span>
+  <p>A language model receives an input. Nothing in it mentions today's bookings.</p>
+  <p><strong>Can the model state them reliably? Answer yes or no, with one sentence of reason.</strong></p>
+  <details>
+    <summary>Check your answer</summary>
+    <p>No. It has only its training and the text it is given, and neither reliably supplies today's bookings. A fluent, confident reply could still be wrong or outdated.</p>
+  </details>
+</div>
+
+
+<!-- Section: P1, id "window", check (a) -->
+<div class="check">
+  <span class="label">Check yourself</span>
+  <p>A manual page has 3,500 English characters. Assume 3.5 characters per token.</p>
+  <p><strong>About how many tokens is it? Answer with one number.</strong></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>About 1,000: 3,500 / 3.5. An answer of 3,500 counts characters as tokens; 12,250 multiplies instead of dividing. The figure is an estimate, since the ratio varies.</p>
+  </details>
+</div>
+
+<!-- Section: P1, id "window", check (b) -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>In an invented 10,000-token window, the input takes 9,500 tokens. The reply is expected to need 700.</p>
+  <p><strong>Which change is needed? Pick one.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="The reply counts toward the window too. Only 500 tokens are free.">Nothing, because replies sit outside it</button></li>
+    <li><button type="button" data-correct="true" data-why="The reply needs 700 and 500 are free, so the input must shrink by at least 200.">Remove at least 200 input tokens</button></li>
+    <li><button type="button" data-correct="false" data-why="700 is the whole reply. 500 tokens are already free, so the shortfall is 200.">Remove at least 700 input tokens</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Remove at least 200. Output counts, and only the shortfall must go.</p>
+  </details>
+</div>
+
+
+<!-- Section: P2, id "history", check -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A student has been discussing a print with the assistant. The program now sends only the newest message: <em>And how long should it cool?</em></p>
+  <p><strong>What happens? Pick one.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="The model is stateless. A chat screen shows earlier turns, but the model sees only what this request sends.">It recalls the print from earlier</button></li>
+    <li><button type="button" data-correct="false" data-why="Nothing here gives it a way to fetch them. The program must send the session history.">It fetches the earlier turns itself</button></li>
+    <li><button type="button" data-correct="true" data-why="The word it points to something in earlier turns, and those were not sent. The program saved them, perhaps, but the model does not have them.">It cannot tell what 'it' is</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>It cannot tell. Earlier turns reach the model only if re-sent.</p>
+  </details>
+</div>
+
+
+<!-- Section: P3, id "growth", check (a). Follows the four-request worked table. -->
+<div class="check">
+  <span class="label">Check yourself</span>
+  <p>Extend the table by a fifth request, again 500 tokens larger. The invented price is 1 invented cent per 1,000 input tokens.</p>
+  <p><strong>What do all five requests cost together? Answer with one number, in invented cents.</strong></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>15. The fifth request is 4,000 tokens, and 11,000 + 4,000 = 15,000. An answer of 4 prices only the last request; 20 wrongly makes all five that large.</p>
+  </details>
+</div>
+
+<!-- Section: P3, id "growth", check (b) -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A team proposes attaching every manual to every request, because the window is large enough.</p>
+  <p><strong>Which reply is best? Pick one.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="true" data-why="Every token sent is paid for on each request, and context rot can reduce accuracy. Fitting is not the same as helping.">It costs more and may answer worse</button></li>
+    <li><button type="button" data-correct="false" data-why="Fitting only avoids the size error. The cost and the competition for attention remain.">Agreed, because anything that fits is harmless</button></li>
+    <li><button type="button" data-correct="false" data-why="Prompt caching changes what is paid, not what counts toward the window. It frees no space.">Agreed, if prompt caching frees window space</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>The first: cost on every request, and possible loss of accuracy.</p>
+  </details>
+</div>
+
+
+<!-- Section: P4, id "trim", check -->
+<div class="check">
+  <span class="label">Check yourself</span>
+  <p>The program is about to compact a history. The student's fault is not yet fixed.</p>
+  <p><strong>Which items must the summary keep? Write keep or drop, with a few words of reason.</strong></p>
+  <table class="fill">
+    <thead><tr><th>Item</th><th>Keep or drop</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Student's error code</td><td contenteditable="true" aria-label="Error code: keep or drop"></td><td contenteditable="true" aria-label="Error code: reason"></td></tr>
+      <tr><td>Calendar listing, already acted on</td><td contenteditable="true" aria-label="Calendar listing: keep or drop"></td><td contenteditable="true" aria-label="Calendar listing: reason"></td></tr>
+      <tr><td>Confirmed booking time</td><td contenteditable="true" aria-label="Booking time: keep or drop"></td><td contenteditable="true" aria-label="Booking time: reason"></td></tr>
+      <tr><td>Small talk</td><td contenteditable="true" aria-label="Small talk: keep or drop"></td><td contenteditable="true" aria-label="Small talk: reason"></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Show a model answer</summary>
+    <ul>
+      <li>Error code: keep. The fault is open.</li>
+      <li>Listing: drop. It is stale bulk, though keeping it can seem safer.</li>
+      <li>Booking time: keep. It is the live result of that listing.</li>
+      <li>Small talk: drop. No later step needs it.</li>
+    </ul>
+  </details>
+</div>
+
+
+<!-- Section: P5, id "longterm", check (a) -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A student finished laser training last week. On a new visit, the assistant does not know this.</p>
+  <p><strong>What is the most likely cause? Pick one.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="The model keeps nothing between calls, however recent or important the fact.">The model should have recalled it itself</button></li>
+    <li><button type="button" data-correct="true" data-why="The fact must be written to storage and then read into the context. A failure at either step hides it.">The program never saved or loaded it</button></li>
+    <li><button type="button" data-correct="false" data-why="Window size limits a request. It does not decide what is stored for later visits.">The window was too small last week</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>The program never saved it or never loaded it.</p>
+  </details>
+</div>
+
+<!-- Section: P5, id "longterm", check (b) -->
+<div class="check">
+  <span class="label">Check yourself</span>
+  <p><strong>Where does each fact go? Write long-term memory, notes, or check live.</strong></p>
+  <table class="fill">
+    <thead><tr><th>Fact</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>The student prefers metric units.</td><td contenteditable="true" aria-label="Metric units: where"></td></tr>
+      <tr><td>The printer is free at this moment.</td><td contenteditable="true" aria-label="Printer free: where"></td></tr>
+      <tr><td>Steps done in a long troubleshooting task.</td><td contenteditable="true" aria-label="Steps done: where"></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Show the answer</summary>
+    <ul>
+      <li>Units: long-term memory. It is stable; asking each visit wastes effort.</li>
+      <li>Printer: check live. A saved value goes stale.</li>
+      <li>Steps: notes. The agent needs its progress even if the window is cleared; history alone may not survive that.</li>
+    </ul>
+  </details>
+</div>
+
+
+<!-- Section: P6, id "retrieve", check -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>The assistant has two sources:</p>
+  <ul>
+    <li>a two-page safety sheet, needed in every request;</li>
+    <li>the full set of manuals.</li>
+  </ul>
+  <p><strong>Which is the better one to send whole, and why? Pick one.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="More possible answers also means far more tokens on every request, mostly irrelevant ones.">The manuals, as they answer more questions</button></li>
+    <li><button type="button" data-correct="false" data-why="Right source, incomplete reason. Importance alone does not settle it; small size and constant need do.">The sheet, as it concerns safety matters</button></li>
+    <li><button type="button" data-correct="true" data-why="It costs little to send, and searching would add a step that could miss something always needed.">The sheet, being small and always needed</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>The sheet: it is small and needed every time. Retrieve from the manuals.</p>
+  </details>
+</div>
+
+
+<!-- Section: P7, id "match", check -->
+<div class="check">
+  <span class="label">Check yourself</span>
+  <p><strong>Which method suits each query? Write embeddings or BM25. Then give one sentence on why to combine them.</strong></p>
+  <table class="fill">
+    <thead><tr><th>Query</th><th>Method</th></tr></thead>
+    <tbody>
+      <tr><td>error E-07</td><td contenteditable="true" aria-label="error E-07: method"></td></tr>
+      <tr><td>why does my cut edge look burnt?</td><td contenteditable="true" aria-label="Burnt edge: method"></td></tr>
+      <tr><td>Why combine them?</td><td contenteditable="true" aria-label="Why combine them"></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Show the answer</summary>
+    <ul>
+      <li>E-07: BM25. The exact code matters; similar meaning could surface the wrong code.</li>
+      <li>Burnt edge: embeddings. The manual may use different words, which exact matching misses.</li>
+      <li>Combine: students send both kinds of query, sometimes in one message.</li>
+    </ul>
+  </details>
+</div>
+
+
+<!-- Section: P8, id "place", worked example (place Figure 6 before this) -->
+<div class="box worked">
+  <span class="label">Worked example</span>
+  <p><em>Printer 2 stopped with code E-17. I had my printer training in September. Can I rebook it for Thursday?</em></p>
+  <p>Token sizes are invented.</p>
+  <ol>
+    <li><strong>Message with E-17</strong> (40): this request, then session history. Needed now and in follow-ups.</li>
+    <li><strong>E-17 manual passage</strong> (400): retrieve by exact match. Only this part is relevant.</li>
+    <li><strong>Training status</strong> (50): load the long-term record. The program should check it, not rely on the student's claim.</li>
+    <li><strong>Thursday's bookings</strong> (300): fetch live with a tool into context; do not save, as they change.</li>
+  </ol>
+  <p>Tally: 790 input tokens, or 0.79 invented cents per request carrying all four, at the invented price of 1 invented cent per 1,000. All arrive through the context window (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>, <a href="https://platform.claude.com/docs/en/about-claude/glossary">glossary</a>); aim for the <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">smallest high-signal set</a>.</p>
+</div>
+
+<!-- Section: P8, id "place", faded practice and own item (last element of the practice section) -->
+<div class="check">
+  <span class="label">Your turn</span>
+  <p>A robotics club member is using a CNC router. Row 1 is done. Row 7 is an item from your own project.</p>
+  <p><strong>Fill each empty cell: home, short reason, and invented cents per request that includes the item.</strong></p>
+  <p>Homes: this request, session history, long-term memory, notes, retrieve, fetch live. Price: 1 invented cent per 1,000 input tokens.</p>
+  <table class="fill">
+    <thead><tr><th>Item (tokens)</th><th>Home</th><th>Reason</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td>1. Safety rule for every request (100)</td><td>This request, every time</td><td>Always applies</td><td>0.1</td></tr>
+      <tr><td>2. Spindle ground five minutes ago (20)</td><td contenteditable="true" aria-label="Row 2 home"></td><td contenteditable="true" aria-label="Row 2 reason"></td><td contenteditable="true" aria-label="Row 2 cost"></td></tr>
+      <tr><td>3. Completed CNC induction (50)</td><td contenteditable="true" aria-label="Row 3 home"></td><td contenteditable="true" aria-label="Row 3 reason"></td><td contenteditable="true" aria-label="Row 3 cost"></td></tr>
+      <tr><td>4. Manual's feed-rate table (400)</td><td contenteditable="true" aria-label="Row 4 home"></td><td contenteditable="true" aria-label="Row 4 reason"></td><td contenteditable="true" aria-label="Row 4 cost"></td></tr>
+      <tr><td>5. Current booking slots (300)</td><td contenteditable="true" aria-label="Row 5 home"></td><td contenteditable="true" aria-label="Row 5 reason"></td><td contenteditable="true" aria-label="Row 5 cost"></td></tr>
+      <tr><td>6. Long calibration, steps 1-3 done (60)</td><td contenteditable="true" aria-label="Row 6 home"></td><td contenteditable="true" aria-label="Row 6 reason"></td><td contenteditable="true" aria-label="Row 6 cost"></td></tr>
+      <tr><td contenteditable="true" aria-label="Row 7 your own item and its token estimate">7.</td><td contenteditable="true" aria-label="Row 7 home"></td><td contenteditable="true" aria-label="Row 7 reason"></td><td contenteditable="true" aria-label="Row 7 cost"></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Show a solution</summary>
+    <table>
+      <thead><tr><th>Row</th><th>Home</th><th>Reason, and the trap</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td>Session history</td><td>Matters this visit; the model will not retain it unsent. Also record it if staff need it later.</td><td>0.02</td></tr>
+        <tr><td>3</td><td>Long-term memory</td><td>Stays true across visits; history ends with the session.</td><td>0.05</td></tr>
+        <tr><td>4</td><td>Retrieve</td><td>Needed only for some questions; sending every manual wastes tokens.</td><td>0.4</td></tr>
+        <tr><td>5</td><td>Fetch live</td><td>Changes quickly; a saved copy misleads.</td><td>0.3</td></tr>
+        <tr><td>6</td><td>Notes</td><td>Progress must survive clearing or compaction; a summary may lose it.</td><td>0.06</td></tr>
+      </tbody>
+    </table>
+    <p>Check row 7:</p>
+    <ul>
+      <li>Does the home match how long it is needed and stays true?</li>
+      <li>Does it reach the model through the context window?</li>
+      <li>Is the cost tokens / 1,000, in invented cents?</li>
+    </ul>
+  </details>
+</div>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; background: var(--bg); color: var(--text); font-family: Cambria, Georgia, serif; line-height: 1.5; }
+    h2 { font-size: 1.15rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); padding: 0.35rem 0.5rem; }
+    a { color: var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>Full lesson: <a href="../lessons/0001-context-and-memory.html">What the model sees, and what the assistant keeps</a></p>
+  <h2>Window budget</h2>
+  <p>Instructions + tool descriptions + history + tool results and documents + reply &le; context window. Estimate tokens from characters (3.5 per token on one provider's earlier models; newer ones count about 30% more). Cost grows with every re-sent token.</p>
+  <h2>Where does it live?</h2>
+  <table>
+    <thead><tr><th>Information</th><th>Home</th></tr></thead>
+    <tbody>
+      <tr><td>Needed to answer now</td><td>This request</td></tr>
+      <tr><td>Arose this visit, needed again</td><td>Session history</td></tr>
+      <tr><td>Stable across visits</td><td>Long-term memory</td></tr>
+      <tr><td>Task progress that must survive compaction</td><td>Notes</td></tr>
+      <tr><td>In the manuals</td><td>Retrieve chunks</td></tr>
+      <tr><td>Changes minute to minute</td><td>Fetch live with a tool</td></tr>
+    </tbody>
+  </table>
+  <p>Several may apply. All reach the model only through the context window.</p>
+  <h2>Keeping it small</h2>
+  <p>Compaction: summarize and continue (details can be lost). Clear stale tool results. Retrieve only what is needed.</p>
+  <h2>Search</h2>
+  <p>Embeddings match meaning. BM25 matches exact words and codes. Combine them, and keep machine and section names with each chunk.</p>
+</body>
+</html>

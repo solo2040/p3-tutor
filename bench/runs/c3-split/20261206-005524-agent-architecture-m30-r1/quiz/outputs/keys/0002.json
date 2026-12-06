@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "The code supplies the loop and a safety limit, but which tool runs next, and whether to continue, follows from the model's replies, so the model directs the control flow. Code running the tools (a) or capping the steps (b) is normal for agents, and repeated model calls (c) also occur in workflows."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "This is routing, a workflow: the model chooses among branches, but the code defines each path and its end. A single model decision (a) or the presence of tools and several calls (b) does not make an agent; in an agent too the model does not run tools itself (d).",
+      "distractors": {"d": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "In diagnosis the next question or lookup depends on what the last one revealed, so the steps cannot be written in advance. The slot check, the retraining list and the page-by-page search follow steps known beforehand, however large the job."
+    },
+    {
+      "id": "q4",
+      "answer": 24,
+      "tolerance": 0,
+      "rationale": "The agent needs 4 calls (three tool requests and the final reply) and the workflow 2, so the saving is 2 x 3,000 x 0.4 cents = 2,400 cents = 24 dollars. An answer of 48 is the agent's whole monthly cost rather than the saving, and 2400 is the saving left in cents."
+    },
+    {
+      "id": "q5",
+      "answer": "Have the program's code check training before any booking and refuse to book if the student is not trained.",
+      "accepted": [
+        "Enforce the training check in code.",
+        "Use a fixed workflow in which code always checks training before booking.",
+        "Make book_machine itself check training and reject untrained students."
+      ],
+      "rationale": "Only a check enforced by code can guarantee it; instructions to the model make the behaviour likely, not certain. Stronger or longer instructions alone are wrong."
+    },
+    {
+      "id": "q6",
+      "answer": "Let code, not the model, fix the order (a workflow: search, open the top page, answer); it is cheaper.",
+      "accepted": [
+        "Use a fixed workflow; it is cheaper.",
+        "Use a fixed workflow; it is more predictable.",
+        "Use a fixed workflow; it is faster."
+      ],
+      "rationale": "The path has not varied, so code can own it, giving lower cost (no model calls just to choose the next step), lower latency, more predictability or easier testing. Full credit needs the change and one valid benefit; only one of the two is partial."
+    }
+  ]
+}
