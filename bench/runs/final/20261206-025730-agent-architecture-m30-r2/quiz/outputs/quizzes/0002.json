@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who controls the next step",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for the makerspace assistant. Which one is an agent?",
+      "options": [
+        {"id": "a", "text": "A model reads the calendar result, and code then books by set rules"},
+        {"id": "b", "text": "A model pulls out the date and machine, and code does the rest"},
+        {"id": "c", "text": "A model searches the manuals once or more, until it judges it has enough"},
+        {"id": "d", "text": "A model judges whether a draft is clear, and code then revises it once"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program asks a model to label each student message as \"manual question\" or \"booking\". The code then runs the series of steps the team wrote for that label. A teammate says, \"The model chooses the path, so this is an agent.\" Is the teammate correct? Answer yes or no, and give the reason in one sentence."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Makerspace rules say that a student's training record must be checked before any booking is made. Which proposal guarantees that this rule is followed?",
+      "options": [
+        {"id": "a", "text": "Have the prompt tell the agent, firmly, to check training before any booking"},
+        {"id": "b", "text": "Have the program run the check and allow booking only after it passes"},
+        {"id": "c", "text": "Have a larger model run the agent, so it follows the stated order better"},
+        {"id": "d", "text": "Have the agent review its own steps and confirm the order before replying"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Two designs handle a booking with the same three tools. In design A, the model requests one tool per call and then writes the answer in a further call. In design B, the code calls the model once to read the request, runs the three tools itself in a set order, and calls the model once more to write the answer. Assume every model call costs 0.2 cents. Over 500 bookings, how many cents does design B save compared with design A?",
+      "unit": "cents"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For which of these makerspace jobs is a fixed workflow the poorest fit?",
+      "options": [
+        {"id": "a", "text": "Finding out which bookings fall tomorrow and sending each student a reminder"},
+        {"id": "b", "text": "Finding out why one student's 3D prints keep failing partway through"},
+        {"id": "c", "text": "Finding out whether a student made a booking, then cancelling it if so"},
+        {"id": "d", "text": "Finding out which machines a student may use from their training record"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate argues that the end-of-semester usage report needs an agent because producing it takes twelve steps. What would you need to find out about those steps to decide between a fixed workflow and an agent? Answer in one sentence."
+    }
+  ]
+}

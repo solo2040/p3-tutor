@@ -1,0 +1,63 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for the makerspace assistant. Which one is an agent?",
+      "options": [
+        {"id": "a", "text": "The model extracts the request, summarizes pages, drafts a reply, then formats it"},
+        {"id": "b", "text": "The model labels each question, then one of eight matching scripts handles it"},
+        {"id": "c", "text": "The model reads each search result, then searches again or answers the student"},
+        {"id": "d", "text": "The model redrafts each reply until it passes a length check, five times maximum"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Here is one design for a weekly staff report, where ask_model makes one call to a language model:\n\nlog = read_booking_log(week)\nreport = ask_model(\"Summarize the week\", log)\nif count_no_shows(log) > 5:\n    report += ask_model(\"Draft a reminder about no-shows\", log)\nsend_to_staff(report)\n\nIs this design a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A student's question about the machine manuals is handled by this code, where ask_model makes one call to a language model that has no tools of its own:\n\nphrase = ask_model(\"Write a search phrase\", question)\npage = search_manuals(phrase)\nreply = ask_model(\"Answer the question\", question + page)\nsend(reply)\n\nFor one question, the page found says only \"See the ventilation manual.\" How many manual searches are run for this question?",
+      "unit": "searches"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The team can afford to build only one of these jobs as an agent and will script the rest. Which job gains the most from being an agent?",
+      "options": [
+        {"id": "a", "text": "Helping a student whose 3D prints fail, using questions and manual searches"},
+        {"id": "b", "text": "Helping a student book a machine, using training and calendar lookups"},
+        {"id": "c", "text": "Helping a student with a question, sorted into manuals, bookings or training"},
+        {"id": "d", "text": "Helping a new member get a safety summary, built machine by machine"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Assume every model call costs 0.4 cents. A workflow design makes 2 model calls per request. An agent design handles the same request by using 4 tools, one at a time, and then writing its final answer. Over 500 requests, how many dollars more does the agent design cost in model calls than the workflow design?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In testing, your booking agent twice in 100 runs books a machine without looking up the student's training, although its instructions say to always look first. Bookings by untrained students are not acceptable. Which change is best?",
+      "options": [
+        {"id": "a", "text": "Repeat the rule in the instructions and add examples showing the correct order"},
+        {"id": "b", "text": "Make the code check the training record before it saves any booking"},
+        {"id": "c", "text": "Switch to a stronger model that follows its written instructions more reliably"},
+        {"id": "d", "text": "Add a second model call that reviews each booking for any skipped lookup"}
+      ]
+    }
+  ]
+}

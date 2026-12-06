@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop: the model chooses an action, the action is run, and the result returns to inform the next choice. A longer prompt, a larger model or stored memory does not by itself create that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: the model cannot open the booking system; it only produces output, and the surrounding program is what runs tools. At this point the model outputs a tool call, meaning a structured request such as check_calendar(laser cutter, tomorrow's date), which is option c. The calendar entries exist for the model only after the program has run the tool and sent them back as input."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A step limit is a stopping condition: it ends a loop that is making no progress and reports back, so a person can intervene. It also caps the cost, since every further step is another model call, which matters for your budget."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: the question states that each model call yields exactly one tool request or the final answer, and the model does not run tools itself. The answer is 4 model calls (a model call is one round of sending the model input and receiving its output): call 1 requests check_calendar, call 2 requests search_manuals, call 3 requests check_training_record, and call 4 writes the final answer. Between consecutive calls, the program runs the requested tool and returns the result to the model."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The action is right: the program sends the result back to the model. The question also asked why, and your answer gives no reason. The model needs the result in its next input, on a new model call, in order to decide whether to request another tool or to write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first sentence is correct: the model is given each tool's name and description and picks the one that fits the need. The second is false: the model does not remember, on its own, choices made in earlier sessions. It works from its training and the input it is given, so anything from a past session is available only if the program saved it and includes it in that input."
+    }
+  ],
+  "summary": "You identified the loop as what defines an agent and a step limit as a safeguard. The main error, in q2 and q4, is treating the model as the component that runs tools: the model only requests, the program executes, and each result goes back through a new model call. Also correct the assumption in q6 that the model remembers earlier sessions by itself. Next step: trace the laser cutter request from q4 line by line, labelling each line 'model' or 'program' and numbering every model call."
+}

@@ -1,0 +1,234 @@
+<!-- Section 0. opening: warm-up -->
+<div class="check">
+  <span class="label">Warm-up recall</span>
+  <p>A model has never been told that your makerspace bought a new printer last week.</p>
+  <p><strong>Under what condition could it still answer correctly about that printer? One sentence.</strong></p>
+  <details>
+    <summary>Check your answer</summary>
+    <p>Only if the information is in the text it is given when it answers. Training does not contain last week's purchase.</p>
+    <p>"It knows about printers" is insufficient: general patterns can produce a plausible guess, not your facts. Asking again adds no information.</p>
+  </details>
+</div>
+
+<!-- Section 1. window: check -->
+<div class="check">
+  <span class="label">Check yourself: estimate</span>
+  <p>A safety notice is 1,400 characters of English. Assume about 3.5 characters per token.</p>
+  <p><strong>About how many tokens is it? One number.</strong></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>About 400, since 1,400 / 3.5 = 400. It is a rough estimate because tokenizers differ. An answer of 1,400 counts characters as tokens; 4,900 multiplies where you must divide.</p>
+  </details>
+</div>
+<div class="check">
+  <span class="label">Check yourself: does it fit?</span>
+  <p>All figures are hypothetical. One request to the API cited above contains:</p>
+  <ul>
+    <li>a window limit of 100,000 tokens;</li>
+    <li>2,000 tokens of standing instructions and tool definitions;</li>
+    <li>three manuals of 48,000 tokens each.</li>
+  </ul>
+  <p><strong>What happens to the request, and why? One sentence.</strong></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>It is rejected with an error: the input is 2,000 + 3 &times; 48,000 = 146,000 tokens, over the limit.</p>
+    <p>"The model reads what fits and answers" is wrong for this API, which does not silently answer. "Two manuals fit" is also wrong: 98,000 leaves only 2,000 for the answer, and you sent three. Other APIs may behave differently.</p>
+  </details>
+</div>
+
+<!-- Section 2. history: check -->
+<div class="check">
+  <span class="label">Check yourself: cost of a chat</span>
+  <p>Hypothetical figures, input only:</p>
+  <ul>
+    <li>call 1 sends 3,000 tokens;</li>
+    <li>each later call sends 1,000 more than the one before;</li>
+    <li>there are four calls, at $2 per million input tokens.</li>
+  </ul>
+  <p><strong>Fill in each empty cell with one number.</strong></p>
+  <table>
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Your answer</th></tr></thead>
+    <tbody>
+      <tr><td>Call 1 input tokens</td><td><textarea rows="1" aria-label="Call 1 input tokens" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>Call 2 input tokens</td><td><textarea rows="1" aria-label="Call 2 input tokens" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>Call 3 input tokens</td><td><textarea rows="1" aria-label="Call 3 input tokens" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>Call 4 input tokens</td><td><textarea rows="1" aria-label="Call 4 input tokens" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>Total input tokens</td><td><textarea rows="1" aria-label="Total input tokens" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>Total cost in dollars</td><td><textarea rows="1" aria-label="Total cost in dollars" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Show the filled table</summary>
+    <table>
+      <thead><tr><th scope="col">Quantity</th><th scope="col">Answer</th></tr></thead>
+      <tbody>
+        <tr><td>Calls 1 to 4</td><td>3,000; 4,000; 5,000; 6,000</td></tr>
+        <tr><td>Total tokens</td><td>18,000</td></tr>
+        <tr><td>Total cost</td><td>$0.036</td></tr>
+      </tbody>
+    </table>
+    <p>Every call is billed for all it sends, so add all four. An answer of 6,000 counts only the last call. An answer of 12,000 is four times the first and ignores the growing history.</p>
+  </details>
+</div>
+
+<!-- Section 3. crowding: check -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A session spent debugging a robot is near the window limit and will be compacted.</p>
+  <p><strong>Which item must the summary preserve? Choose one.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="Raw readings feel like evidence, but they are bulky. Keep any finding drawn from them, not every dump.">Every raw sensor dump recorded since the session began</button></li>
+    <li><button type="button" data-correct="false" data-why="They are part of the transcript, but nothing in the next debugging step depends on them.">The greetings and thanks exchanged while testing the robot</button></li>
+    <li><button type="button" data-correct="true" data-why="The next step depends on what is still broken and what need not be tried again.">The unresolved fault and the causes already ruled out</button></li>
+    <li><button type="button" data-correct="false" data-why="It looks like useful project context, but it is stale and may mislead. A current listing can be fetched.">An old file listing taken before the code changed</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>The unresolved fault and ruled-out causes: the next step depends on them. Sensor dumps are bulk, greetings carry nothing needed, and the old listing is stale.</p>
+  </details>
+</div>
+
+<!-- Section 4. between-sessions: check -->
+<div class="check">
+  <span class="label">Check yourself: sort three items</span>
+  <p>A student's chat contains the three items below. The certification date has been confirmed by authorised staff.</p>
+  <p><strong>For each, write "record", "note" or "not saved", with a reason of a few words.</strong></p>
+  <table>
+    <thead><tr><th scope="col">Item</th><th scope="col">Decision</th><th scope="col">Reason</th></tr></thead>
+    <tbody>
+      <tr><td>3D-printing certification date</td><td><textarea rows="2" aria-label="Certification date: decision" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="2" aria-label="Certification date: reason" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>Prefers PLA filament</td><td><textarea rows="2" aria-label="PLA preference: decision" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="2" aria-label="PLA preference: reason" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>Account password typed into the chat</td><td><textarea rows="2" aria-label="Password: decision" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="2" aria-label="Password: reason" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Show the filled table</summary>
+    <table>
+      <thead><tr><th scope="col">Item</th><th scope="col">Decision</th><th scope="col">Why, and why not the alternative</th></tr></thead>
+      <tbody>
+        <tr><td>Certification date</td><td>Record</td><td>An exact fact that may control access. A free-text note could be vague or wrong.</td></tr>
+        <tr><td>PLA preference</td><td>Note</td><td>A helpful observation with a small cost if wrong. It does not need to gate anything.</td></tr>
+        <tr><td>Password</td><td>Not saved</td><td>Sensitive data stays out of memory. "It saves retyping" does not justify the exposure.</td></tr>
+      </tbody>
+    </table>
+  </details>
+</div>
+
+<!-- Section 5. retrieval: check -->
+<div class="check">
+  <span class="label">Check yourself: choose the search</span>
+  <p>A student asks about a machine in two ways.</p>
+  <p><strong>For each query, write "exact keyword" or "meaning".</strong></p>
+  <table>
+    <thead><tr><th scope="col">Query</th><th scope="col">Search</th></tr></thead>
+    <tbody>
+      <tr><td>"fault code F13"</td><td><textarea rows="1" aria-label="Search for fault code F13" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>"the cut edges look burnt"</td><td><textarea rows="1" aria-label="Search for burnt cut edges" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Show the filled table</summary>
+    <p><strong>F13: exact keyword.</strong> The literal code matters; meaning search can miss it. <strong>Burnt edges: meaning.</strong> The manual may say "charring" or "excess heat", which an exact match on "burnt" would miss.</p>
+  </details>
+</div>
+<div class="check">
+  <span class="label">Check yourself: a bad result</span>
+  <p>A student asks about the laser cutter. The retrieved chunk comes from the router's manual.</p>
+  <p><strong>Name one fix, in one sentence.</strong></p>
+  <details>
+    <summary>Show an answer</summary>
+    <p>Keep the machine name and section heading with each chunk, so that search and model can tell manuals apart. This reduces the risk but does not guarantee the right result.</p>
+    <p>A larger window does not change which chunk the search selects. Returning more chunks may include the right one, but also adds tokens and wrong-machine text.</p>
+  </details>
+</div>
+
+<!-- Section 6. decide: worked example -->
+<div class="box worked">
+  <span class="label">Worked example: the makerspace assistant</span>
+  <p>Ask when each item is needed, how often it changes, how large it is and whether it must be exact. Counts are hypothetical; costs are input only, at $2 per million tokens.</p>
+  <ol>
+    <li><strong>Rules: every call.</strong> Always needed and rarely changed, so keep them short. Trimming 600 tokens over 10,000 calls saves 6 million tokens, or $12. The program must also enforce any unbreakable rule.</li>
+    <li><strong>Current chat: session history.</strong> Needed for follow-ups and growing each turn. An 800-token addition resent on 10 later calls costs 8,000 tokens, or $0.016. Compact when long.</li>
+    <li><strong>Training status: saved exact record.</strong> It must outlast the session and be right. Look it up by student ID when booking; the program checks it. A 50-token result in 1,000 calls costs $0.10.</li>
+    <li><strong>Booking calendar: fetch on demand.</strong> It changes, so request only the dates asked about. Over 1,000 calls, 300 tokens each costs $0.60; a 6,000-token full calendar would cost $12.</li>
+    <li><strong>Manuals: retrieve chunks.</strong> They are large and only parts are relevant. From section 5: three chunks over 1,000 calls cost $2.40, against $96 for the whole 48,000-token manual. Also price whole-manual sending with caching.</li>
+  </ol>
+</div>
+
+<!-- Section 6. decide: transfer check (placed before the faded practice so that the practice table ends the section) -->
+<div class="check">
+  <span class="label">Transfer: the help desk</span>
+  <p>An IT help desk bot sends its whole 30,000-token policy binder on every call. Figures are hypothetical.</p>
+  <p><strong>Complete each row in one sentence.</strong></p>
+  <table>
+    <thead><tr><th scope="col">Question</th><th scope="col">Your answer</th></tr></thead>
+    <tbody>
+      <tr><td>Consequence</td><td><textarea rows="3" aria-label="Help desk: consequence" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>Better design</td><td><textarea rows="3" aria-label="Help desk: better design" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      <tr><td>When keeping the binder is defensible</td><td><textarea rows="3" aria-label="Help desk: when keeping the binder is defensible" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Show the filled table</summary>
+    <table>
+      <thead><tr><th scope="col">Question</th><th scope="col">Model answer</th></tr></thead>
+      <tbody>
+        <tr><td>Consequence</td><td>Each call pays $0.06 for the binder and gives up 30,000 tokens of window, with more irrelevant text to sift.</td></tr>
+        <tr><td>Better design</td><td>Send short core rules every time and retrieve relevant, labelled policy chunks.</td></tr>
+        <tr><td>Defensible when</td><td>It is stable, fits comfortably, and testing and pricing (with caching) favour it over retrieval.</td></tr>
+      </tbody>
+    </table>
+    <p>"It fits, so it is fine" ignores cost and crowding. "Caching solves it" is incomplete: cached text still occupies the window. "Retrieval always wins" ignores missed or wrong chunks.</p>
+  </details>
+</div>
+
+<!-- Section 6. decide: faded practice -->
+<div class="check">
+  <span class="label">Your turn</span>
+  <p>A student writes: "Same bench as last week for my robot arm; the router showed alarm 7; can I book it Saturday?" Here "it" means the router.</p>
+  <p><strong>Fill every empty cell with a few words.</strong></p>
+  <p>Home is "every call", "history", "saved" or "fetched". Choose where the item mainly comes from; use "saved" for lasting facts about this student.</p>
+  <div style="overflow-x:auto">
+    <table style="min-width:30rem">
+      <thead><tr><th scope="col">Item</th><th scope="col">Home</th><th scope="col">Reason</th><th scope="col">Token or cost effect</th></tr></thead>
+      <tbody>
+        <tr><td>Router's alarm table</td><td>Fetched</td><td><textarea rows="3" aria-label="Alarm table: reason" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Alarm table: cost effect" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+        <tr><td>Bench used last week<br><em>Hint: that session has ended.</em></td><td><textarea rows="3" aria-label="Last week's bench: home" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Last week's bench: reason" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Last week's bench: cost effect" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+        <tr><td>Saturday's availability</td><td><textarea rows="3" aria-label="Saturday availability: home" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Saturday availability: reason" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Saturday availability: cost effect" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+        <tr><td>Router training status</td><td><textarea rows="3" aria-label="Training status: home" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Training status: reason" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Training status: cost effect" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+        <tr><td>Alarm number just typed</td><td><textarea rows="3" aria-label="Alarm number: home" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Alarm number: reason" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Alarm number: cost effect" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+        <tr><td>Rule: "quote the manual section for safety advice"</td><td><textarea rows="3" aria-label="Safety rule: home" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Safety rule: reason" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td><td><textarea rows="3" aria-label="Safety rule: cost effect" style="width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--rule)"></textarea></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details>
+    <summary>Show the filled table</summary>
+    <div style="overflow-x:auto">
+      <table style="min-width:30rem">
+        <thead><tr><th scope="col">Item and home</th><th scope="col">Reason</th><th scope="col">Cost effect</th><th scope="col">Common error</th></tr></thead>
+        <tbody>
+          <tr><td>Alarm table: fetched</td><td>Large reference, needed only for alarms</td><td>Pay for the relevant chunk, not the table</td><td>Every call: pays for unused alarms</td></tr>
+          <tr><td>Last bench: saved booking record</td><td>Exact fact from an ended session</td><td>Tokens only once loaded</td><td>Model or history remembers: neither carries it here by itself</td></tr>
+          <tr><td>Saturday: fetched</td><td>Availability changes</td><td>Pay for the requested dates</td><td>Saved copy: goes stale</td></tr>
+          <tr><td>Training: saved exact record</td><td>Controls access; program checks it</td><td>Small lookup result</td><td>Chat claim or note: not authoritative</td></tr>
+          <tr><td>Alarm 7: history</td><td>Supplied in this chat</td><td>Few tokens, resent on later calls</td><td>Fetch it: it is already present</td></tr>
+          <tr><td>Safety rule: every call</td><td>Must be present whenever advice may arise</td><td>Small, but paid each time</td><td>Fetched: the search may miss it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Fetched and saved items still enter the window when used, then sit in the history.</p>
+  </details>
+</div>
+
+<!-- Section 7. close: explain it back -->
+<div class="check">
+  <span class="label">Say it in your own words</span>
+  <p>A teammate is puzzled: the model keeps nothing between calls, yet the assistant "remembers" a student next week.</p>
+  <p><strong>Explain how, in two sentences, without looking back.</strong></p>
+  <details>
+    <summary>Compare your explanation</summary>
+    <p>The program saves information in storage, then reads the relevant part back into the window next week. The model's weights have not changed.</p>
+    <p>"The model learned it" is wrong, and "the model saved it" is incomplete: a model can request a save, but the program performs it.</p>
+  </details>
+</div>

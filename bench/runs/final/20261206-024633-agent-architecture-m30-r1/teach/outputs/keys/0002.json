@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 25000,
+      "tolerance": 0,
+      "rationale": "4,000 + 4,500 + 5,000 + 5,500 + 6,000 = 25,000. An answer of 6,000 counts only the last call; 20,000 ignores the growth."
+    },
+    {
+      "id": "q2",
+      "answer": "The whole history, including earlier tool results, is sent again with the new message, and together it exceeds the context window.",
+      "rationale": "The limit applies to everything in the request, not just the newest message. Full credit needs both the resent history and the window limit."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls and a chat does not change its weights, so the program must have stored the detail and put it into Friday's context."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The right passage never reached the model, so the search is at fault; an exact code such as A-12 is what keyword matching finds. A larger window or more care does not change which passages are selected."
+    },
+    {
+      "id": "q5",
+      "answer": "compact the history",
+      "accepted": ["compaction", "compact it", "summarise the history", "summarize the history", "summarise the conversation", "summarize the conversation", "clear old tool results", "remove old tool results", "clear the old tool output", "trim the history"],
+      "rationale": "Summarising the conversation or clearing old tool results shrinks the context while the chat continues. A larger window would not remove the clutter."
+    }
+  ]
+}

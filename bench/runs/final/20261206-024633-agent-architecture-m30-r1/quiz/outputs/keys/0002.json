@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "Only here does the model decide what step happens next and when to stop. In the others, code fixes the path, even when it calls the model several times, branches on its label or loops."},
+    {"id": "q2", "answer": "workflow", "accepted": ["a workflow", "it is a workflow", "fixed workflow", "a fixed workflow"], "rationale": "The code's order and its if statement decide every step; the model only fills in content. Two model calls and a branch do not make it an agent."},
+    {"id": "q3", "answer": 1, "tolerance": 0, "rationale": "The code owns the control flow and contains one search, so nothing the page or the model says adds another. An answer of 2 assumes the model can decide to follow the reference."},
+    {"id": "q4", "answer": "a", "rationale": "Which question or search comes next depends on what the last one revealed, so the path cannot be written in advance. The other jobs have steps that can be scripted."},
+    {"id": "q5", "answer": 6, "tolerance": 0.01, "rationale": "The agent makes 5 calls (4 tool requests and the final answer) and the workflow 2, so 3 extra calls x 0.4 cents x 500 = 600 cents = 6 dollars. An answer of 4 omits the final call; 600 is in cents."},
+    {"id": "q6", "answer": "b", "rationale": "A rule that must always hold belongs in code, which enforces it on every run. Better instructions, a stronger model or a model reviewer can lower the error rate but cannot guarantee it."}
+  ]
+}

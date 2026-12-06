@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each step resends the history plus the new result, so input grows by about 2,000 tokens per step. A model call is stateless; an answer of a shows the belief that the model remembers by itself."
+    },
+    {
+      "id": "q2",
+      "answer": 28000,
+      "tolerance": 1,
+      "rationale": "Pasting: 60 x 500 = 30,000 tokens. Retrieval: 4 x 500 = 2,000 tokens. Difference: 28,000 tokens. An answer of 30,000 forgets to subtract the retrieved chunks."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Retrieval leaves the model unchanged; knowledge lives in the index, so rebuilding the chunks and index for the page updates the answers. Option a shows the belief that retrieval changes the model; option d shows the belief that a bigger window means pasting everything."
+    },
+    {
+      "id": "q4",
+      "answer": "save the training status to storage outside the model, such as a student record, so it can be loaded into the next session",
+      "accepted": ["write it to a record", "save it to a student record", "store the status in a database or file and load it on Monday", "save the status outside the model and load it next session"],
+      "rationale": "A model keeps nothing between sessions; the program must write the fact to storage on Friday and load it into the context on Monday. An answer that the model will remember it shows the belief that the model remembers earlier chats by itself."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Tool-result clearing is the lightest form of compaction: the raw results have been used and their findings are in later messages. Option b loses the findings; option a saves transient data; option d does not change the window."
+    }
+  ]
+}

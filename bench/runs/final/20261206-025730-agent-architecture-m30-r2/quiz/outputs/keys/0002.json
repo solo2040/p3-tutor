@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "Only here does the model decide what happens next, including when to stop. In the other designs code fixes the sequence, even when a model reads, extracts or judges something inside it."},
+    {"id": "q2", "answer": "No: the team's code fixes the steps; the model only selects one predefined branch.", "accepted": ["No, the code controls the flow", "No, it is routing: the code owns the steps"], "rationale": "This is routing, a workflow: the model's label selects among paths written in advance, and the code owns what happens next. 'Yes' treats any model decision as control of the flow."},
+    {"id": "q3", "answer": "b", "rationale": "Only a check enforced by the program's control flow guarantees the order. A firmer prompt, a larger model or self-review may make skipping less likely but cannot rule it out."},
+    {"id": "q4", "answer": 200, "tolerance": 0.5, "rationale": "A makes 4 calls (three that each request a tool, plus one to answer). B makes 2 (read the request, write the answer). The saving is (4 - 2) x 0.2 x 500 = 200 cents. 100 suggests A was counted as 3 calls."},
+    {"id": "q5", "answer": "b", "rationale": "A failing print has varied possible causes, and the useful next check depends on what the last one showed, so a fixed sequence fits poorly. The other jobs follow steps known beforehand."},
+    {"id": "q6", "answer": "Whether the steps and their order are known in advance.", "accepted": ["whether the steps can be known in advance", "whether the steps are predictable", "whether the path can be hardcoded", "whether the next step depends on what earlier steps return"], "rationale": "The number of steps does not decide it. If the steps can be written down beforehand, a workflow is preferable; if the next step depends on judging what earlier ones revealed, an agent may be warranted."}
+  ]
+}

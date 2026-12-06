@@ -105,6 +105,6 @@ An example of a finished entry:
 - Kind: subagent
 - Step added: final
 - Purpose: TODO
-- With and without: bench/runs/c3-split/20261206-005524-agent-architecture-m30-r1 (without); with: the final runs
+- With and without: bench/runs/c3-split/20261206-005524-agent-architecture-m30-r1 (without); with: the final runs; added in reviews/final.md, Round 1
 - Review: TODO
 - Kept in final: TODO

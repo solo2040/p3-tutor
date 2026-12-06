@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A support agent runs a task of 6 steps. Each tool result adds 2,000 tokens to the history, and the program sends the full history on every step. Ignoring all other text, how does the input size at step 6 compare with step 1?",
+      "options": [
+        {"id": "a", "text": "Step 6 input is the same, because the model remembers"},
+        {"id": "b", "text": "Step 6 input includes all earlier results, so it is larger"},
+        {"id": "c", "text": "Step 6 input holds only the newest result, so it is smaller"},
+        {"id": "d", "text": "Step 6 input is capped, because tokens are free after one"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A 60-page manual is assumed to use 500 tokens a page. A design pastes the whole manual into every call, and another retrieves 4 chunks of 500 tokens each. Ignoring all other text and caching, how many more input tokens does the pasting design use on one call? Answer in tokens.",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A tutoring app uses retrieval over a textbook. Next term the publisher fixes an error on page 90. Which change makes the app give the corrected answer?",
+      "options": [
+        {"id": "a", "text": "Retrain the model on the corrected page"},
+        {"id": "b", "text": "Rebuild the chunks and index for that page"},
+        {"id": "c", "text": "Ask the model to remember the correction"},
+        {"id": "d", "text": "Paste the whole textbook into the prompt"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A makerspace assistant must know on Monday that a student passed safety training on Friday. In one sentence, what must the program do on Friday for this to work?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A research agent has finished 30 web searches in one task. Its window is nearly full, and the old raw page texts have already been summarised in later messages. What is the lightest sensible step?",
+      "options": [
+        {"id": "a", "text": "Save the full raw pages to the student record"},
+        {"id": "b", "text": "Start a new session and drop all the findings"},
+        {"id": "c", "text": "Clear the old raw page texts from the history"},
+        {"id": "d", "text": "Retrain the model so that it needs less context"}
+      ]
+    }
+  ]
+}

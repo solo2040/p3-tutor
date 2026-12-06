@@ -1,0 +1,158 @@
+{
+  "duration_api_ms": 683422,
+  "stop_reason": "end_turn",
+  "session_id": "e0ae505a-ae7a-4150-878a-2beb96cdc640",
+  "total_cost_usd": 1.9892872399999997,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 123381,
+    "cache_read_input_tokens": 698668,
+    "output_tokens": 50731,
+    "output_tokens_details": {
+      "thinking_tokens": 5956
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 123381,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1039,
+        "cache_read_input_tokens": 112842,
+        "cache_creation_input_tokens": 25733,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 25733
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 50,
+      "outputTokens": 92083,
+      "cacheReadInputTokens": 924259,
+      "cacheCreationInputTokens": 283944,
+      "webSearchRequests": 0,
+      "costUSD": 1.9082874,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 24447,
+      "cacheCreationEphemeral5mInputTokens": 160563,
+      "cacheCreationEphemeral1hInputTokens": 123381,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 116196,
+      "outputTokens": 22805,
+      "cacheReadInputTokens": 11849,
+      "cacheCreationInputTokens": 62874,
+      "webSearchRequests": 5,
+      "costUSD": 0.08099984000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11818,
+      "cacheCreationEphemeral5mInputTokens": 62874,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "lesson-planner": 1,
+      "practice-designer": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 35,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on objective O3 is ready at `lessons/0001-context-and-memory.html`.\n\n**What it covers**\n- Tokens and the context window\n- Why the history is resent and billed on every call\n- Why more context can degrade answers, and how compaction helps\n- What survives between sessions (records and notes)\n- Retrieval from long manuals\n- A set of ordered questions for deciding where each piece of information lives, applied to your makerspace assistant\n\n**Points to note before your design review**\n- All prices and most token counts in the examples are hypothetical. Replace them with your own model's figures and your real manual sizes.\n- The ordered questions, and the advice to keep training status in a record that the program checks, are design judgments rather than sourced standards. Defend them as such.\n- One review of the draft required revisions, including a flowchart that sent training status to the wrong place. I made corrections, but the revised lesson was not reviewed again.\n- Quiz 0002 (five items) is ready when you are. It did not receive a separate quiz review.\n\nI also added a one-page [cheat sheet](cheatsheets/context-and-memory.html) at `cheatsheets/context-and-memory.html`. You may ask me about any part of the lesson.\n\n**Two questions for you**\n1. Both of your attempts at quiz 0001 are still ungraded. Would you like them graded? The result would show whether the agent-loop material this lesson builds on is secure.\n2. Roughly how long are your machine manuals in total? That figure largely determines whether to retrieve passages or send the manuals whole.",
+  "ttft_ms": 1190,
+  "type": "result",
+  "duration_ms": 641299,
+  "uuid": "38a4303c-babb-4052-8e40-c0c2739d7118",
+  "ttft_stream_ms": 776,
+  "time_to_request_ms": 328,
+  "first_content_frame_ms": 778,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 50,
+      "outputTokens": 92083,
+      "cacheReadInputTokens": 924259,
+      "cacheCreationInputTokens": 283944,
+      "webSearchRequests": 0,
+      "costUSD": 1.9082874,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 24447,
+      "cacheCreationEphemeral5mInputTokens": 160563,
+      "cacheCreationEphemeral1hInputTokens": 123381,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 116196,
+      "outputTokens": 22805,
+      "cacheReadInputTokens": 11849,
+      "cacheCreationInputTokens": 62874,
+      "webSearchRequests": 5,
+      "costUSD": 0.08099984000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11818,
+      "cacheCreationEphemeral5mInputTokens": 62874,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-27T18:34:13.783Z",
+  "written_at": "2026-12-06T02:57:16.428Z"
+}

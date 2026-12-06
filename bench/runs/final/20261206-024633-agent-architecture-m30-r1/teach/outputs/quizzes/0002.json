@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one chat, the first model call sends 4,000 input tokens, and each later call sends 500 more than the call before it. How many input tokens are billed in total across the first five calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A chat with your assistant has worked for 40 turns, with many long tool results. On turn 41 the student types only five words, and the request is rejected as too long. In one or two sentences, why?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student mentions that they are building a drone. On Friday, in a new chat where the student has not yet mentioned it, the assistant asks how the drone is going. What most plausibly happened?",
+      "options": [
+        {"id": "a", "text": "Monday's chat adjusted the weights inside the model"},
+        {"id": "b", "text": "The model held Monday's chat in its window"},
+        {"id": "c", "text": "The program stored the detail and supplied it"},
+        {"id": "d", "text": "The model's training data already covered this student"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks about alarm A-12 on the router. The manual explains A-12, but the assistant's answer is wrong. The log shows that the three manual passages given to the model discuss other alarms and never mention A-12. What should the team change first?",
+      "options": [
+        {"id": "a", "text": "Use a model that has a larger context window"},
+        {"id": "b", "text": "Add exact keyword matching to the manual search"},
+        {"id": "c", "text": "Tell the model to check its answer carefully"},
+        {"id": "d", "text": "Save this chat as a note for next time"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long troubleshooting chat still fits inside the context window, but it is full of old, bulky tool output and the answers are getting worse. Name one thing the program can do to the context, while keeping the same chat going."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop: the model selects an action, the action is run, and the result returns to the model. A longer prompt or a larger model changes what a single call can do, but does not by itself create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model outputs only a structured request: the tool's name and its arguments (the input values, here the machine and the date). The surrounding program then runs check_calendar; keep this division in mind when reading the comment on question 4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Incorrect: 40 steps repeating the same edit with the same failing test show no progress, so there is no reason to expect that running longer will fix the bug, and every further step costs more model usage. An agent loop needs a stopping condition that does not depend on the model succeeding. The answer is (b), a step limit: the program ends the loop after a set number of steps and reports what happened, so that a person can intervene."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count of 4 is correct, but the reason is wrong: the model never runs a tool. In each of the first three calls the model only writes a request; the program runs the tool and passes the result into the next call. The fourth call writes the final answer, giving three requests plus one answer, with the same division of labour you correctly identified in question 2."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct on both required points: the program returns the result to the model as input, and it does so in order that the model can decide its next step. That next step may be another tool request or the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is one clue, but it is not all the model is given: the program also supplies a description of what each tool does and the parameters (named inputs) it takes. The model chooses the tool whose description fits the need. A name alone can mislead; check_calendar does not say whether it covers machine bookings or class timetables, whereas a description can state this."
+    }
+  ],
+  "summary": "Questions 1, 2 and 5 are correct: you identified the loop, the form of a tool request and the return of results to the model. Question 3 is wrong, and questions 4 and 6 are incomplete or faulty in their reasoning. The priority is the division of labour: the model requests, and the program runs the tool and enforces the limits on the loop. As a next step, trace the laser cutter request on paper, label each step \"model\" or \"program\", mark where a step limit would stop the loop, and write a one-sentence description for check_calendar."
+}

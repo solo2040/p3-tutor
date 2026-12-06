@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop: the model selects an action, the action is run, and the result returns to the model. A longer prompt or a larger model changes what a single call can do, but does not by itself create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model outputs only a structured request: the tool's name and its arguments (the input values, here the machine and the date). The surrounding program then runs check_calendar. Keep this division in mind when reading the comment on question 4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Incorrect. Forty steps repeating the same edit with the same failing test show no progress, so there is no sound reason to expect that running longer will fix the bug, and every further step costs more model usage. The answer is (b), a step limit: the program ends the loop after a set number of steps and reports what happened, so that a person can intervene. The limit belongs to the program because it must work even when the model is not succeeding. Action: for each agent loop you design, write down its step limit and what it reports on reaching that limit."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count of 4 is correct. The reason is wrong: the model never runs a tool, not even one per call. In each of the first three calls the model only writes a request; the program (the ordinary code around the model) runs the tool and passes the result into the next call. The fourth call writes the final answer. Your first attempt also stated that the model runs the tools itself, so this error has recurred. Analogy: in a robot, a planner may issue the command 'close gripper', but the planner has no fingers; separate hardware carries it out and reports back. The model is the planner, and the program is the hardware that acts. Action: rewrite your reason, stating for each of the three tools who requests it and who runs it."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct on both required points: the program returns the result to the model as input, so that the model can decide its next step with that result in view. That step may be another tool request or the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is one clue, but it is not all the model is given. The program also supplies a description of what each tool does and its parameters (the named inputs it takes), and the model chooses the tool that fits the request. A name alone can mislead: check_calendar does not say whether it covers machine bookings or class timetables, whereas a description can state this. Action: write a one or two sentence description of check_calendar that states what it covers and what its inputs, machine and date, mean."
+    }
+  ],
+  "summary": "In the larger picture, an agent is a model inside a program: the model chooses, while the program acts, returns results and enforces limits. Questions 1, 2 and 5 are correct. Question 3 is wrong, question 4 has the right number for a wrong reason, and question 6 is incomplete. The priority is the division of labour. Next step: trace the question 4 request on paper and label every step 'model' or 'program'."
+}

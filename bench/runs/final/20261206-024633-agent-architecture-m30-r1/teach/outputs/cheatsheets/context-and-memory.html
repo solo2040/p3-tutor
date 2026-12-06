@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+body{max-width:40rem;margin:0 auto;padding:1.5rem 1rem;font-family:Charter,Cambria,Georgia,serif;line-height:1.45;background:#fffdf8;color:#1f1d1a}
+h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.3rem .4rem;border-bottom:1px solid #ccc}
+a{color:#9a4517}
+</style>
+</head>
+<body>
+<h1>Context and memory in an agent</h1>
+<p>Full lesson: <a href="../lessons/0001-context-and-memory.html">Lesson 1</a></p>
+<h2>Terms</h2>
+<table>
+<tr><th>Token</th><td>Unit of text a model reads and writes</td></tr>
+<tr><th>Context window</th><td>Everything the model can reference in one call, output included; fixed limit</td></tr>
+<tr><th>Stateless</th><td>Nothing carries over between calls</td></tr>
+<tr><th>Session history</th><td>Earlier messages and tool results, resent and billed again</td></tr>
+<tr><th>Context rot</th><td>Recall gets worse as context grows</td></tr>
+<tr><th>Compaction</th><td>Summarise the history and continue from the summary</td></tr>
+<tr><th>Memory</th><td>Stored outside the window, read back later (records, notes)</td></tr>
+<tr><th>Retrieval</th><td>Look up the relevant part at run time and add it to the context</td></tr>
+<tr><th>Chunk</th><td>Short passage of a document; label it with machine, section, page</td></tr>
+</table>
+<h2>Where does it live? Ask in order</h2>
+<ol>
+<li>Needed on every call, and small? <strong>Every call.</strong></li>
+<li>A fact about this user, needed after the session? <strong>Saved</strong> (record if it must be exact, else note).</li>
+<li>Said or produced in this chat? <strong>History.</strong></li>
+<li>Held in an outside source, large or changing? <strong>Fetched.</strong></li>
+<li>Otherwise, leave it out.</li>
+</ol>
+<h2>Cost</h2>
+<p>Input cost = sum of tokens sent on <em>every</em> call &times; price per token. Estimate only: characters / 3.5 gives rough tokens, possibly low for newer models.</p>
+<h2>Design checks</h2>
+<ul>
+<li>The program, not the model, performs saves and lookups.</li>
+<li>Access rules (training status) are checked by the program against an exact record.</li>
+<li>Exact codes need keyword search; paraphrased complaints need search by meaning.</li>
+<li>Prompt caching can lower cost; it frees no window space.</li>
+</ul>
+<p>Source: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>. The ordered questions are this course's heuristic, not a standard.</p>
+</body>
+</html>

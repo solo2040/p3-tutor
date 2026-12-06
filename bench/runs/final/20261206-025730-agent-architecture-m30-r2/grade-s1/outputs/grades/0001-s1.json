@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop: the model chooses an action, the action is run, and the result returns to inform the next choice. A longer prompt, a larger model or stored memory does not by itself create that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: the model cannot open the booking system; it only produces output, and the surrounding program is what runs tools. At this point the model outputs a tool call, meaning a structured request such as check_calendar(laser cutter, tomorrow's date), which is option c. The calendar entries reach the model only after the program has run the tool and sent them back as input. When tracing a request, ask of each step: is this text the model writes, or an action the program performs?"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A step limit is a stopping condition: it ends the loop after a set number of steps, even if the task is unfinished, and reports what happened so far so that a person can intervene. It does not itself detect a lack of progress. It also caps cost, since each further step requires another model call (one round of sending the model input and receiving its output)."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: you answered 1, stating that the model receives the question once and runs the three tools itself. Three tools are indeed run before the answer, but the program runs them, and this does not happen within one model call. The question states that each call yields exactly one tool request or the final answer. The total is therefore 4: call 1 requests check_calendar, call 2 requests search_manuals, call 3 requests check_training_record, and call 4 writes the final answer. Between calls, the program runs the requested tool and returns the result. This is the same error as in q2. By analogy with a board game played through a referee: you announce one move, the referee moves the piece and reports what happened, and only then do you take another turn. The model is the player; the program is the referee. To count, allow one call per tool request and one for the final answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The action is right: the program sends the result back to the model. The question also asked why, and your answer gives no reason. The model needs the result in its input on a new model call in order to decide whether to request another tool or to write the final answer. When a question asks what and why, state the action and then a 'because' clause."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is correct: the model is given each tool's name and description and picks the one that fits the request. The second is false: the model does not remember, on its own, choices made in earlier sessions. It works from its training and the input it is given, so information from a past session is available only if the program saved it and includes it in that input. Whenever you claim the model 'remembers' something, identify how that information gets into its input."
+    }
+  ],
+  "summary": "You identified the loop as what defines an agent and a step limit as a safeguard. The main error, in q2 and q4, is treating the model as the component that runs tools: the model only requests, the program executes, and each result goes back through a new model call. In q6, you also assumed that the model remembers earlier sessions by itself, and q5 omitted the reason asked for. Next step: trace the laser cutter request from q4 line by line, labelling each line 'model' or 'program' and numbering every model call."
+}

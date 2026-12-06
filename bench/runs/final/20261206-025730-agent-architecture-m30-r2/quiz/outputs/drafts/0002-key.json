@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "Only here does the model decide what happens next, including when to stop. In the other designs the code fixes the sequence, even when a model reads, extracts or rewrites inside it."},
+    {"id": "q2", "answer": "No: the team's code fixes the steps; the model only selects one predefined branch.", "accepted": ["No, the code controls the flow", "No, it is a routing workflow"], "rationale": "This is routing, a workflow: the model's label selects among paths written in advance, and the code owns what happens next. 'Yes' treats any model decision as control of the flow."},
+    {"id": "q3", "answer": "b", "rationale": "The order is known and mandatory, so code should enforce it. An agent could choose the tools but nothing in its choosing guarantees the order."},
+    {"id": "q4", "answer": 200, "tolerance": 0.5, "rationale": "A uses 4 model calls and B uses 2, so B saves 2 x 0.2 x 500 = 200 cents. An answer of 400 or 200 from other counts should be checked against the call counts; 100 suggests A was counted as 3 calls."},
+    {"id": "q5", "answer": "b", "rationale": "Diagnosis has no path that can be written in advance: each answer or check determines the next one. The other jobs follow steps known beforehand."},
+    {"id": "q6", "answer": "Whether the steps and their order are known in advance.", "accepted": ["whether the steps can be known in advance", "whether the steps are predictable", "whether the path can be hardcoded"], "rationale": "The number of steps does not decide it. If they can be written down beforehand, a workflow is preferable; if the next step depends on judgement about what earlier ones revealed in ways that cannot be enumerated, an agent may be warranted."}
+  ]
+}

@@ -1,0 +1,212 @@
+<!-- Practice fragments for lessons/0001-context-and-memory-in-an-agent.html. Each fragment sits under a comment naming its section id. -->
+
+<!-- SECTION open (S0): warm-up, two unscored recall questions, answers on demand -->
+<div class="check">
+  <span class="label">Recall 1 (unscored)</span>
+  <p>A chatbot states an outdated fact with full confidence.</p>
+  <p>In one sentence: why can it do this?</p>
+  <details>
+    <summary>Check your answer</summary>
+    <p>The model writes text from patterns learned in training, so it has no built-in way to check a fact against the present. Fluent output and correct output are different properties. Today's lesson asks what text the model is given, since that is the only thing the program can control.</p>
+  </details>
+</div>
+
+<div class="check">
+  <span class="label">Recall 2 (unscored)</span>
+  <p>In the agent loop, a tool result comes back to the program.</p>
+  <p>In one sentence: what does the program do with it next?</p>
+  <details>
+    <summary>Check your answer</summary>
+    <p>It sends the result back to the model as input for the next call, and the loop continues until the task is done. Every result therefore becomes more text that the model must read on the next step. That fact drives the cost arguments in this lesson.</p>
+  </details>
+</div>
+
+<!-- SECTION window (S1): MCQ, 4 options, right answer is c -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A help-desk bot sends one request containing:</p>
+  <ul>
+    <li>a 1,000-token system prompt,</li>
+    <li>1,500 tokens of tool definitions,</li>
+    <li>a 3,000-token pasted FAQ,</li>
+    <li>a 50-token user message.</li>
+  </ul>
+  <p>The model replies with 200 tokens.</p>
+  <p><strong>Which parts count toward the window and the bill? Pick one option.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="Only the user message is counted is the common error. The system prompt and tool definitions are text the model reads on every call, so they occupy the window and are billed. Analogy: a board-game table holds the rulebook as well as your pieces; the rulebook still takes space.">Only the 50-token user message; setup text is not counted.</button></li>
+    <li><button type="button" data-correct="false" data-why="Tool definitions are text in the request, and the model must read them to know which tools exist. They count toward the window and the bill exactly as the FAQ does. Excluding them understates the input by 1,500 tokens.">The user message and the FAQ; tool definitions are free.</button></li>
+    <li><button type="button" data-correct="true" data-why="The system prompt, tool definitions, FAQ and user message are all input, and the reply is output. The total is 1,000 + 1,500 + 3,000 + 50 = 5,550 input tokens plus 200 output tokens, and both directions are billed. Note that the 3,000-token FAQ is the largest single item, which is the cost of pasting.">Every part, plus the reply that the model writes back.</button></li>
+    <li><button type="button" data-correct="false" data-why="Who wrote the text is irrelevant; the window counts tokens, not authors. The user message and the tool definitions are also in the request, so this option leaves out 1,550 input tokens and the 200-token reply.">Only the system prompt and FAQ, which the developer wrote.</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 3. Everything in the request counts toward the window: system prompt, tool definitions, documents and messages, plus the output. Here that is 5,550 input tokens and 200 output tokens. Options 1, 2 and 4 each drop a part that the model still has to read.</p>
+  </details>
+</div>
+
+<!-- SECTION persist (S2): MCQ, 3 options, right answer is b -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A game NPC is driven by a language model. A player returns the next day, and the NPC greets them as a stranger.</p>
+  <p><strong>What is the most likely cause? Pick one option.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="A greeting uses a few hundred tokens, far below any window limit, and the new session started empty regardless of size. Running out of space is a within-task problem. This failure happens between sessions.">The model forgot the visit because its window ran out.</button></li>
+    <li><button type="button" data-correct="true" data-why="A model call is stateless: it knows only what is in its input. If the program saved nothing from the first visit and did not send it back in, the model has nothing to recall. Analogy: a console without a save file starts a new game each time you switch it on.">Nothing from the first visit was saved or sent back.</button></li>
+    <li><button type="button" data-correct="false" data-why="This is the mix-up that the model remembers earlier chats by itself. It does not. Chat apps appear to remember because the app resends the history. If the model held memories silently, the program's save file would be unnecessary.">The model remembers every chat but chose to ignore it.</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 2. The model keeps nothing between calls or sessions; the program must save the visit and put it back into the next input. Option 1 confuses a session boundary with a full window. Option 3 assumes hidden memory that does not exist.</p>
+  </details>
+</div>
+
+<!-- SECTION retrieve (S3): MCQ, 4 options, right answer is d -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A chess coach app answers opening questions from an opening book, using retrieval. The book publishes a new edition.</p>
+  <p><strong>What must be updated so the coach uses the new edition? Pick one option.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="This is the mix-up that retrieval changes the model, turned around: it assumes knowledge lives only in the weights. Retrieval exists so that knowledge sits in a searchable store instead. Retraining is slow and costly, and unnecessary here.">The model's weights, retrained on the new edition text.</button></li>
+    <li><button type="button" data-correct="false" data-why="The model needs no update, because it holds no copy of the book. Changing it would be cost with no gain. Only the store that the model reads from has changed.">Both the model and the index, to keep consistent.</button></li>
+    <li><button type="button" data-correct="false" data-why="Pasting the whole edition is the bigger-window mix-up. It is billed on every call and defeats the purpose of splitting the book into chunks. The coach would also stop retrieving.">The system prompt, with the whole new edition pasted.</button></li>
+    <li><button type="button" data-correct="true" data-why="The weights stay fixed; only the input changes. Re-split the new edition into chunks and rebuild the index, and the same model answers from the new text. Analogy: replacing the pages of a reference shelf does not change the reader.">The index, rebuilt from the new edition's fresh chunks.</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 4. Retrieval leaves the model unchanged and swaps the index. Option 1 and option 2 change the model needlessly. Option 3 pastes the book into every call and abandons retrieval.</p>
+  </details>
+</div>
+
+<!-- SECTION match (S4): MCQ, 3 options, right answer is a -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A student asks why a 3D print curls at the edges. The manual's relevant page uses the word "warping" and never says "curls".</p>
+  <p><strong>Which search finds that page, and why? Pick one option.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="true" data-why="An embedding represents meaning, so texts about the same fault give similar lists of numbers even with different words. An exact-word search for 'curls' finds nothing here. Analogy: searching a map app for 'coffee near me' matches the idea, not the letters.">Meaning-based: 'curls' and 'warping' share few letters but one meaning.</button></li>
+    <li><button type="button" data-correct="false" data-why="The student's word is 'curls', and the manual's word is 'warping'. An exact-word search needs the same string on both sides, and a student will rarely guess the manual's wording. Precision is useless when the match is missed.">Exact-word: the manual's term is precise, so matching it works.</button></li>
+    <li><button type="button" data-correct="false" data-why="The two methods differ on exactly this case. Exact-word search returns no page for 'curls'; meaning-based search returns the warping page. Exact-word search does win when the text is a literal string, such as an error code.">Either: both methods find any page with the right topic.</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 1. Meaning-based search through embeddings bridges different words for one idea. Option 2 fails because the query and the page share no key word. Option 3 ignores that the two methods behave differently on this input.</p>
+  </details>
+</div>
+
+<!-- SECTION notes (S5): short answer, model answer on demand -->
+<div class="check">
+  <span class="label">Check yourself (short answer)</span>
+  <p>A robot vacuum finishes its run and the session ends. Tomorrow's session starts with an empty window.</p>
+  <p><strong>Name two items it should write to saved state, and one it should not. One line each.</strong></p>
+  <p><label for="notes-answer">Your answer:</label></p>
+  <textarea id="notes-answer" rows="5" style="width:100%;font:inherit;padding:0.5rem" aria-label="Your answer: two items to save, one not to save"></textarea>
+  <details>
+    <summary>Show a model answer</summary>
+    <p><strong>Save:</strong> (1) the room map, because rebuilding it costs a full exploring run; (2) the blocked or no-go areas, because the vacuum cannot re-derive that a cable or a closed door was a problem.</p>
+    <p><strong>Do not save:</strong> every raw sensor reading. It is large, and only the map and the blocked areas are used tomorrow. Also acceptable: anything a tool can look up fresh, such as today's battery level.</p>
+    <p>Mark yourself on one rule: an item belongs in saved state if it cannot be re-derived cheaply and tomorrow's session needs it. Analogy: a game's save file stores your position and inventory, not a recording of every frame. If you saved the raw readings, you copied a transcript where a note was required. If you saved nothing, the vacuum explores from zero each day, as a stateless model would.</p>
+  </details>
+</div>
+
+<!-- SECTION compact (S6): MCQ, 3 options, right answer is c -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A log-parsing IT agent has made 40 tool calls. The window is filling. The oldest results are already used, and their findings are in later messages.</p>
+  <p><strong>What is the lightest fix? Pick one option.</strong></p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="Summarising the whole history works, but it is the heavier form of compaction: it rewrites everything, including recent material the agent still needs, and a summary can lose detail. Use it when clearing is not enough.">Summarise the whole history and restart in a fresh window.</button></li>
+    <li><button type="button" data-correct="false" data-why="A larger window postpones the limit, but the stale results still cost tokens on every call, and quality can drop as the window fills (context rot). It treats the symptom and keeps the bill.">Switch to a larger window and keep every result unchanged.</button></li>
+    <li><button type="button" data-correct="true" data-why="Tool-result clearing is the lightest form of compaction. The old raw results have served their purpose, and their findings already sit in later messages. Dropping them frees tokens at almost no risk. Analogy: log rotation removes old files without rewriting the system.">Clear only the old, already-used tool results from the history.</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 3. Clear the used tool results first. Option 1 is heavier than the problem requires. Option 2 postpones the limit and keeps paying for stale text.</p>
+  </details>
+</div>
+
+<!-- SECTION apply (S7): worked example, then faded task with blank table -->
+<div class="box worked">
+  <span class="label">Worked example: the laser cutter</span>
+  <p>A new session begins. The student writes: "Can I use the laser cutter Friday? What focus setting for 3 mm acrylic? Book me two hours."</p>
+  <ol>
+    <li><strong>Load the student record</strong> (about 60 tokens): <code>trained: ["laser_cutter", ...]</code>. This is saved state, read at session start. Its presence settles the permission question, which is not left to the model's recollection (S5).</li>
+    <li><strong>Call <code>check_calendar</code> and <code>search_manual</code>.</strong> The search returns 3 chunks of about 500 tokens each, so 1,500 tokens enter the window. The manual is not pasted (S3, S4).</li>
+    <li><strong>Call <code>book_slot</code>.</strong> Its result joins the history.</li>
+    <li><strong>Cost.</strong> Each step resends the history (S2). Assumptions: 200-page manual at 500 tokens a page, 1,000 tokens for everything else, history growth ignored. Pasting costs 100,000 + 1,000 = 101,000 tokens a step, so 404,000 over 4 steps. Retrieval costs 1,500 + 1,000 = 2,500 a step, so 10,000 over 4 steps. The ratio is about 40 to 1.</li>
+    <li><strong>End of session.</strong> Update the record (add <code>last_booking</code>). Save nothing else.</li>
+    <li><strong>If the dialogue runs long,</strong> clear old tool results first (S6).</li>
+  </ol>
+  <table>
+    <thead><tr><th>Item</th><th>Category</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Student record</td><td>Saved</td><td>Cannot be re-derived; needed next visit</td></tr>
+      <tr><td>Laser-cutter manual</td><td>Fetched on demand</td><td>Large and static; only 3 chunks are needed</td></tr>
+      <tr><td>Calendar slots</td><td>Fetched on demand</td><td>A tool returns them fresh</td></tr>
+      <tr><td>3 manual chunks</td><td>In context</td><td>Needed for the next answer only</td></tr>
+      <tr><td>Chat transcript</td><td>Not saved</td><td>Large; the record holds what matters</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="check">
+  <span class="label">Your turn: the CNC router</span>
+  <p>A student writes: "Am I allowed to run the CNC router, and what feed rate for 18 mm plywood?"</p>
+  <p><strong>Step 1 (given).</strong> At session start, load the student record. It shows <code>pending: ["cnc_router"]</code>.</p>
+  <p><strong>Steps 2 to 4.</strong> Complete the table. Write in the cells on screen, or print the page and write by hand.</p>
+  <ul>
+    <li>Step 2: complete "Retrieve ___ chunks using ___ instead of ___."</li>
+    <li>Step 3: name what is saved at the end and what is not.</li>
+    <li>Step 4: estimate tokens over 5 steps. Assume a 150-page manual at 500 tokens a page, 3 chunks retrieved, 1,000 tokens for everything else, and no history growth.</li>
+  </ul>
+  <table>
+    <thead><tr><th>Case</th><th>Your answer</th></tr></thead>
+    <tbody>
+      <tr><td>Step 2: chunks retrieved</td><td><input type="text" aria-label="Step 2: number of chunks retrieved" style="width:100%;font:inherit"></td></tr>
+      <tr><td>Step 2: tool used</td><td><input type="text" aria-label="Step 2: tool used" style="width:100%;font:inherit"></td></tr>
+      <tr><td>Step 2: instead of what</td><td><input type="text" aria-label="Step 2: instead of what" style="width:100%;font:inherit"></td></tr>
+      <tr><td>Step 3: saved</td><td><input type="text" aria-label="Step 3: what is saved" style="width:100%;font:inherit"></td></tr>
+      <tr><td>Step 3: not saved</td><td><input type="text" aria-label="Step 3: what is not saved" style="width:100%;font:inherit"></td></tr>
+      <tr><td>Step 4: tokens a step, pasting</td><td><input type="text" aria-label="Step 4: tokens a step when pasting the manual" style="width:100%;font:inherit"></td></tr>
+      <tr><td>Step 4: tokens a step, retrieval</td><td><input type="text" aria-label="Step 4: tokens a step with retrieval" style="width:100%;font:inherit"></td></tr>
+      <tr><td>Step 4: totals over 5 steps</td><td><input type="text" aria-label="Step 4: totals over 5 steps for both designs" style="width:100%;font:inherit"></td></tr>
+      <tr><td>Decision for this student</td><td><input type="text" aria-label="Decision for this student and what it rests on" style="width:100%;font:inherit"></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Show the filled table</summary>
+    <table>
+      <thead><tr><th>Case</th><th>Filled answer</th></tr></thead>
+      <tbody>
+        <tr><td>Step 2: chunks retrieved</td><td>3</td></tr>
+        <tr><td>Step 2: tool used</td><td><code>search_manual</code> (with <code>read_page</code> to follow up)</td></tr>
+        <tr><td>Step 2: instead of what</td><td>pasting the whole 150-page manual</td></tr>
+        <tr><td>Step 3: saved</td><td>the updated record, for example a note that the student was routed to CNC training, with the date</td></tr>
+        <tr><td>Step 3: not saved</td><td>the chat transcript, the retrieved chunks and the feed-rate text, since the manual can be searched again</td></tr>
+        <tr><td>Step 4: tokens a step, pasting</td><td>150 x 500 = 75,000, plus 1,000 = 76,000</td></tr>
+        <tr><td>Step 4: tokens a step, retrieval</td><td>3 x 500 = 1,500, plus 1,000 = 2,500</td></tr>
+        <tr><td>Step 4: totals over 5 steps</td><td>380,000 pasting against 12,500 retrieval, a ratio of about 30 to 1</td></tr>
+        <tr><td>Decision for this student</td><td>Do not clear them to run the router; route them to training. The saved record decides this, not the model's recollection. The feed-rate answer may still be given as information, if the policy allows.</td></tr>
+      </tbody>
+    </table>
+    <p>If your numbers differ, check two things. First, whether you included the 1,000 tokens for everything else in both designs. Second, whether you multiplied by 5 steps, since each step resends the input. Pasting the manual once is the error behind "a bigger window means paste the whole manual": the bill recurs on every call.</p>
+  </details>
+</div>
+
+<!-- SECTION wrap (S8): explain-back prompt, unmarked -->
+<div class="check">
+  <span class="label">Explain it back (unmarked)</span>
+  <p>In your own words, explain to your team why the assistant does not paste the manuals. Use one number.</p>
+  <p><label for="wrap-answer">Your explanation:</label></p>
+  <textarea id="wrap-answer" rows="5" style="width:100%;font:inherit;padding:0.5rem" aria-label="Your explanation of why the assistant does not paste the manuals"></textarea>
+  <details>
+    <summary>Compare with a model explanation</summary>
+    <p>A strong answer contains three parts. (1) Every pasted token is billed on every step, and more context is not automatically better. (2) A number, for example: a 200-page manual at an assumed 500 tokens a page is 100,000 tokens a step, against about 1,500 for the 3 retrieved chunks. (3) Retrieval fetches only the matching pieces, and the model is unchanged.</p>
+    <p>If your answer says only "it is too long", it lacks the repeated billing. If it has no number, the claim cannot be checked.</p>
+  </details>
+</div>

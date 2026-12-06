@@ -17,21 +17,20 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** bench/runs/\_live/20261206-014607-agent-architecture-m30-r1
 
 **My thoughts:**
-
-TODO
+The grading the grader subagents give is still good and cheaper. Based on my review, nothing needs to change.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md, tutor/.claude/agents/grade-reviewer.md, tutor/.claude/settings.json, tutor/.claude/hooks/keys_guard.py
+- Why: A guard hook now keeps the answer keys, drafts included, from the main conversation, so grading moved to a grader subagent that the guard lets read them; the run in this round already includes both, and its thoughts ask for no further change.
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261206-024633-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -41,101 +40,75 @@ TODO: one line that points at your three learning sessions under Learning sessio
 
 #### Technical correctness and facts
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Pedagogy
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Alignment with the learning goal
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+This is a great, well-paced, tightly scoped lesson that balances technical details with readability.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
-
-TODO
+Rating: 4
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
-TODO
+Lesson does not cover all of bojective O3 as stated in the lesson
 
 #### Wording and possible misreadings
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Writing quality
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Alignment with the learning goal
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Explains enough
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Personalized to how I like things explained
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Personalization
 
-Rating: TODO
-
-TODO
+Rating: 4
 
 ### Compared with the previous step
 
-TODO
-
 ### What I would do next
 
-TODO
+I would add a system that makes sure every objective is being covered throughout the lesson
 
 ## Learning sessions
 

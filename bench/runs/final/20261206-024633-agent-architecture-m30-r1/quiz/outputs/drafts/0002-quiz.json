@@ -1,0 +1,63 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for the makerspace assistant. Which one is an agent?",
+      "options": [
+        {"id": "a", "text": "Code calls the model to extract, search, summarize, check and format, in turn"},
+        {"id": "b", "text": "Model labels each question, and code then runs the matching one of eight scripts"},
+        {"id": "c", "text": "Model reads each search result, then chooses to search again or to answer"},
+        {"id": "d", "text": "Code has the model redraft each reply until it passes a length check"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Here is one design for booking requests, where ask_model makes one call to a language model:\n\ndetails = ask_model(\"Extract the machine and time\", message)\nrecord = get_training(student, details)\nif record[\"trained\"]:\n    book(student, details)\n    reply = ask_model(\"Write a confirmation\", details)\nelse:\n    reply = ask_model(\"Explain the training needed\", details)\n\nIs this design a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A program handles manual questions like this: it asks the model for a search phrase, runs that search of the manuals, then asks the model to answer from the page found. The program does nothing else. For one student, the page found says only \"See the ventilation manual.\" How many manual searches does the program run for this question?",
+      "unit": "searches"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The team can afford to build only one of these jobs as an agent and will script the rest. Which job gains the most from being an agent?",
+      "options": [
+        {"id": "a", "text": "Tracking down why a student's 3D prints fail, using questions and manual searches"},
+        {"id": "b", "text": "Booking a machine slot after looking up the student's training and the calendar"},
+        {"id": "c", "text": "Sorting each question into manuals, bookings or training, then answering from that source"},
+        {"id": "d", "text": "Writing the weekly usage report from the booking log, one section at a time"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Assume every model call costs 0.4 cents. A workflow design makes 2 model calls per request. An agent design calls the model once for each tool it requests and once more for the final answer, and it requests 4 tools, one at a time, per request. Over 500 requests, how many dollars more does the agent design cost than the workflow design?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In testing, your booking agent twice in 100 runs books a machine without looking up the student's training, although its instructions say to always look first. Bookings by untrained students are not acceptable. Which change is best?",
+      "options": [
+        {"id": "a", "text": "Repeat the rule in the instructions and add examples showing the correct order"},
+        {"id": "b", "text": "Have the booking code check the training record before it saves any booking"},
+        {"id": "c", "text": "Switch to a stronger model that follows its written instructions more reliably"},
+        {"id": "d", "text": "Add a second model call that reviews each booking for any skipped lookup"}
+      ]
+    }
+  ]
+}

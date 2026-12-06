@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct (d). The defining feature is the loop: the model selects an action, the action is carried out, and the result is returned to inform the next step. A longer prompt or a larger model changes what a single call can do, but does not by itself create that cycle."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: you chose (a), but the model cannot open the booking system. It only produces output, and the program (the ordinary code surrounding the model) is what executes tools. The correct option is (c): the model outputs a structured request naming check_calendar, with the laser cutter and tomorrow's date as arguments (the input values for the tool). The program then runs the tool and returns the calendar entries to the model."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct (b). A step limit is a stopping condition enforced by the agent program: it ends an unproductive loop and reports what happened, so that a person can intervene. It also caps the cost of a failing run, which matters for your model budget."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Incorrect: the answer is 4, not 1. The model does not run any tool itself, and each model call ends with either one tool request or the final answer. Call 1 requests check_calendar; call 2, after the program has run it and returned the result, requests search_manuals; call 3 likewise requests check_training_record; call 4 receives that last result and writes the answer. This is the same error as in q2. By analogy, the model is a supervisor who can only write work orders, and the program is the technician who carries them out. The supervisor writes one order, must receive the technician's report before deciding on the next, and after the third report writes the reply to the student: four turns at the desk. Each turn is a model call that adds to your cost."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "What happens is correct: the program sends the result back to the model. The question also asked why, and your answer gives no reason, so it is incomplete. The model is then called again with the result as part of its input, so that it can use it to choose its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is correct: the model is given each tool's name and description and chooses the one that fits the request. Your second is false: the model does not remember on its own which tool it picked in earlier sessions. It knows only what it learned in training and what is in its current input, so an earlier choice can inform a new one only if the program saves a record of it and includes that record in the input."
+    }
+  ],
+  "summary": "Correct: q1 and q3. Partial: q5 (reason missing) and q6 (false claim about memory). Incorrect: q2 and q4, both from the belief that the model runs tools itself; this is the priority to correct. As a next step, trace the request in q4 on paper, labelling each step as either 'model' (requests a tool or answers) or 'program' (runs the tool and returns the result), then count the model steps."
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop: the model selects an action, the action is run, and the result returns to inform the next choice. A longer prompt or a larger model changes what a single call can do, but does not by itself create that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model's output is only a request naming check_calendar and its arguments. The surrounding program executes the tool and returns the result to the model."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Incorrect. The agent has spent 40 steps making the same edit and receiving the same failing test, so it is not making progress, and nothing indicates that further steps will change this. The answer is (b): a step limit, enforced by the program, that stops the loop and reports what happened so that a person can intervene. An agent loop needs an explicit stopping condition; without one, a stuck run can continue indefinitely, and each model call spends more of your small model budget. Action: whenever you sketch an agent loop, write down every condition that ends it, including a maximum number of steps."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count of 4 is correct, as is the point that the fourth call writes the answer. The claim that the model runs the tools is wrong. In each of the first three calls the model only writes a request; the program around it runs check_calendar, search_manuals or check_training_record and passes the result into the next call. You identified this division of labour correctly in q2. Action: trace this run again and mark each step as 'model requests', 'program runs' or 'model answers'."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct on both parts: the result is returned to the model as input, and the purpose is to let it decide what to do next, which may be to write the final answer. In more precise terms, the program adds the result to the model's context (the text the model is given) and calls the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of the answer, but it is not all the model receives. The program also gives it each tool's description (text stating what the tool does) and its parameters (the inputs it takes). The model chooses the tool that fits the request on the basis of all of these. The name check_calendar alone does not say whether it covers equipment bookings, opening hours or class dates; a description such as \"returns the bookings for a given machine on a given date\" settles the matter. Action: write a one-sentence description for each of the three tools named in q4, stating what it does and what it takes."
+    }
+  ],
+  "summary": "Correct: the defining loop (q1), the form of a tool request (q2) and the return of results to the model (q5). Three points need work: an agent requires a stopping condition (q3); the program, not the model, runs tools (q4); and the model chooses tools from their descriptions and parameters as well as their names (q6). The first priority is the stopping condition. As a single exercise, write out the loop for the laser cutter request, label each step as performed by the model or by the program, state every condition that stops it (including a step limit), and write a one-sentence description of each tool."
+}

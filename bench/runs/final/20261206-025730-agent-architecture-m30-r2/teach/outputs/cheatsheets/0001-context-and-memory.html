@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>.</p>
+  <table>
+    <thead><tr><th>Mechanism</th><th>Where it lives</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Context window</th><td>The request: system prompt, tool definitions, history, tool results, output</td><td>Everything the model reads now; all of it is billed per token</td></tr>
+      <tr><th scope="row">History resent</th><td>The program, within a session</td><td>Continuity between steps; input grows each step</td></tr>
+      <tr><th scope="row">Retrieval</th><td>An index of chunks</td><td>Long, static documents such as manuals; swap the index to update</td></tr>
+      <tr><th scope="row">Notes / saved record</th><td>Storage outside the window</td><td>Small facts needed next session, such as training status</td></tr>
+      <tr><th scope="row">Compaction, tool-result clearing</th><td>The history</td><td>A window filling during one long task</td></tr>
+    </tbody>
+  </table>
+  <h2>Rules</h2>
+  <ul>
+    <li>A model call is stateless: it knows only its input.</li>
+    <li>Save what cannot be cheaply re-derived and will be needed later; do not save transcripts or what a tool can fetch fresh.</li>
+    <li>Retrieval changes the input, never the model.</li>
+    <li>Cost check: tokens per step x steps; assumptions stated (tokens per page, no caching).</li>
+  </ul>
+</main>
+</body>
+</html>
