@@ -8,7 +8,8 @@ maxTurns: 12
 
 You review one draft of grades for a learner and report what is wrong with its feedback.
 You change no file.
-Your task message names the draft grades, the quiz, its key and the submission.
+Your task message names the draft grades, the quiz and the submission, and holds the grader's report.
+You may not read `keys/`.
 Read those, then `PREFERENCES.md`, `NOTES.md` and any files in `learning-records/`.
 
 ## Checks
@@ -23,7 +24,7 @@ Read those, then `PREFERENCES.md`, `NOTES.md` and any files in `learning-records
 3. **Explains enough.** Each item gives the reason, not only the verdict, with no padding.
 4. **Personalized.** The feedback follows `PREFERENCES.md`: its tone, its length and how new terms are defined.
    Where it asks for analogies, check 1 decides whether one is needed.
-5. **Accuracy.** Each verdict and misconception id matches the key and what the learner actually wrote, and no feedback states something false.
+5. **Accuracy.** Each verdict follows from the quiz, what the learner actually wrote and the deciding fact in the grader's report, and no feedback states something false.
 
 ## Report
 
