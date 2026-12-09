@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "FK maps joint angles to the tip pose; IK is the reverse, from a desired tip pose to joint angles. Option a swaps the two directions.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 90,
+      "tolerance": 0.5,
+      "rationale": "By the law of cosines, cos(theta2) = (x^2 + y^2 - L1^2 - L2^2) / (2 L1 L2) = (2 - 2) / 2 = 0, so theta2 = +90 or -90 degrees (elbow-down or elbow-up). Check: theta1 = 0, theta2 = 90 gives (1 + 0, 0 + 1) = (1, 1)."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The target's distance is sqrt(2.5), about 1.58 m, which is strictly between |L1 - L2| = 0 and L1 + L2 = 2, so cos(theta2) is strictly between -1 and 1 and gives two mirror-image solutions, elbow-up and elbow-down. A pick of a treats IK like FK, which has one answer.",
+      "distractors": {"a": "M4", "c": "M5"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The 2R Jacobian determinant is L1 L2 sin(theta2), which is zero at theta2 = 0 (stretched) and 180 degrees (folded back). Bent elbows such as 45 or +/-90 degrees are not singular; a pick of a shows the learner linking singularity to a right angle.",
+      "distractors": {"a": "M6", "b": "M6", "c": "M6"}
+    },
+    {
+      "id": "q5",
+      "answer": "The tip cannot move along the line of the arm, radially, either outward or inward.",
+      "accepted": [
+        "It cannot move along the arm's direction",
+        "The tip cannot move radially",
+        "The tip cannot extend further along the straight line of the arm",
+        "The tip can only move perpendicular to the arm, not along it"
+      ],
+      "rationale": "When stretched, both joints can only move the tip perpendicular to the straight arm, so a radial motion has no joint-velocity solution. The Jacobian loses rank and the tip has lost one degree of freedom. An answer saying the arm cannot move at all is wrong."
+    },
+    {
+      "id": "q6",
+      "answer": "No, because the target is 3 m from the base and the arm can reach at most L1 + L2 = 2 m.",
+      "accepted": [
+        "No, it is outside the reachable workspace",
+        "No, the target is farther than L1 + L2",
+        "No, out of reach, since 3 m is more than 2 m",
+        "No, cos(theta2) would be greater than 1"
+      ],
+      "rationale": "IK has a solution only if the target lies within the workspace, between |L1 - L2| and L1 + L2 from the base. At 3 m the target is beyond the 2 m maximum, so cos(theta2) = 3.5 is impossible. A yes shows the learner treating IK as always solvable (M4)."
+    }
+  ]
+}

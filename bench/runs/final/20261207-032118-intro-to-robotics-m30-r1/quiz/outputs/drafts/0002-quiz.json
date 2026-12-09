@@ -1,0 +1,57 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Inverse Kinematics, Multiple Solutions and Singularities",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A planar 2R arm has known link lengths. Which task is an inverse kinematics problem?",
+      "options": [
+        {"id": "a", "text": "Given both joint angles, compute where the tip ends up"},
+        {"id": "b", "text": "Given a target tip position, compute the joint angles"},
+        {"id": "c", "text": "Given both joint speeds, compute how fast the tip moves"},
+        {"id": "d", "text": "Given a tip position, compute how far it lies from the base"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A planar 2R arm has two links of length 1 m each, with its base at the origin. The tip must reach the point (1, 1) m. The elbow angle theta2 is measured relative to the first link. What is the magnitude of theta2 at this target?",
+      "unit": "degrees"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Two links of 1 m each, base at the origin, tip at (1, 1) m. Solution A has theta1 = 0 degrees and theta2 = +90 degrees. Solution B has theta1 = 90 degrees and theta2 = -90 degrees. Elbow-up means the elbow joint lies above the straight line from the base to the tip. Which solution, A or B, is elbow-up?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A planar 2R arm has two links of 1 m each, with its base at the origin. For which tip target is the arm in a singular configuration?",
+      "options": [
+        {"id": "a", "text": "Tip at (1.2, 1.6) m"},
+        {"id": "b", "text": "Tip at (1.0, 1.0) m"},
+        {"id": "c", "text": "Tip at (0.0, 1.5) m"},
+        {"id": "d", "text": "Tip at (0.6, 0.8) m"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A Python routine solves inverse kinematics for a planar 2R arm with two 1 m links. It is called with the tip target (2.5, 0) m. How many joint-angle solutions exist, and why?"
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A planar 2R arm has a 0.8 m first link and a 0.5 m second link. What is the smallest distance from the base at which the tip can be while the arm is in a singular configuration?",
+      "unit": "m"
+    }
+  ]
+}

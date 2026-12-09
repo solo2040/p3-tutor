@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 5,
+      "tolerance": 0.02,
+      "rationale": "Link 2 points along 60 + (-60) = 0 degrees, so x = 4 cos 60 + 3 cos 0 = 2 + 3 = 5 m. Treating theta2 as an absolute angle gives 2 + 3 cos(-60) = 3.5, which shows M3."
+    },
+    {
+      "id": "q2",
+      "answer": 45,
+      "tolerance": 0.5,
+      "rationale": "Orientation phi = theta1 + theta2 = 70 + (-25) = 45 degrees. Answering -25 treats theta2 as absolute (M3)."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Inner radius is |L1 - L2| = 3 m and outer radius is L1 + L2 = 7 m, so a ring. A disk is only right for equal links.",
+      "distractors": {"a": "M4", "b": "M4", "d": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "Because turning the shoulder rotates the whole arm rigidly about the base, and a rotation does not change distance from its center; only the elbow angle theta2 does.",
+      "accepted": [
+        "theta1 just rotates the whole arm around the base, so the distance stays the same; only theta2 changes it",
+        "Rotating the shoulder spins the arm rigidly about the base, which preserves distance; r depends only on theta2",
+        "r squared = L1^2 + L2^2 + 2 L1 L2 cos(theta2), which contains no theta1"
+      ],
+      "rationale": "Either the geometric argument (rigid rotation about the base preserves distance) or the formula r^2 = L1^2 + L2^2 + 2 L1 L2 cos(theta2) is fully correct. An answer that says the angles cancel without a reason is incomplete."
+    },
+    {
+      "id": "q5",
+      "answer": 2.73,
+      "tolerance": 0.02,
+      "rationale": "Link 2 points along 120 - 30 = 90 degrees. y = 2 sin 120 + 1 sin 90 = 1.732 + 1 = 2.732 m. Using theta2 as absolute gives 1.732 + sin(-30) = 1.23, which shows M3."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Planar 2R forward kinematics and workspace",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A 2R arm has theta1 = 110 degrees, measured from the world x-axis, and theta2 = -40 degrees, measured relative to link 1. In which world direction does link 2 point, measured from the x-axis?",
+      "options": [
+        {"id": "a", "text": "-40 degrees"},
+        {"id": "b", "text": "150 degrees"},
+        {"id": "c", "text": "70 degrees"},
+        {"id": "d", "text": "110 degrees"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A planar 2R arm has link lengths L1 = 2 m and L2 = 1.5 m, with theta1 = 45 degrees and theta2 = -60 degrees (relative angle). What is the x-coordinate of the end-effector, in meters?",
+      "unit": "m"
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "For the same arm (L1 = 2 m, L2 = 1.5 m, theta1 = 45 degrees, theta2 = -60 degrees), what is the end-effector heading phi, measured from the world x-axis, in degrees?",
+      "unit": "degrees"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A planar 2R arm has L1 = 4 m and L2 = 1.5 m, with no joint limits. Which region describes the set of points its tip can reach?",
+      "options": [
+        {"id": "a", "text": "A full disc of radius 5.5 m"},
+        {"id": "b", "text": "A ring from 1.5 m to 4 m"},
+        {"id": "c", "text": "A ring from 2.5 m to 5.5 m"},
+        {"id": "d", "text": "A ring from 4 m to 5.5 m"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A planar 2R arm with L1 = 4 m, L2 = 1.5 m and no joint limits cannot place its tip at a point 1 m from the base, even though 1 m is less than both link lengths. In one sentence, why not?"
+    }
+  ]
+}

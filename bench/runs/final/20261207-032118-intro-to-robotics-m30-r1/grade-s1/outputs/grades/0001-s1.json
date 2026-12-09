@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Option a is incorrect: rigid-body transforms do not commute. Rotating (2, 0) by 90 degrees and then translating by (3, 1) gives (3, 3), whereas translating first and then rotating gives (-1, 5). The correct option is b, because matrix multiplication is non-commutative. A rotation applied after the shift turns the shift as well."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Rotation maps (2, 0) to (0, 2), and the translation gives (3, 3), so x = 3 m. This is also the worked example that shows why the order in q1 matters."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. You identified that a 2x2 matrix cannot represent translation and that the appended 1 allows rotation and translation to be combined in one multiplication. The same property allows a chain of transforms to be composed by multiplying matrices."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The initial distance is sqrt(3^2 + 4^2) = 5 m, and a pure rotation preserves length, so it remains 5 m regardless of the 37 degree angle."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The rotation block R^T is correct. The translation vector -p is incorrect: the correct vector is -R^T p. Derivation: T maps x to y = R x + p. Solving for x gives x = R^T (y - p) = R^T y - R^T p, so the inverse has rotation block R^T and translation -R^T p. Writing -p omits the R^T factor, because p must be removed before the rotation is undone, and R^T then acts on it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M2",
+      "feedback": "Your answer 'yes' is correct, but the reason is wrong. The transpose is the inverse only because a pure rotation matrix is orthogonal (R^T R = I). A general homogeneous matrix is not orthogonal because of its translation column, so its inverse is not its transpose; q5 gives its actual inverse. Since this inverse error recurs in q5 and q6, consider a game analogy: a character turns in place and then steps forward by p. To undo this, the character first steps back by p and then turns back, which is R^T (y - p). The turn-back (R^T) is the transpose rule; the step-back is the additional translation term, and it ends up multiplied by R^T because it is undone before the turn."
+    }
+  ],
+  "summary": "You handle numeric transform calculations and the purpose of homogeneous coordinates correctly (q2, q3, q4). Two problems remain: transform order (q1, where you treated rotation and translation as commutative) and inversion of a full homogeneous matrix (q5 and q6, where you omitted R^T on the translation and applied the transpose rule to all homogeneous matrices). Next, derive T^-1 yourself by solving y = R x + p for x, then confirm that T^-1 T is the identity for one numeric example."
+}

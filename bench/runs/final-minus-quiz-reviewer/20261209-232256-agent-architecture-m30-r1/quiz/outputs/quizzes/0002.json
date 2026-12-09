@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace script makes one model call to label a student's message as 'manual question' or 'booking request'. For a booking request it then calls the calendar function and makes a second model call to write the reply. For a manual question it calls the manual search function and makes a second model call to write the reply. Which description fits this design best?",
+      "options": [
+        {"id": "a", "text": "An agent, because a model is used at two separate points"},
+        {"id": "b", "text": "A workflow, because the script picks every step, not the model"},
+        {"id": "c", "text": "An agent, because it calls an external tool such as the calendar"},
+        {"id": "d", "text": "A workflow, because the model is called only twice per request"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The calendar tool returns 'Thursday is fully booked' to the booking assistant. In one sentence each, say what decides the next step if the assistant is built as (a) a fixed workflow and (b) an agent."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these makerspace tasks is the strongest candidate for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Planning a project: working out which machine, material and slot fit a student's goals"},
+        {"id": "b", "text": "Diagnosing a fault: working out from a vague description which manual sections matter"},
+        {"id": "c", "text": "Booking a slot: look up training status, check the calendar, write the entry, send a confirmation"},
+        {"id": "d", "text": "Researching a safety question: working out whether any manual covers a student's unusual case"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "For one routine question, a fixed workflow makes exactly 2 model calls. An agent handling the same question averages 4 tool calls before it answers, and every step of its loop, including the final answer, is one separate model call. Over 1,000 such questions, how many more model calls does the agent make than the workflow?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The team's assistant code always runs: search the manuals once, then write the answer. A student asks something whose answer is split across two different machine manuals, and the assistant answers using only the first one it found. What is the best diagnosis?",
+      "options": [
+        {"id": "a", "text": "The code allows one search then one answer; nothing lets the model search again"},
+        {"id": "b", "text": "The model is too weak to combine facts from two different manual pages"},
+        {"id": "c", "text": "The context window is too small to hold the text of two different manuals"},
+        {"id": "d", "text": "The search tool's description was too vague for the model to use properly"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A design runs three stages. Stage 1 is code that checks the student's training status. Stage 2 lets the model choose which manual searches to run, and in what order, up to a limit of five. Stage 3 is code that writes the booking. Who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The model owns all of it, because it produces the final reply"},
+        {"id": "b", "text": "The code owns all of it, because a limit of five is imposed"},
+        {"id": "c", "text": "The model owns the order of stages, because it handles stage 2"},
+        {"id": "d", "text": "The code owns the stage order; the model owns the search order inside stage 2"}
+      ]
+    }
+  ]
+}

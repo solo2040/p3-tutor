@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Inverse kinematics, multiple solutions and singularities of a 2R arm",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A robot arm has a motor at each joint and a gripper at its tip. Which statement correctly separates forward kinematics (FK) from inverse kinematics (IK)?",
+      "options": [
+        {"id": "a", "text": "FK starts from a desired tip pose and finds joint angles; IK starts from joint angles and finds the tip pose."},
+        {"id": "b", "text": "FK is used for arms with revolute joints only; IK is used for arms with sliding joints only."},
+        {"id": "c", "text": "FK starts from joint angles and finds the tip pose; IK starts from a desired tip pose and finds joint angles."},
+        {"id": "d", "text": "FK finds the tip velocity from joint speeds; IK finds the joint torques from the tip force."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A planar 2R arm has link lengths L1 = 1 m and L2 = 1 m. Joint angle theta1 is link 1's angle from the x-axis, and theta2 is link 2's angle relative to link 1; both are positive counterclockwise. The tip must reach (1, 1) m. There are two solutions, and their theta2 values have equal size and opposite sign. What is the size |theta2| of that elbow angle, in degrees?",
+      "unit": "degrees"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A planar 2R arm has L1 = 1 m and L2 = 1 m. The tip target is (1.5, 0.5) m, which the arm can reach and which is not on the edge of its workspace. How many different joint-angle pairs (theta1, theta2), with angles taken within one full turn, place the tip there?",
+      "options": [
+        {"id": "a", "text": "Exactly one, because each tip position comes from one pair of angles."},
+        {"id": "b", "text": "Exactly two, an elbow-up pair and an elbow-down pair."},
+        {"id": "c", "text": "Infinitely many, because the two joints can trade off freely."},
+        {"id": "d", "text": "None, because IK only has solutions at the workspace edge."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A planar 2R arm has L1 = 1 m and L2 = 1 m. In which configuration is it at a kinematic singularity, where the tip loses the ability to move in some direction?",
+      "options": [
+        {"id": "a", "text": "theta2 = 90 degrees, with link 2 perpendicular to link 1."},
+        {"id": "b", "text": "theta2 = 45 degrees, with the elbow bent halfway."},
+        {"id": "c", "text": "theta2 = -90 degrees, with the elbow bent the other way."},
+        {"id": "d", "text": "theta2 = 0 degrees, with the arm fully stretched out."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A planar 2R arm is fully stretched out in a straight line. In one sentence, which tip motion is impossible in this configuration, however the joints move?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A planar 2R arm has L1 = 1 m and L2 = 1 m, with its base at the origin. Does inverse kinematics have a solution for a tip target of (3, 0) m? Answer yes or no and give the reason in one sentence."
+    }
+  ]
+}

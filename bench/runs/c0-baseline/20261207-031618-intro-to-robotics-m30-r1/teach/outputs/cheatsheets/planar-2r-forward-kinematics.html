@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: planar 2R forward kinematics</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Georgia, serif; line-height: 1.55; background: #fffdf8; color: #1f1d1a; }
+    pre { background: #f3efe6; padding: 0.8rem 1rem; border-radius: 6px; overflow-x: auto; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } pre { background: #23211e; } }
+  </style>
+</head>
+<body>
+<h1>Planar 2R forward kinematics</h1>
+<p>Links L1, L2. &theta;1 from the base x-axis; &theta;2 relative to link 1. Full lesson: <a href="../lessons/0001-planar-2r-forward-kinematics.html">lesson 1</a>.</p>
+<h2>Pose of the hand</h2>
+<pre>phi = th1 + th2
+x   = L1 cos(th1) + L2 cos(th1 + th2)
+y   = L1 sin(th1) + L2 sin(th1 + th2)</pre>
+<h2>Transform form (multiply in arm order)</h2>
+<pre>T = Rot(th1) Trans(L1,0) Rot(th2) Trans(L2,0)</pre>
+<h2>Workspace (full joint ranges)</h2>
+<pre>r^2 = L1^2 + L2^2 + 2 L1 L2 cos(th2)
+ring: inner |L1 - L2|, outer L1 + L2
+L1 = L2 gives a full disk; joint limits give a sector</pre>
+<h2>Checklist</h2>
+<ul>
+<li>Is &theta;2 relative? Link 2 points along &theta;1 + &theta;2.</li>
+<li>Is the hand's distance within [|L1 - L2|, L1 + L2]?</li>
+<li>Do all angles use the same units (radians in code)?</li>
+</ul>
+</body>
+</html>

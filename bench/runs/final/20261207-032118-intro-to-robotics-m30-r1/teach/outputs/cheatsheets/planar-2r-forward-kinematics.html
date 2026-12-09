@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: planar 2R forward kinematics</title>
+<style>
+  body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.55; background: #fffdf8; color: #1f1d1a; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+  code, pre { font-family: ui-monospace, Consolas, monospace; background: #f3efe6; border-radius: 4px; font-size: 0.88em; }
+  pre { padding: 0.8rem; overflow-x: auto; }
+  td, th { text-align: left; padding: 0.3rem 0.6rem; border-bottom: 1px solid #e4dfd4; }
+  @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } code, pre { background: #23211e; } td, th { border-color: #36332e; } }
+</style>
+</head>
+<body>
+<h1>Planar 2R forward kinematics</h1>
+<p>Full lesson: <a href="../lessons/0001-planar-2r-forward-kinematics.html">Lesson 1</a>. Angles counterclockwise positive; &theta;<sub>2</sub> is relative to link 1.</p>
+<h2>Pose</h2>
+<pre><code>x   = L1 cos(t1) + L2 cos(t1 + t2)
+y   = L1 sin(t1) + L2 sin(t1 + t2)
+phi = t1 + t2</code></pre>
+<h2>As matrices (order = base to tip)</h2>
+<pre><code>T = Rot(t1) Trans(L1,0) Rot(t2) Trans(L2,0)</code></pre>
+<h2>Workspace (no joint limits)</h2>
+<table>
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Distance of tip from base</td><td>r&sup2; = L1&sup2; + L2&sup2; + 2 L1 L2 cos t2</td></tr>
+<tr><td>Outer radius (t2 = 0)</td><td>L1 + L2</td></tr>
+<tr><td>Inner radius (t2 = 180&deg;)</td><td>|L1 &minus; L2|</td></tr>
+<tr><td>Shape</td><td>Annulus; full disc only if L1 = L2</td></tr>
+</table>
+<h2>Checks</h2>
+<ul>
+<li>Angles in radians for <code>np.cos</code>: use <code>np.radians</code>.</li>
+<li>Compare the closed-form and matrix versions with <code>np.allclose</code>.</li>
+<li>Joint limits on t2 change the radii through the r&sup2; formula.</li>
+</ul>
+</body>
+</html>

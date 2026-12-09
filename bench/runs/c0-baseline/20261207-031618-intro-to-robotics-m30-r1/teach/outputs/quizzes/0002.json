@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Planar 2R forward kinematics and workspace",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A planar 2R arm has L1 = 4 m, L2 = 3 m, joint angle theta1 = 60 degrees measured from the base x-axis, and theta2 = -60 degrees measured relative to link 1. What is the x-coordinate of the end-effector in the base frame?",
+      "unit": "m"
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "For a planar 2R arm with theta1 = 70 degrees and theta2 = -25 degrees (theta2 relative to link 1), what is the end-effector's orientation angle measured from the base x-axis?",
+      "unit": "degrees"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A planar 2R arm has L1 = 5 m and L2 = 2 m, and both joints can turn through a full circle. Which region can the end-effector reach?",
+      "options": [
+        {"id": "a", "text": "A full disk of radius 7 m with no hole"},
+        {"id": "b", "text": "A ring with inner radius 5 m and outer radius 7 m"},
+        {"id": "c", "text": "A ring with inner radius 3 m and outer radius 7 m"},
+        {"id": "d", "text": "A ring with inner radius 2 m and outer radius 5 m"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In one sentence: why does the end-effector's distance from the base of a 2R arm not depend on theta1?"
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A planar 2R arm has L1 = 2 m, L2 = 1 m, theta1 = 120 degrees and theta2 = -30 degrees (theta2 relative to link 1). What is the y-coordinate of the end-effector in the base frame, to two decimal places?",
+      "unit": "m"
+    }
+  ]
+}

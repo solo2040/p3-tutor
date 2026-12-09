@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "theta2 is relative to link 1, so link 2's world direction is theta1 + theta2 = 110 - 40 = 70 degrees. Answering -40 reads theta2 as a world angle; 110 ignores the elbow; 150 drops the sign."
+    },
+    {
+      "id": "q2",
+      "answer": 2.863,
+      "tolerance": 0.02,
+      "rationale": "x = 2 cos 45 + 1.5 cos(45 - 60) = 1.414 + 1.449 = 2.863 m. Using theta2 = -60 as a world angle gives 1.414 + 0.75 = 2.164, the absolute-angle error."
+    },
+    {
+      "id": "q3",
+      "answer": -15,
+      "tolerance": 0.5,
+      "rationale": "phi = theta1 + theta2 = 45 + (-60) = -15 degrees. An answer of -60 reads theta2 as absolute; 45 ignores the elbow."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The tip's distance ranges from |L1 - L2| = 2.5 m (folded) to L1 + L2 = 5.5 m (straight), so the workspace is an annulus. A full disc ignores the hole that exists because L1 differs from L2."
+    },
+    {
+      "id": "q5",
+      "answer": "The folded arm still reaches |L1 - L2| = 2.5 m from the base, so points closer than 2.5 m lie in the unreachable hole.",
+      "accepted": [
+        "inner radius is 2.5 m",
+        "the minimum reach is L1 - L2 = 2.5 m",
+        "it lies inside the hole of radius 2.5 m",
+        "the links are unequal so the arm cannot fold onto the base",
+        "the workspace is an annulus with inner radius 2.5 m"
+      ],
+      "rationale": "The distance of the tip from the base is at least |L1 - L2| = 2.5 m, reached with the elbow fully folded. 1 m lies in the hole. An answer that says a disc is reachable shows the full-disc misconception."
+    }
+  ]
+}

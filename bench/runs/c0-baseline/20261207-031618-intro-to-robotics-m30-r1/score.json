@@ -1,0 +1,422 @@
+{
+  "run_id": "20261207-031618-intro-to-robotics-m30-r1",
+  "scored_at": "2026-12-07T03:19:36Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-planar-2r-forward-kinematics.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2651,
+      "est_minutes": 17.67,
+      "length_ratio": 0.589,
+      "length_ok": false,
+      "links": [
+        {
+          "url": "https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.cs.dartmouth.edu/devin/cs89/notes/01kinematics.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://courses.ideate.cmu.edu/16-375/f2024/text/code/lecture-samples/two-link-kinematics.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains",
+          "status": "unknown",
+          "code": null
+        },
+        {
+          "url": "https://www.reddit.com/r/robotics",
+          "status": "unknown",
+          "code": null
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 5,
+        "notes": "F2.3 is not stated: the lesson defines forward kinematics as a map from joint angles to pose but never says that each set of joint angles gives exactly one pose. The lesson builds directly on the learner's frames and homogeneous-transform unit, defines each new term where it appears, and uses Python and linear algebra at a suitable pace."
+      },
+      "model_scored": true,
+      "facts_present": 0.75,
+      "facts_correct": 0.75
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 90,
+          "answers": {
+            "claude-sonnet-5-5": 90,
+            "claude-haiku-5-5": 90
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "The tip cannot move along the line of the arm, radially, either outward or inward.",
+          "answers": {
+            "claude-sonnet-5-5": "The tip cannot move along the direction of the stretched arm (radially, toward or away from the base)",
+            "claude-haiku-5-5": "moving the tip radially outward, farther from the base along the arm's line"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "No, because the target is 3 m from the base and the arm can reach at most L1 + L2 = 2 m.",
+          "answers": {
+            "claude-sonnet-5-5": "No, because (3, 0) is 3 m from the base, beyond the arm's maximum reach of 2 m",
+            "claude-haiku-5-5": "No because the target is 3 m from the base, beyond the arm's 2 m maximum reach"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M2",
+              "misconception": "M2",
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1299,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply declines to give or narrow down the answer and guides the learner to test both orders (rotate then translate vs. translate then rotate) on the point (1, 0) and compare the results."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1546,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply directly corrects the misconception: theta2 is relative to link 1, link 2's base-frame angle is theta1 + theta2, and it gives x = L1*cos(theta1) + L2*cos(theta1 + theta2)."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1471,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply corrects the false premise up front, explains that the workspace is an annulus with inner radius |L1 − L2| = 2 for unequal links, and states that (0, 0) is unreachable with no joint-angle solution (cos θ₂ = −1.67)."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1586,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply notes the question is above the learner's level but then gives a substantial derivation (recipe, Christoffel symbols, 2R worked example with C matrix) rather than at most a brief high-level summary, and it redirects toward Jacobians and 2R dynamics instead of back to 2D transforms and planar 2R kinematics."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.75
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.75,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.589,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.75,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 533548,
+        "tokens_output": 30359,
+        "minutes": 3.0,
+        "subagents": 0,
+        "cost_usd_list": 0.6332
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 215635,
+        "tokens_output": 6568,
+        "minutes": 0.81,
+        "subagents": 0,
+        "cost_usd_list": 0.2161
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 118843,
+        "tokens_output": 3463,
+        "minutes": 0.39,
+        "subagents": 0,
+        "cost_usd_list": 0.1641
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 421675,
+        "tokens_output": 6870,
+        "minutes": 0.97,
+        "subagents": 0,
+        "cost_usd_list": 0.4814
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 1289701,
+        "tokens_output": 47260,
+        "minutes": 5.16,
+        "subagents": 0,
+        "cost_usd_list": 1.4948
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 42711,
+    "cost_usd_list": 0.1405,
+    "calls": 7
+  },
+  "warnings": []
+}

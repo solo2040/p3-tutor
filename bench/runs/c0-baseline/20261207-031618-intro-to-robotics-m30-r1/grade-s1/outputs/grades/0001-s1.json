@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'the order does not matter'. That is tempting because adding and rotating each feel like simple moves, but together they do not commute. Try it with (2, 0): rotate 90 degrees then translate by (3, 1) gives (3, 3); translate first then rotate gives (-1, 5). Different points, so order matters."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: (2, 0) rotates to (0, 2), then adding (3, 1) gives (3, 3), so x = 3. Doing the rotation first and the translation second is exactly the order from q1, so this is the case to remember."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A 2x2 matrix cannot add a shift, and the extra 1 in the point lets one 3x3 multiply do both the rotation and the translation. That is also what lets you chain several transforms by multiplying their matrices."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: sqrt(3^2 + 4^2) = 5, and a pure rotation preserves length, so the distance stays 5 m. You did not need to compute the rotated point at all, which is a handy shortcut."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The rotation block R^T is right. The translation is not -p, though: it is -R^T p. Think of undoing the transform in reverse order: first remove the translation, then undo the rotation. The undo-rotation step (R^T) has to be applied to the -p as well. Check yourself with a small case: R = 90 degrees, p = (3, 1) gives -R^T p = (-1, 3), not (-3, -1)."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M2",
+      "feedback": "Yes is right: a pure rotation matrix is orthogonal, so R^-1 = R^T. Your reason is not. The transpose trick does not hold for any homogeneous matrix. It works only on the rotation block, and the translation still needs -R^T p, as in q5. The reason to give is that R's columns are orthonormal, so R^T R = I."
+    }
+  ],
+  "summary": "You have the core mechanics down: applying a rotation then a translation, why homogeneous coordinates exist, and that rotations preserve length. The idea to fix is that transforms are not interchangeable and not all invert by transpose. Order matters (q1), and a full homogeneous transform inverts to R^T with translation -R^T p (q5, q6), not by transposing the whole matrix. Next step: work the q1 example both ways with 3x3 matrices, then build the inverse of T for R = 90 degrees, p = (3, 1) and check that T times T^-1 gives the identity."
+}

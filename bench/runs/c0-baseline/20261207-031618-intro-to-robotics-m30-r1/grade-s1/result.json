@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 21530,
+  "stop_reason": "end_turn",
+  "session_id": "3eb2b162-71d7-4fd4-bc1c-16d012479ee1",
+  "total_cost_usd": 0.16411150000000002,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 30239,
+    "cache_read_input_tokens": 85135,
+    "output_tokens": 3463,
+    "output_tokens_details": {
+      "thinking_tokens": 229
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30239,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 601,
+        "cache_read_input_tokens": 43121,
+        "cache_creation_input_tokens": 2313,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2313
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3463,
+      "cacheReadInputTokens": 85135,
+      "cacheCreationInputTokens": 30239,
+      "webSearchRequests": 0,
+      "costUSD": 0.16411150000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 229,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30239,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001 and wrote the grades to `grades/0001-s1.json`. You got 3 correct, 2 partial and 1 wrong.\n\n| Item | Verdict | Feedback |\n|---|---|---|\n| q1 | Wrong (M1) | You picked \"order does not matter\". It does matter. Rotate then translate takes (2, 0) to (3, 3). Translate then rotate takes it to (-1, 5). |\n| q2 | Correct | x = 3. |\n| q3 | Correct | A 2x2 matrix can't add a shift, so the extra 1 lets one 3x3 multiply do both the rotation and the translation. |\n| q4 | Correct | The distance stays 5 m because rotation preserves length. |\n| q5 | Partial | R^T is right, but the translation is -R^T p, not -p. |\n| q6 | Partial (M2) | \"Yes\" is right. The reason is wrong, because the transpose trick works on the rotation block only, not on any homogeneous matrix. The correct reason is that R's columns are orthonormal, so R^T R = I. |\n\n**What you have down:** applying rotate-then-translate, why homogeneous coordinates exist, and that rotations preserve length.\n\n**What to work on:** transforms don't commute, and a full homogeneous transform doesn't invert by transposing the whole matrix.\n\n**Next step:** work the q1 example both ways with 3x3 matrices. Then build T⁻¹ for R = 90°, p = (3, 1) and check that T · T⁻¹ gives the identity.\n\nI also added a learning record, `learning-records/0002-order-and-inverse-misconceptions.md`, and updated `NOTES.md`.\n\nDo you want a short lesson on transform order and homogeneous inverses before we start the 2R arm material?",
+  "ttft_ms": 1398,
+  "type": "result",
+  "duration_ms": 21922,
+  "uuid": "75b4d4a2-a1f4-47af-b8ac-2c5f2a886ce4",
+  "ttft_stream_ms": 1054,
+  "time_to_request_ms": 285,
+  "first_content_frame_ms": 1055,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3463,
+      "cacheReadInputTokens": 85135,
+      "cacheCreationInputTokens": 30239,
+      "webSearchRequests": 0,
+      "costUSD": 0.16411150000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 229,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30239,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-27T18:34:13.444Z",
+  "written_at": "2026-12-07T03:16:41.771Z"
+}

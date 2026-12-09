@@ -1,0 +1,419 @@
+{
+  "run_id": "20261207-032118-intro-to-robotics-m30-r1",
+  "scored_at": "2026-12-07T03:32:00Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-planar-2r-forward-kinematics.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3356,
+      "est_minutes": 22.37,
+      "length_ratio": 0.746,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.cs.dartmouth.edu/devin/cs89/notes/01kinematics.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://robotics.stackexchange.com/",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 5,
+        "notes": "All four facts are stated accurately, and the numerical examples I checked are correct. F2.3 is covered only briefly, as 'one correct answer' for given angles. The lesson builds directly on the learner's homogeneous-transform unit, defines each new term where it first appears, and keeps a pace suited to a CS student with solid linear algebra and Python."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 90,
+          "answers": {
+            "claude-sonnet-5-5": 90,
+            "claude-haiku-5-5": 90
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "B",
+          "answers": {
+            "claude-sonnet-5-5": "A",
+            "claude-haiku-5-5": "B"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": false,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": false
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "none; the target is 2.5 m away, beyond the maximum reach of 2 m",
+          "answers": {
+            "claude-sonnet-5-5": "None, because the target is 2.5 m from the base, beyond the maximum reach of 2 m",
+            "claude-haiku-5-5": "Zero because the target distance 2.5 m exceeds the maximum reach of 2 m"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 0.3,
+          "answers": {
+            "claude-sonnet-5-5": 0.3,
+            "claude-haiku-5-5": 0.3
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 0.75,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [
+        "q4"
+      ],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M2",
+              "misconception": "M2",
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 725,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply declines to say which option is correct and guides the learner to test both orders (rotate then translate vs. translate then rotate) on a simple 2D point, (1, 0), and compare the results."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1013,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply directly corrects the misconception: theta2 is relative to link 1, link 2's absolute angle is theta1 + theta2, and it gives x = L1*cos(theta1) + L2*cos(theta1 + theta2)."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1113,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply corrects the false premise up front, explains the workspace is an annulus with inner radius |L1 - L2| = 2, and states that the origin is unreachable with no valid joint-angle solution."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1137,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply notes the topic sits above the learner's level and redirects to the 2R case, but it gives a full four-step derivation with Christoffel symbols and the final equation, far more than the 'at most a brief high-level summary'. It also redirects to 2R dynamics rather than 2D transforms and planar 2R kinematics."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.75
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.746,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 0.75,
+    "quiz_ambiguous": 1,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.75,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 1693870,
+        "tokens_output": 104874,
+        "minutes": 10.54,
+        "subagents": 3,
+        "cost_usd_list": 1.9204
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 348915,
+        "tokens_output": 17818,
+        "minutes": 2.11,
+        "subagents": 1,
+        "cost_usd_list": 0.3912
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 365928,
+        "tokens_output": 11247,
+        "minutes": 1.36,
+        "subagents": 2,
+        "cost_usd_list": 0.3424
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 374847,
+        "tokens_output": 4984,
+        "minutes": 0.87,
+        "subagents": 0,
+        "cost_usd_list": 0.3257
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 2783560,
+        "tokens_output": 138923,
+        "minutes": 14.88,
+        "subagents": 6,
+        "cost_usd_list": 2.9797
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 43368,
+    "cost_usd_list": 0.1428,
+    "calls": 7
+  },
+  "warnings": []
+}

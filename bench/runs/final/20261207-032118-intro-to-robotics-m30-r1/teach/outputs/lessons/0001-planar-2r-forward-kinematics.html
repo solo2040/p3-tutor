@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Planar 2R forward kinematics: from joint angles to hand position and workspace</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .eq { text-align: center; font-family: var(--mono); font-size: 0.92rem; margin: 1.25rem 0; line-height: 1.8; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    table.fill input { width: 100%; min-width: 3.5rem; font: inherit; color: inherit; background: transparent;
+                       border: 0; border-bottom: 1px solid var(--muted); padding: 0.2rem 0.1rem; }
+    table.fill input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+      table.fill input { border-bottom: 1px solid #000; min-height: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Planar 2R forward kinematics: from joint angles to hand position and workspace</h1>
+    <p class="lead">By the end of this lesson you can compute the end-effector pose (x, y, &phi;) of a planar two-link arm from its joint angles, by hand and in Python, and state the region of the plane the hand can reach.</p>
+    <div class="meta">
+      <span>Objective O2: 2R forward kinematics and reachable workspace</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your unit on 2D frames and homogeneous transforms (O1)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your mission is to understand the mathematics of how robot arms move rather than copy code. Inverse kinematics (O3) and joint control (O4) both start from the function you build here: you cannot ask which angles reach a target until you can compute where given angles put the hand.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#opening">The big picture and warm-up</a></li>
+      <li><a href="#s1">The 2R arm and relative joint angles</a></li>
+      <li><a href="#s2">Position and orientation by vector addition</a></li>
+      <li><a href="#s3">The same pose as a product of transforms</a></li>
+      <li><a href="#s4">Forward kinematics in Python</a></li>
+      <li><a href="#s5">Reachable workspace</a></li>
+      <li><a href="#s6">Joint limits</a></li>
+      <li><a href="#practice">Faded practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="opening">
+    <h2>The big picture and warm-up <span class="section-time">2.5 min</span></h2>
+    <p>A character rig in a video game and an industrial robot arm pose the same question. Rigid segments are chained together, a few numbers set how each is turned, and we ask where the last segment ends up. A <dfn>link</dfn> is one rigid segment of the chain. A <dfn>joint</dfn> is the connection between two links; its setting, here an angle, is what we choose.</p>
+    <p>Given the angles, the end position and heading follow by geometry, with one correct answer. Over all possible angles, those positions fill a region of the plane. This lesson computes both for the simplest nontrivial chain, two links in a plane. The general theory is in <a href="https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html">Hauser, <em>Robotic Systems</em>, ch. 5</a>.</p>
+
+    <div class="check">
+      <span class="label">Warm-up recall (from O1)</span>
+      <p>A game engine moves the point P = (0, 3). Both operations act about the origin of the world frame.</p>
+      <ul>
+        <li>Order A: rotate P by 90 degrees (anticlockwise), then translate by (1, 0).</li>
+        <li>Order B: translate P by (1, 0), then rotate by 90 degrees (anticlockwise).</li>
+      </ul>
+      <p><strong>Question:</strong> Give the final point for each order, as two coordinate pairs.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Order A: Rot(90) sends (x, y) to (&minus;y, x), so P goes to (&minus;3, 0). Adding (1, 0) gives <strong>(&minus;2, 0)</strong>.</p>
+        <p>Order B: translating first gives (1, 3). Rot(90) then gives <strong>(&minus;3, 1)</strong>.</p>
+        <p>The results differ, so order matters. A rotation swings a point about the origin; translating first changes the point's distance from the origin, and therefore where the swing carries it. Every arm below is a chain of turns and moves, so this is the error to avoid.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>The 2R arm and relative joint angles <span class="section-time">3.5 min</span></h2>
+    <p>A <dfn>2R arm</dfn> is two links joined by two revolute (rotating) joints, all moving in one plane; R stands for revolute. Figure 1 labels the parts. The link lengths are L<sub>1</sub> and L<sub>2</sub>.</p>
+    <p>Each joint angle is a <dfn>relative joint angle</dfn>: it is measured from the previous link, not from the world. Counterclockwise is positive.</p>
+    <ul>
+      <li>&theta;<sub>1</sub>: from the world x-axis to link 1.</li>
+      <li>&theta;<sub>2</sub>: from the straight-ahead extension of link 1 to link 2.</li>
+    </ul>
+    <p>Link 2 therefore points in the world direction &theta;<sub>1</sub> + &theta;<sub>2</sub>. With &theta;<sub>2</sub> = 0, link 2 continues link 1 in a straight line.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 340" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A 2R arm: shoulder at the base, link 1 at angle theta 1 from the x-axis, elbow, link 2 bent by theta 2 from the extension of link 1, and the tip</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="40" y1="300" x2="400" y2="300" style="stroke: var(--muted)"/>
+          <line x1="253" y1="171" x2="322" y2="113" stroke-dasharray="6 5" style="stroke: var(--muted)"/>
+          <line x1="100" y1="300" x2="253" y2="171" stroke-width="5" style="stroke: var(--accent)"/>
+          <line x1="253" y1="171" x2="253" y2="31" stroke-width="5"/>
+          <path d="M170,300 A70,70 0 0 0 154,255" style="stroke: var(--accent)"/>
+          <path d="M299,132 A60,60 0 0 0 253,111"/>
+        </g>
+        <g fill="currentColor"><circle cx="100" cy="300" r="7"/><circle cx="253" cy="171" r="7"/><circle cx="253" cy="31" r="6"/></g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="40" y="326">shoulder (base)</text>
+          <text x="125" y="215" style="fill: var(--accent)">L1</text>
+          <text x="262" y="100">L2</text>
+          <text x="182" y="285" style="fill: var(--accent)">&#952;1</text>
+          <text x="312" y="152">&#952;2</text>
+          <text x="268" y="196">elbow</text>
+          <text x="268" y="26">tip (x, y)</text>
+          <text x="330" y="108" style="fill: var(--muted)">extension of link 1</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. &theta;<sub>1</sub> is measured from the x-axis; &theta;<sub>2</sub> from the dashed extension of link 1. Here &theta;<sub>1</sub> = 40&deg; and &theta;<sub>2</sub> = 50&deg;, so link 2 points straight up, at 90&deg; in the world.</figcaption>
+    </figure>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 1</span>
+      <p>A game character's upper arm points 50 degrees above the x-axis. The forearm is bent a further 20 degrees, so &theta;<sub>2</sub> = 20 degrees.</p>
+      <p><strong>Question:</strong> In which direction does the forearm point, measured from the x-axis?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That reads theta2 as a world angle. Theta2 is measured from link 1, not from the x-axis.">20 degrees</button></li>
+        <li><button type="button" data-correct="false" data-why="That subtracts the bend. A positive theta2 turns the forearm further the same way, so the angles add.">30 degrees</button></li>
+        <li><button type="button" data-correct="true" data-why="The forearm direction in the world is theta1 + theta2 = 50 + 20 = 70 degrees, because theta2 is relative to link 1.">70 degrees</button></li>
+        <li><button type="button" data-correct="false" data-why="That ignores the bend at the elbow. It is the direction of link 1, not of link 2.">50 degrees</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>70 degrees. Link 2 direction = &theta;<sub>1</sub> + &theta;<sub>2</sub> = 50 + 20. The wrong answers read &theta;<sub>2</sub> as absolute (20), subtracted it (30) or ignored it (50).</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2</span>
+      <p>Link 1 of a robot arm points 80 degrees above the x-axis. The elbow bends the other way: &theta;<sub>2</sub> = &minus;35 degrees.</p>
+      <p><strong>Question:</strong> In which direction does link 2 point, measured from the x-axis?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Link 2 direction = 80 + (-35) = 45 degrees. A negative theta2 turns link 2 clockwise, back toward the x-axis.">45 degrees</button></li>
+        <li><button type="button" data-correct="false" data-why="That adds 35 and drops the sign. The minus sign is information: the elbow bends clockwise, so the direction decreases.">115 degrees</button></li>
+        <li><button type="button" data-correct="false" data-why="That is theta2 read as a world angle, the most common error here. Theta2 is only the bend relative to link 1.">&minus;35 degrees</button></li>
+        <li><button type="button" data-correct="false" data-why="That ignores theta2 entirely. It is the direction of link 1.">80 degrees</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>45 degrees: 80 + (&minus;35). Adding the signed value is the whole rule.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Position and orientation by vector addition <span class="section-time">4.5 min</span></h2>
+    <p>The <dfn>end-effector pose</dfn> is the position and heading of the tool at the arm's tip. The position is the point (x, y); the heading &phi; is the world direction the last link points. Forward kinematics, defined next, produces all three numbers.</p>
+    <p>The tip position is a sum of two vectors. Link 1 is a vector of length L<sub>1</sub> at world angle &theta;<sub>1</sub>. Link 2 is a vector of length L<sub>2</sub> at world angle &theta;<sub>1</sub> + &theta;<sub>2</sub>. Adding their components gives</p>
+    <div class="eq">
+      x = L<sub>1</sub> cos &theta;<sub>1</sub> + L<sub>2</sub> cos(&theta;<sub>1</sub> + &theta;<sub>2</sub>)<br>
+      y = L<sub>1</sub> sin &theta;<sub>1</sub> + L<sub>2</sub> sin(&theta;<sub>1</sub> + &theta;<sub>2</sub>)<br>
+      &phi; = &theta;<sub>1</sub> + &theta;<sub>2</sub>
+    </div>
+    <p><dfn>Forward kinematics</dfn> is the map from joint angles to the end-effector pose; the equations above are that map for this arm. They are the standard planar 2R equations, which you can also find in the <a href="https://www.cs.dartmouth.edu/devin/cs89/notes/01kinematics.html">Dartmouth CS 89 notes</a>.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example 1</span>
+      <p>L<sub>1</sub> = L<sub>2</sub> = 1, &theta;<sub>1</sub> = 0, &theta;<sub>2</sub> = 90&deg;.</p>
+      <ol>
+        <li>Link 1 points along the x-axis: vector (1, 0).</li>
+        <li>Link 2 points at 0 + 90 = 90&deg;: vector (0, 1).</li>
+        <li>Sum: tip (1, 1), and &phi; = 90&deg;. Its distance from the base is &radic;2.</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Vector sum for L1 = L2 = 1, theta1 = 0, theta2 = 90 degrees: link 1 along x, link 2 upward, tip at (1, 1), heading arrow pointing up</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="120" y1="280" x2="316" y2="280" stroke-width="4" marker-end="url(#arrow2)" style="stroke: var(--accent)"/>
+          <line x1="320" y1="280" x2="320" y2="130" stroke-width="4" marker-end="url(#arrow2)"/>
+          <line x1="120" y1="280" x2="316" y2="134" stroke-dasharray="6 5" style="stroke: var(--muted)"/>
+          <line x1="320" y1="130" x2="320" y2="50" marker-end="url(#arrow2)" style="stroke: var(--warn)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="170" y="306" style="fill: var(--accent)">L1 at 0&#176;: (1, 0)</text>
+          <text x="332" y="215">L2 at 0&#176; + 90&#176;: (0, 1)</text>
+          <text x="130" y="195" style="fill: var(--muted)">distance &#8730;2</text>
+          <text x="332" y="125">tip (1, 1)</text>
+          <text x="332" y="68" style="fill: var(--warn)">heading &#966; = 90&#176;</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The tip is the sum of the two link vectors. The dashed line is not a link; it only shows the tip's distance from the base. The red arrow shows the heading &phi;.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">Two common mix-ups</span>
+      <p><strong>Absolute angle for link 2.</strong> Writing x = L<sub>1</sub> cos &theta;<sub>1</sub> + L<sub>2</sub> cos &theta;<sub>2</sub> is tempting because the link-1 term uses its own angle. But &theta;<sub>2</sub> is relative. Test with L<sub>1</sub> = L<sub>2</sub> = 1, &theta;<sub>1</sub> = 30&deg;, &theta;<sub>2</sub> = 45&deg;. Correct: x = cos 30&deg; + cos 75&deg; = 1.125, y = sin 30&deg; + sin 75&deg; = 1.466, &phi; = 75&deg;. The wrong formula gives x = cos 30&deg; + cos 45&deg; = 1.573, a link pointing at 45&deg; that the arm does not have.</p>
+      <p><strong>&ldquo;Angles add, so positions add.&rdquo;</strong> The heading &phi; depends on &theta;<sub>1</sub> + &theta;<sub>2</sub> alone, but the position does not. Writing the tip as (L<sub>1</sub> + L<sub>2</sub>)(cos(&theta;<sub>1</sub> + &theta;<sub>2</sub>), sin(&theta;<sub>1</sub> + &theta;<sub>2</sub>)) treats the links as one rod. Each link has its own direction; add the two vectors after computing each.</p>
+    </div>
+
+    <div class="box worked">
+      <span class="label">Worked example 2</span>
+      <p>L<sub>1</sub> = 2, L<sub>2</sub> = 1, &theta;<sub>1</sub> = 90&deg;, &theta;<sub>2</sub> = &minus;90&deg;. Think of a turret arm raised straight up whose last segment is bent to point right.</p>
+      <ol>
+        <li>Link 1: 2(cos 90&deg;, sin 90&deg;) = (0, 2).</li>
+        <li>Link 2 points at 90 &minus; 90 = 0&deg;: (1, 0).</li>
+        <li>Tip (1, 2), &phi; = 0&deg;.</li>
+      </ol>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A folded arm has L<sub>1</sub> = 3, L<sub>2</sub> = 2, &theta;<sub>1</sub> = 90 degrees and &theta;<sub>2</sub> = 180 degrees. Link 1 points straight up. Link 2 doubles back down.</p>
+      <p><strong>Question:</strong> What is the pose (x, y, &phi;)? Work it out first, then choose.</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This is x = L1 cos t1 + L2 cos t2 and y = L1 sin t1 + L2 sin t2: theta2 used as a world angle. The values 3 cos 90 + 2 cos 180 = -2 and 3 + 2 sin 180 = 3 expose it.">(&minus;2, 3), &phi; = 270 degrees</button></li>
+        <li><button type="button" data-correct="true" data-why="Link 2 points at 90 + 180 = 270 degrees, straight down. x = 3 cos 90 + 2 cos 270 = 0. y = 3 sin 90 + 2 sin 270 = 3 - 2 = 1. phi = 270 degrees (equal to -90).">(0, 1), &phi; = 270 degrees</button></li>
+        <li><button type="button" data-correct="false" data-why="This treats the position as a function of t1 + t2 alone: 5 cos 270 and 5 sin 270. Each link has its own direction, so the two vectors must be added separately. A folded arm cannot reach distance 5.">(0, &minus;5), &phi; = 270 degrees</button></li>
+        <li><button type="button" data-correct="false" data-why="The position is right, but phi is taken as theta2. The orientation is t1 + t2 = 270 degrees, not t2 alone.">(0, 1), &phi; = 180 degrees</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Pose (0, 1), &phi; = 270 degrees. The vectors are (0, 3) and (0, &minus;2); their sum is (0, 1). The folded arm reaches |L<sub>1</sub> &minus; L<sub>2</sub>| = 1 here, not L<sub>1</sub> + L<sub>2</sub> = 5.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>The same pose as a product of transforms <span class="section-time">4.5 min</span></h2>
+    <p>The formulas are what your O1 homogeneous matrices produce. Let Rot(a) be the 3&times;3 rotation by angle a and Trans(x, y) the 3&times;3 translation. Then</p>
+    <div class="eq">T = Rot(&theta;<sub>1</sub>) &middot; Trans(L<sub>1</sub>, 0) &middot; Rot(&theta;<sub>2</sub>) &middot; Trans(L<sub>2</sub>, 0)</div>
+    <p>Read left to right, these are instructions to a walker in the arm's own frames: turn &theta;<sub>1</sub> at the shoulder, walk L<sub>1</sub> along the heading, turn &theta;<sub>2</sub> at the elbow, walk L<sub>2</sub> along the new heading.</p>
+    <p>The last column of T is (x, y, 1). Its upper-left block is Rot(&theta;<sub>1</sub>) Rot(&theta;<sub>2</sub>) = Rot(&theta;<sub>1</sub> + &theta;<sub>2</sub>), which is why &phi; = &theta;<sub>1</sub> + &theta;<sub>2</sub>. The table traces worked example 2.</p>
+
+    <table>
+      <thead><tr><th>Factor, left to right</th><th>Frame after this step (position, heading)</th></tr></thead>
+      <tbody>
+        <tr><td>Rot(90&deg;)</td><td>(0, 0), 90&deg;</td></tr>
+        <tr><td>Trans(2, 0)</td><td>(0, 2), 90&deg;: moved along the new heading, up</td></tr>
+        <tr><td>Rot(&minus;90&deg;)</td><td>(0, 2), 0&deg;</td></tr>
+        <tr><td>Trans(1, 0)</td><td>(1, 2), 0&deg;: the tip of worked example 2</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: writing the factors in the wrong order</span>
+      <p>Take the same four factors in reverse order: Trans(1, 0) Rot(&minus;90&deg;) Trans(2, 0) Rot(90&deg;). The tip is (1, &minus;2), not (1, 2). This product is a different chain: the walk of 1 and the turn of &minus;90&deg; that belong to link 2 now come first, and the 2-unit link is traversed last. Matrix products do not commute, as in O1, so the order in which you write the factors must follow the order of the links from the base outward.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>An arm has L<sub>1</sub> = 3, L<sub>2</sub> = 1, &theta;<sub>1</sub> = 0 and &theta;<sub>2</sub> = 90 degrees. Two products are stated, each read left to right.</p>
+      <ul>
+        <li>Product A: Rot(&theta;<sub>1</sub>) Trans(L<sub>1</sub>, 0) Rot(&theta;<sub>2</sub>) Trans(L<sub>2</sub>, 0)</li>
+        <li>Product B: Trans(L<sub>2</sub>, 0) Rot(&theta;<sub>2</sub>) Trans(L<sub>1</sub>, 0) Rot(&theta;<sub>1</sub>)</li>
+      </ul>
+      <p><strong>Question:</strong> Which product is this arm, and where is its tip? Multiply by hand first, then choose.</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The tip is at (3, 1) but you named the wrong product. In B the factor for link 2 comes first, so B walks 1, turns, then walks 3.">B is the arm, tip at (3, 1)</button></li>
+        <li><button type="button" data-correct="false" data-why="Product B does give (1, 3), but B is the reversed chain, not this arm. It describes a link of length 1 first and a link of length 3 second.">B is the arm, tip at (1, 3)</button></li>
+        <li><button type="button" data-correct="false" data-why="Product A is the arm, but (1, 3) swaps the coordinates. Walking 3 along x before the turn puts the tip at x = 3, not 1.">A is the arm, tip at (1, 3)</button></li>
+        <li><button type="button" data-correct="true" data-why="A reads: turn 0, walk 3 along x, turn 90, walk 1 along the new heading (up). The tip is (3, 1) with phi = 90 degrees. B reverses the order and lands at (1, 3).">A is the arm, tip at (3, 1)</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the working</summary>
+        <p>Rot(0) is the identity. Trans(3, 0) Rot(90) = [[0, &minus;1, 3], [1, 0, 0], [0, 0, 1]]. Multiplying by Trans(1, 0), the last column becomes (3, 1, 1). The upper-left block is Rot(90), so &phi; = 90&deg;. The formulas agree: x = 3 cos 0 + 1 cos 90 = 3 and y = 3 sin 0 + 1 sin 90 = 1.</p>
+        <p>Product B: Rot(90) Trans(3, 0) sends the origin to (0, 3), and the leading Trans(1, 0) shifts it to (1, 3).</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Forward kinematics in Python <span class="section-time">3.5 min</span></h2>
+    <p>Two short functions compute the same pose by different routes; if they agree, both are very probably right. Angles are in radians. <code>@</code> is NumPy matrix multiplication, and <code>arctan2</code> recovers &phi; from the rotation block, because that block holds cos &phi; and sin &phi;.</p>
+<pre><code>import numpy as np
+
+def fk(L1, L2, t1, t2):
+    """Closed form. Angles in radians. Returns x, y, phi."""
+    x = L1*np.cos(t1) + L2*np.cos(t1 + t2)
+    y = L1*np.sin(t1) + L2*np.sin(t1 + t2)
+    return x, y, t1 + t2
+
+def rot(a):
+    c, s = np.cos(a), np.sin(a)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+
+def trans(x, y):
+    return np.array([[1, 0, x], [0, 1, y], [0, 0, 1]])
+
+def fk_matrix(L1, L2, t1, t2):
+    T = rot(t1) @ trans(L1, 0) @ rot(t2) @ trans(L2, 0)
+    return T[0, 2], T[1, 2], np.arctan2(T[1, 0], T[0, 0])
+
+args = (1, 1, np.radians(30), np.radians(45))   # degrees -> radians!
+print(np.allclose(fk(*args), fk_matrix(*args)))  # True</code></pre>
+    <p>Example: the game character's rig sits at (5, 2) in the world, not at the origin. Left-multiply one more factor: <code>trans(5, 2) @ rot(t1) @ ...</code>. The tip moves by (5, 2) and nothing else changes, because the base placement is the first instruction the walker receives.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 1: predict the output</span>
+      <p>The function <code>fk(L1, L2, t1, t2)</code> takes angles in radians and returns (x, y, phi), with phi in radians. A student runs:</p>
+<pre><code>print(np.round(fk(2, 1, 0, np.pi / 2), 3))</code></pre>
+      <p><strong>Question:</strong> What values (x, y, phi) are printed?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This treats the call as a straight arm, adding the lengths along x. Theta2 = pi/2 turns link 2 upward.">3.0, 0.0, 1.571</button></li>
+        <li><button type="button" data-correct="false" data-why="phi is t1 + t2 in the same unit as the inputs. The inputs are radians, so phi is 1.571, not 90.">2.0, 1.0, 90.0</button></li>
+        <li><button type="button" data-correct="true" data-why="x = 2 cos 0 + 1 cos(pi/2) = 2 + 0 = 2. y = 2 sin 0 + 1 sin(pi/2) = 1. phi = 0 + pi/2 = 1.571.">2.0, 1.0, 1.571</button></li>
+        <li><button type="button" data-correct="false" data-why="This swaps x and y. Link 1 lies along the x-axis (t1 = 0), so x comes mainly from L1 = 2.">1.0, 2.0, 1.571</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>2.0, 1.0, 1.571. The arm is 2 along x, then 1 up, with the hand heading &pi;/2 radians (90 degrees).</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2: find the bug</span>
+      <p>A student wants x for L<sub>1</sub> = 2, L<sub>2</sub> = 1, &theta;<sub>1</sub> = 30 degrees and &theta;<sub>2</sub> = 45 degrees. The correct value is 1.99. The code prints about 1.23.</p>
+<pre><code>x = 2 * np.cos(30) + 1 * np.cos(30 + 45)</code></pre>
+      <p><strong>Question:</strong> What is the bug?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="np.cos expects radians, so it reads 30 as 30 radians (cos 30 rad = 0.154, not 0.866). Convert first with np.radians(30).">The angles are degrees, but np.cos expects radians.</button></li>
+        <li><button type="button" data-correct="false" data-why="Using t1 + t2 in the second term is correct. Using t2 alone would be the absolute-angle mistake from section 2.">The second term should use t2 alone, not t1 + t2.</button></li>
+        <li><button type="button" data-correct="false" data-why="NumPy accepts integers. The lengths are not the problem, and the formula itself is right.">The lengths must be floats for np.cos to work properly.</button></li>
+        <li><button type="button" data-correct="false" data-why="The x coordinate uses cosine and the y coordinate uses sine. Swapping them would be a second bug, not the cause here.">The x term must use np.sin in place of np.cos.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Degrees passed to a radian function. With np.radians, x = 2 cos 30&deg; + cos 75&deg; = 1.732 + 0.259 = 1.99. The wrong run gives 2 &times; 0.154 + 0.922 = 1.23. No error message appears: the result is simply wrong, which is one reason to compare two independent routes.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>Reachable workspace <span class="section-time">4.5 min</span></h2>
+    <p>The <dfn>reachable workspace</dfn> is the set of all tip positions the arm can attain over all allowed joint values. We first find how far the tip can be from the base, in three steps.</p>
+    <p><strong>Step 1: distance depends on &theta;<sub>2</sub> only.</strong> The tip is a + b, where a and b are the two link vectors. Then |a + b|<sup>2</sup> = |a|<sup>2</sup> + |b|<sup>2</sup> + 2 a&middot;b, and a&middot;b = L<sub>1</sub> L<sub>2</sub> cos &theta;<sub>2</sub> because the angle between the vectors is &theta;<sub>2</sub>. So</p>
+    <div class="eq">r<sup>2</sup> = L<sub>1</sub><sup>2</sup> + L<sub>2</sub><sup>2</sup> + 2 L<sub>1</sub> L<sub>2</sub> cos &theta;<sub>2</sub></div>
+    <p><strong>Step 2: the extremes.</strong> Since cos &theta;<sub>2</sub> varies continuously from 1 to &minus;1, r takes every value between L<sub>1</sub> + L<sub>2</sub> (&theta;<sub>2</sub> = 0, arm straight) and |L<sub>1</sub> &minus; L<sub>2</sub>| (&theta;<sub>2</sub> = 180&deg;, arm folded).</p>
+    <p><strong>Step 3: sweep &theta;<sub>1</sub>.</strong> Turning the shoulder swings each such tip around the base in a full circle. The union is an <dfn>annulus</dfn>, a ring between two concentric circles, with inner radius |L<sub>1</sub> &minus; L<sub>2</sub>| and outer radius L<sub>1</sub> + L<sub>2</sub>. <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains">Modern Robotics</a> states this result for its 2R arm, and the <a href="https://www.cs.dartmouth.edu/devin/cs89/notes/01kinematics.html">Dartmouth notes</a> build the same shape by sweeping the joints.</p>
+    <p>Numerical confirmation: sweep both angles over &minus;180&deg; to 180&deg; with <code>fk</code>, compute <code>np.hypot(x, y)</code> for each pair, and the smallest and largest values come out as |L<sub>1</sub> &minus; L<sub>2</sub>| and L<sub>1</sub> + L<sub>2</sub>.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Left: annulus for L1 = 3, L2 = 1 with radii 2 and 4. Right: full disc for L1 = L2 = 2, radius 4.</title>
+        <g stroke="currentColor" stroke-width="1.5">
+          <path d="M20,170 A140,140 0 1 0 300,170 A140,140 0 1 0 20,170 Z M90,170 A70,70 0 1 0 230,170 A70,70 0 1 0 90,170 Z" fill-rule="evenodd" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+          <circle cx="480" cy="170" r="140" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+          <line x1="160" y1="170" x2="300" y2="170" stroke-dasharray="5 4"/>
+          <line x1="480" y1="170" x2="620" y2="170" stroke-dasharray="5 4"/>
+        </g>
+        <g fill="currentColor"><circle cx="160" cy="170" r="5"/><circle cx="480" cy="170" r="5"/></g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="160" y="345">L1 = 3, L2 = 1</text>
+          <text x="480" y="345">L1 = L2 = 2</text>
+          <text x="195" y="160">2</text>
+          <text x="265" y="160">4</text>
+          <text x="550" y="160">4</text>
+          <text x="160" y="205" style="fill: var(--muted)">unreachable</text>
+          <text x="480" y="205" style="fill: var(--muted)">no hole</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Left: unequal links leave a hole of radius |L<sub>1</sub> &minus; L<sub>2</sub>| = 2. Right: equal links fold the tip back onto the base, so the hole closes. Dashed lines mark radii.</figcaption>
+    </figure>
+
+    <p>Examples. L<sub>1</sub> = 3, L<sub>2</sub> = 1: radii 2 and 4; a game arm of this shape can never touch its own shoulder. L<sub>1</sub> = L<sub>2</sub> = 2: inner radius 0, so a full disc of radius 4.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: &ldquo;the workspace is a disc&rdquo;</span>
+      <p>A disc feels natural because the arm can swing all the way round, and a folded arm seems to curl onto the base. It only does so when L<sub>1</sub> = L<sub>2</sub>. Otherwise the folded arm still extends |L<sub>1</sub> &minus; L<sub>2</sub>| from the base, and every point closer than that is unreachable.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Two arms have unrestricted joints. Arm A has L<sub>1</sub> = 5 and L<sub>2</sub> = 2. Arm B has L<sub>1</sub> = 2.5 and L<sub>2</sub> = 2.5. Each row names an arm and the distance of a point from the base.</p>
+      <p><strong>Task:</strong> Fill every empty cell: the inner radius, the outer radius, and whether the point is reachable (yes or no).</p>
+      <table class="fill">
+        <thead>
+          <tr><th>Arm</th><th>Point at distance</th><th>Inner radius</th><th>Outer radius</th><th>Reachable?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A (5, 2)</td><td>2.5</td><td><input type="text" aria-label="Row 1 inner radius"></td><td><input type="text" aria-label="Row 1 outer radius"></td><td><input type="text" aria-label="Row 1 reachable"></td></tr>
+          <tr><td>A (5, 2)</td><td>7.2</td><td><input type="text" aria-label="Row 2 inner radius"></td><td><input type="text" aria-label="Row 2 outer radius"></td><td><input type="text" aria-label="Row 2 reachable"></td></tr>
+          <tr><td>B (2.5, 2.5)</td><td>4.9</td><td><input type="text" aria-label="Row 3 inner radius"></td><td><input type="text" aria-label="Row 3 outer radius"></td><td><input type="text" aria-label="Row 3 reachable"></td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show the filled table and the reasons</summary>
+        <table>
+          <thead>
+            <tr><th>Arm</th><th>Point at distance</th><th>Inner radius</th><th>Outer radius</th><th>Reachable?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A (5, 2)</td><td>2.5</td><td>3</td><td>7</td><td>No</td></tr>
+            <tr><td>A (5, 2)</td><td>7.2</td><td>3</td><td>7</td><td>No</td></tr>
+            <tr><td>B (2.5, 2.5)</td><td>4.9</td><td>0</td><td>5</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+        <p>Arm A: inner |5 &minus; 2| = 3, outer 5 + 2 = 7. A point at 2.5 lies in the hole, because the folded arm still extends 3 from the base. A point at 7.2 lies 0.2 beyond the straight arm. Both are unreachable.</p>
+        <p>Arm B: L<sub>1</sub> = L<sub>2</sub>, so the inner radius is 0 and the workspace is a full disc of radius 5. The point at 4.9 is inside it. A hole exists only when L<sub>1</sub> differs from L<sub>2</sub>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>Joint limits <span class="section-time">2 min</span></h2>
+    <p>Real joints rarely turn through a full circle. A <dfn>joint limit</dfn> is a bound on the range of a joint angle, and it can only shrink the workspace to a subset of the annulus. Because r depends on &theta;<sub>2</sub> alone, a limit on &theta;<sub>2</sub> changes the radii directly through the formula in the previous section.</p>
+    <p>Example. A game character has L<sub>1</sub> = L<sub>2</sub> = 1 and an elbow limited to 0&deg; to 150&deg;. The inner radius becomes 2 cos 75&deg; &asymp; 0.52 instead of 0, because the elbow cannot fold flat. The exact shape of the region also depends on how &theta;<sub>1</sub> is limited; that is easiest to explore by plotting the tips from a sweep of <code>fk</code> over the allowed angles.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>An arm has L<sub>1</sub> = 3 and L<sub>2</sub> = 2. Without limits, the workspace has radii 1 and 5. Now &theta;<sub>2</sub> is limited to the range 0 to 90 degrees. &theta;<sub>1</sub> is free.</p>
+      <p><strong>Question:</strong> Which radius changes, and to what? Use r<sup>2</sup> = L<sub>1</sub><sup>2</sup> + L<sub>2</sub><sup>2</sup> + 2 L<sub>1</sub> L<sub>2</sub> cos &theta;<sub>2</sub>.</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The outer radius needs t2 = 0 (straight arm), which the limit allows. It stays at 5.">The outer radius falls from 5 to about 3.61.</button></li>
+        <li><button type="button" data-correct="false" data-why="The radius depends on t2 only, and t2 is exactly what was limited. Theta1 only rotates each circle.">Neither changes, because r depends only on theta1.</button></li>
+        <li><button type="button" data-correct="false" data-why="Only one radius changes. The outer radius is reached at t2 = 0, which stays inside the limit.">Both change: the outer falls and the inner rises.</button></li>
+        <li><button type="button" data-correct="true" data-why="At t2 = 90, r^2 = 9 + 4 + 0 = 13, so r = 3.61. The fold needed for 1 (t2 = 180) is forbidden, so the smallest radius is 3.61. At t2 = 0, r = 5 is still allowed.">The inner radius rises from 1 to about 3.61.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The inner radius rises to &radic;13, about 3.61; the outer stays at 5. The workspace becomes a thinner ring between 3.61 and 5.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Faded practice <span class="section-time">3 min</span></h2>
+    <p>One arm, all the ideas, with the support removed step by step. Compute each step before opening its check.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example, step 1</span>
+      <p>An arm has L<sub>1</sub> = 1.5, L<sub>2</sub> = 0.5, &theta;<sub>1</sub> = 60 degrees and &theta;<sub>2</sub> = &minus;30 degrees. Find its pose and decide whether the point (0.5, 0.5) is reachable.</p>
+      <p><strong>Step 1.</strong> The world angle of link 2 is &theta;<sub>1</sub> + &theta;<sub>2</sub> = 60 + (&minus;30) = <strong>30 degrees</strong>. &theta;<sub>2</sub> is relative to link 1, and the minus sign bends the elbow clockwise.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p><strong>Step 2 (partly filled).</strong> x = 1.5 cos 60&deg; + 0.5 cos 30&deg; = 0.75 + ___ = ___. y = 1.5 sin 60&deg; + 0.5 sin 30&deg; = ___ + 0.25 = ___.</p>
+      <details>
+        <summary>Check step 2</summary>
+        <p>x = 0.75 + 0.5 cos 30&deg; = 0.75 + 0.433 = <strong>1.18</strong>. y = 1.299 + 0.5 sin 30&deg; = 1.299 + 0.25 = <strong>1.55</strong>. Guard: using &theta;<sub>2</sub> = &minus;30&deg; in the second term leaves x unchanged (cosine is even), which hides the error, but y becomes 1.05.</p>
+      </details>
+      <p><strong>Step 3.</strong> Write &phi;.</p>
+      <details>
+        <summary>Check step 3</summary>
+        <p>&phi; = &theta;<sub>1</sub> + &theta;<sub>2</sub> = <strong>30 degrees</strong>. Guard: &minus;30 reads &theta;<sub>2</sub> as absolute, and 60 forgets the elbow.</p>
+      </details>
+      <p><strong>Step 4.</strong> State the inner and outer radii of the workspace, then say whether (0.5, 0.5) is reachable.</p>
+      <details>
+        <summary>Check step 4</summary>
+        <p>Inner |1.5 &minus; 0.5| = <strong>1</strong>, outer 1.5 + 0.5 = <strong>2</strong>. The point is at distance &radic;(0.25 + 0.25) = 0.71, below 1, so it is <strong>not reachable</strong>. Guard: it is close to the base, but L<sub>1</sub> differs from L<sub>2</sub>, so a hole of radius 1 exists. As a check on the tip: 1.18<sup>2</sup> + 1.55<sup>2</sup> &asymp; 3.80, so r = 1.95, inside [1, 2].</p>
+      </details>
+      <p><strong>Step 5.</strong> Check your numbers with one line of Python. Predict the printed values first.</p>
+<pre><code>print(np.round(fk(1.5, 0.5, np.radians(60), np.radians(-30)), 2))</code></pre>
+      <details>
+        <summary>Check step 5</summary>
+        <p>It prints 1.18, 1.55, 0.52. The last value is &phi; in radians: 0.52 is 30 degrees. A mismatch means the degrees were not converted, or the angles were not added.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Joint angles are relative: link 2 points at &theta;<sub>1</sub> + &theta;<sub>2</sub> in the world.</li>
+        <li>The tip is the sum of two link vectors: x = L<sub>1</sub> cos &theta;<sub>1</sub> + L<sub>2</sub> cos(&theta;<sub>1</sub> + &theta;<sub>2</sub>), similarly y, and &phi; = &theta;<sub>1</sub> + &theta;<sub>2</sub>.</li>
+        <li>The same pose is Rot(&theta;<sub>1</sub>) Trans(L<sub>1</sub>, 0) Rot(&theta;<sub>2</sub>) Trans(L<sub>2</sub>, 0), in that order.</li>
+        <li>With free joints the workspace is an annulus of radii |L<sub>1</sub> &minus; L<sub>2</sub>| and L<sub>1</sub> + L<sub>2</sub>; it is a full disc only if L<sub>1</sub> = L<sub>2</sub>. Joint limits cut it further.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, explain why link 2 uses &theta;<sub>1</sub> + &theta;<sub>2</sub> inside its cosine, and why the position is still not a function of &theta;<sub>1</sub> + &theta;<sub>2</sub> alone.</p>
+    </div>
+    <p>Next in the course (O3): the inverse question, finding joint angles that reach a given point, where the annulus explains why some targets have two solutions and others none.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html">Hauser, <em>Robotic Systems</em>, Chapter 5: Robot Kinematics</a>, the university text that places this 2R case inside forward kinematics of general articulated robots.</p>
+    <ul>
+      <li><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains">Modern Robotics: Inverse Kinematics of Open Chains</a>: the 2R arm and its annular workspace.</li>
+      <li><a href="https://www.cs.dartmouth.edu/devin/cs89/notes/01kinematics.html">Dartmouth CS 89: Robot modelling, kinematics</a>: building the workspace by sweeping joints, and joint-limit exercises.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://robotics.stackexchange.com/">Robotics Stack Exchange</a>: post your Python <code>fk</code> with a worked test case and ask whether your workspace reasoning holds.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Questions on any part of this lesson may be put to me in the chat; I can re-explain it another way or in more depth.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): request it when you wish to check what has stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

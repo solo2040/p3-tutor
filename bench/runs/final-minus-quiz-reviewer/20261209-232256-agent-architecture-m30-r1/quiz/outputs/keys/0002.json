@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In a workflow the program's code fixes the sequence; the model only fills in steps (labelling, writing). Using a model more than once, or calling a tool, does not make a system an agent: an agent is defined by the model choosing the next step."
+    },
+    {
+      "id": "q2",
+      "answer": "(a) In a workflow, the code decides: the next step was fixed in advance by the programmer. (b) In an agent, the model decides at run time, for example by checking another day.",
+      "accepted": [
+        "workflow: the programmer's predefined code; agent: the model",
+        "a: pre-written code/fixed steps; b: the model chooses the next action",
+        "workflow follows its coded path regardless; agent model decides what to do next, such as trying Friday"
+      ],
+      "rationale": "The distinguishing idea is who owns the control flow: predefined code in a workflow, the model in an agent. A wrong answer that says the tool result or the user decides misses that distinction."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The booking steps are known in advance and always occur in the same order, so a fixed workflow is cheaper, more predictable and easier to test. Options a, b and d depend on what is discovered along the way, which is where an agent's choice of steps pays off."
+    },
+    {
+      "id": "q4",
+      "answer": 3000,
+      "tolerance": 0,
+      "rationale": "The agent makes 4 tool-call steps plus 1 final answer = 5 model calls per question, against 2 for the workflow: 3 extra calls, times 1,000 = 3,000. An answer of 2000 counts only the tool calls beyond the workflow's two, and 5000 gives the agent's total."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "In a fixed workflow the code owns the flow, so the model cannot decide to search again; a task whose number of searches is not known in advance needs the model to choose the next step, as an agent does. The other options are possible in general but do not explain why it stopped after one search."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "This is a hybrid: code fixes the outer sequence, and the model controls the path only inside the bounded stage 2. Limits and a model-written reply do not move ownership of the overall flow."
+    }
+  ]
+}
