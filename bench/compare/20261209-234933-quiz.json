@@ -1,0 +1,161 @@
+{
+  "session": "20261209-234933-quiz",
+  "job": "quiz",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-09T23:49:33Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261203-233115-agent-architecture-m30-r1",
+        "20261206-024633-agent-architecture-m30-r1"
+      ],
+      "item": "quiz"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261203-234024-agent-architecture-m30-r2",
+        "20261206-025730-agent-architecture-m30-r2"
+      ],
+      "item": "quiz"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "Right is the better quiz because it makes you trace actual code snippets to spot who owns the control flow, tests whether you really understand the agent loop in the cost math, and uses realistic engineering distractors.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T23:52:38Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "Left is the better quiz because its short-answer questions force you to actually reason through real design misconceptions",
+      "could_tell": true,
+      "picked_at": "2026-12-09T23:53:06Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-10T00:26:40Z",
+    "wins": {
+      "c0-baseline": 1,
+      "final": 1
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 1,
+      "pairs": 2,
+      "share": 0.5
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "002",
+          "item": "quiz",
+          "reason": "Left is the better quiz because its short-answer questions force you to actually reason through real design misconceptions"
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "quiz",
+          "reason": "Right is the better quiz because it makes you trace actual code snippets to spot who owns the control flow, tests whether you really understand the agent loop in the cost math, and uses realistic engineering distractors."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "quiz_key_agreement": [
+          1.0,
+          0.75
+        ],
+        "quiz_ambiguous": [
+          0,
+          1
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          357768,
+          291292
+        ],
+        "output": [
+          11822,
+          10435
+        ],
+        "minutes": [
+          1.42,
+          1.23
+        ],
+        "subagents": [
+          1,
+          1
+        ],
+        "cost": [
+          0.297415,
+          0.26354
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          430331,
+          374300
+        ],
+        "output": [
+          18774,
+          17590
+        ],
+        "minutes": [
+          2.26,
+          2.02
+        ],
+        "subagents": [
+          2,
+          2
+        ],
+        "cost": [
+          0.397296,
+          0.368055
+        ]
+      }
+    }
+  }
+}

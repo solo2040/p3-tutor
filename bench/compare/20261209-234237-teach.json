@@ -1,0 +1,168 @@
+{
+  "session": "20261209-234237-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-09T23:42:37Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261203-233115-agent-architecture-m30-r1",
+        "20261206-024633-agent-architecture-m30-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261203-234024-agent-architecture-m30-r2",
+        "20261206-025730-agent-architecture-m30-r2"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "Style 2 is the better lesson because it uses real industry terminology and low-friction pacing that actually fits into 30 minutes without burning me out as the reader.",
+      "could_tell": false,
+      "picked_at": "2026-12-09T23:48:09Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "Style 2 is the better lesson because it sticks to one consistent workbench analogy, introduces concrete examples before general rules, and accurately models cumulative history growth and tool-result clearing in its token math instead of ignoring history growth like Style 1.",
+      "could_tell": true,
+      "picked_at": "2026-12-09T23:48:19Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-10T00:08:49Z",
+    "wins": {
+      "c0-baseline": 2,
+      "final": 0
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 1,
+      "pairs": 2,
+      "share": 0.5
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "Style 2 is the better lesson because it uses real industry terminology and low-friction pacing that actually fits into 30 minutes without burning me out as the reader."
+        },
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "Style 2 is the better lesson because it sticks to one consistent workbench analogy, introduces concrete examples before general rules, and accurately models cumulative history growth and tool-result clearing in its token math instead of ignoring history growth like Style 1."
+        }
+      ],
+      "final": [],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "teach_facts_correct": [
+          0.8333,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.822,
+          0.824
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.831,
+          0.772
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          682099,
+          860313
+        ],
+        "output": [
+          45006,
+          47656
+        ],
+        "minutes": [
+          3.65,
+          3.74
+        ],
+        "subagents": [
+          3,
+          7
+        ],
+        "cost": [
+          0.768308,
+          0.825927
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          1514060,
+          2153731
+        ],
+        "output": [
+          114888,
+          87683
+        ],
+        "minutes": [
+          10.71,
+          8.79
+        ],
+        "subagents": [
+          5,
+          5
+        ],
+        "cost": [
+          1.989287,
+          1.739371
+        ]
+      }
+    }
+  }
+}

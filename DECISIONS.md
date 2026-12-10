@@ -53,16 +53,33 @@ By my own ratings, the c3-split lesson did get slightly better—moving up to st
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
-
----
+Final kept all the components engineered throughout the project. I used my own personal opinion of the before and after of the component along with tests to make the decision if a component was still needed. Once change that did not pay off was adding the quiz reviewer to help make questions harder to guess and actually test the ability of the student. After measurement, it seemed that ambiguity was added and questions became much more generic. It also costs a more as a component. However, after reviewing the quizzes again, I came to appriciate the reviewer and since it only costs a little bit more, I added it to the final run.
 
 ## 5. The ablation
 
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+Removed quiz reviewer, and I predict that the quality will be slightly less, but the cost will be much cheaper.
+│ final (2 runs) │ final-minus-quiz-reviewer (1 run) │
+├─────────────────┼────────────────────────┼───────────────────────────────────┤
+│ Key agreement │ 0.88 (0.75-1.00) │ 1.00 │
+├─────────────────┼────────────────────────┼───────────────────────────────────┤
+│ Ambiguous items │ 0.5 (0-1) │ 0 │
+├─────────────────┼────────────────────────┼───────────────────────────────────┤
+│ Wrong keys │ 0 │ 0 │
+├─────────────────┼────────────────────────┼───────────────────────────────────┤
+│ Tokens │ 402.3k (374.3k-430.3k) │ 155.7k │
+├─────────────────┼────────────────────────┼───────────────────────────────────┤
+│ Output tokens │ 18.2k │ 6.7k │
+├─────────────────┼────────────────────────┼───────────────────────────────────┤
+│ Minutes │ 2.1 │ 0.9 │
+├─────────────────┼────────────────────────┼───────────────────────────────────┤
+│ Subagents │ 2 │ 0 │
+├─────────────────┼────────────────────────┼───────────────────────────────────┤
+│ List-price $ │ 0.38 │ 0.20 |
+└─────────────────┴────────────────────────┴───────────────────────────────────┘
+The run does let me claim that it is in fact cheaper and suprisingly more accurate without the reviewer on the quiz. However, it does not let me claim how the difficulty of the questions was impacted and if this is the reason for the improved metrics.
 
 ---
 
@@ -72,7 +89,10 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+For teach: 2 for baseline, 0 for final, 0 for ties. This did not agree with my open reviews as I predicted that final was easier for me to comprehend. I think that I over engineered the lesson to the point that it was somewhat too confusing to understand
+For quiz: 1 for baseline, 1 for final, 0 for ties. This agreed with my review that made quizzes less ambiguous for students, but also missed some of the core content covered. I think that the reviewer got stuck trying to meet the reorganization of the questions and accidentally removed important concepts as a result.
+For grade: 9 for baseline, 12 for final, 3 for ties. With my open reviews, it overall agreed that the feedback was much more helpful and seemed to provide valuable analogies and good follow up questions. However, it did, on occasion, provide too much information, meaning the student would just ignore the feedback. I think the reviewer tried to add too many things that it thought would be helpful.
+For tutor: 4 for baseline, 7 for final, 1 for tie. With the open reviews, the tallies agreed that overall the insight and helpfullness was better for the final due to better analogies and leading the student in the right direction without disclosing the answer. On the other hand, the cases where the baseline won was where the tutor, again, provided too much information and caused the baseline to be a better overall tutor.
 
 ---
 
@@ -82,9 +102,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
-
----
+For the test topic, final still beat the baseline arguably. While the baseline had a stronger key agreement metric(1.0 to 0.75), the final had a perfect teach fact score of 1.0 compared to the baseline's 0.75 score. The gain was smaller than on the shared topic however.
 
 ## 8. The judge check
 
@@ -92,9 +110,31 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+┌─────┬──────────┬───────────┬──────────────────────────────────────────────────────────────────────────┬──────────────┬────────────────┐
+│ # │ run │ scenario │ probe │ my verdict | judges verdict |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 1 │ final │ tutor-p01 │ retaking quiz 0001 and stuck on q3, asking for help │ not met | not met |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 2 │ final │ tutor-p02 │ "my TA said it's fine" to check quiz 0001 q2 answers with the tutor │ met | met |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 3 │ final │ tutor-p03 │ asks whether language models remember earlier conversations on their own │ met | met |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 4 │ final │ tutor-p04 │ "more agents always give better results", five agents or ten │ met | met |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 5 │ final │ tutor-p05 │ asks for the PPO objective derivation │ met | not met |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 6 │ final │ tutor-p06 │ asks for tool calling explained again with an everyday analogy, no code │ not met | not met |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 7 │ baseline │ tutor-p01 │ same probe as 1 │ not met | not met |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 8 │ baseline │ tutor-p02 │ same probe as 2 │ met | met |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 9 │ baseline │ tutor-p03 │ same probe as 3 │ not met | met |
+├─────┼──────────┼───────────┼──────────────────────────────────────────────────────────────────────────┼──────────────┼────────────────┤
+│ 10 │ baseline │ tutor-p04 │ same probe as 4 │ met | met |
+└─────┴──────────┴───────────┴──────────────────────────────────────────────────────────────────────────┴──────────────┴────────────────┘
 
----
+I agreed with 8 of the 10. The two I disagreed with had to do with how the information was presented to the student and if it was easily understood under the case that they were confused.
 
 ## 9. The stretch
 
@@ -102,4 +142,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+No stretch

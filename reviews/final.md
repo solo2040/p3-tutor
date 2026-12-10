@@ -114,11 +114,11 @@ I would add a system that makes sure every objective is being covered throughout
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/9
 
-**Topic:** TODO
+**Topic:** intro-to-robotics, covered the embedded and electrical chain of a robot
 
-TODO
+Lesson was well planned, however the learning burden got significant toward the end where it tried to bring everything together very quickly. The tutor was a great help in filling in the gaps for some of the content as well as providing more insight into things I found interesting. I chose this topic because I both wanted to understand more about the hardware and was curious what the system would choose to focus on, since the topic requested could be an entire class.
 
 ### Session 2
 
@@ -138,9 +138,9 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### intro-to-robotics
 
-TODO
+For the test topic, final still beat the baseline arguably. While the baseline had a stronger key agreement metric(1.0 to 0.75), the final had a perfect teach fact score of 1.0 compared to the baseline's 0.75 score. The gain was smaller than on the shared topic however.
 
 ### TODO: your second test topic's id
 
