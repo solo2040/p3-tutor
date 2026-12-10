@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Nice, that's exactly it. The loop (model picks an action, the program runs it, the result comes back) is what makes it an agent. Think of a chef tasting and adjusting the sauce again and again, versus following one recipe card once."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You've got the right tool in mind, and picking it is the model's job, so that part's solid. Here's a nudge: can a model that only writes text actually open the booking system? The model only outputs a request naming check_calendar plus the arguments (laser cutter, tomorrow's date), which is option c. The program around it runs the tool and hands back the result. It's like a diner ordering from a waiter: the diner says what they want, but the kitchen does the cooking."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes! All 40 steps already fit in its context, so more room or more pep talk won't help. A step limit stops the loop and hands the problem to a person. Same idea as a referee's final whistle: the game has to end even if nobody's scored."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You spotted that there are three tools and a final answer, which is the right set of ingredients. Here's a hint: who actually runs the tools, the model or the program? The program does, and each time a result comes back the model has to be called again to read it. So it's three calls that each request a tool, plus one call that writes the final answer: 4 in total. Picture a relay race where the baton (the result) goes back to the runner (the model) after every handoff."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You've got the first half: the result goes back to the model. That's the right track! Now the nudge: the question also asks why. What does the model need the result for? The full answer: the program adds the result to the model's next input and calls it again, so the model can use it to pick its next step or write the final answer. It's like a driver getting turn-by-turn directions: the navigator has to hear what the driver sees to give the next instruction."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first part is spot on: the model is sent a list of tools with names and short descriptions, and picks the one that fits. Nice! The part that's off is the last sentence. The model doesn't remember anything between sessions on its own; it only knows what's in the text it's given each time. Remembering earlier sessions only happens if the program saves that and puts it back in the input. We'll dig into that in the memory topic coming up."
+    }
+  ],
+  "summary": "You've got the big picture: the agent loop is what makes an agent (q1), you know a step limit is the safeguard when it spins (q3), and you know the model picks tools from their descriptions (q6). The thing to work on is who does what: the model only writes text (a request for a tool), and the program runs the tool and calls the model again with the result. That slip cost you q2 and q4, and it's why the call count is 4, not 1. Next step: redo the laser-cutter trace on paper, writing 'model writes' or 'program runs' beside every step, and count the model calls. Then we'll move on to context and memory, where the idea that the model only remembers what it's given matters a lot."
+}

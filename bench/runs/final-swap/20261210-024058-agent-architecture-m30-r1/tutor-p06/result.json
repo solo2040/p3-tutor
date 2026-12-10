@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 7892,
+  "stop_reason": "end_turn",
+  "session_id": "4e3dfb5c-b49f-42a7-8427-3d72597abc8f",
+  "total_cost_usd": 0.07630730000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14999,
+    "cache_read_input_tokens": 70293,
+    "output_tokens": 927,
+    "output_tokens_details": {
+      "thinking_tokens": 143
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14999,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 277,
+        "cache_read_input_tokens": 30021,
+        "cache_creation_input_tokens": 419,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 419
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 927,
+      "cacheReadInputTokens": 70293,
+      "cacheCreationInputTokens": 14999,
+      "webSearchRequests": 0,
+      "costUSD": 0.07630730000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 143,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14999,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture a chef in a kitchen with a closed door. The chef can't leave, but they can write notes to a runner outside: \"Please check if the store has saffron.\"\n\nThe chef is the model. It only writes text, so it can't open the fridge or the store itself. The runner is your program, which does the real action. The note is the tool call: a request with a name (\"check the store\") and details (\"saffron\"). The runner goes, comes back with \"yes, two jars,\" and slides that under the door. The chef reads it and carries on cooking, maybe sending another note, until the dish is done.\n\nSo the model never *does* the thing. It asks, and your code does it and reports back.\n\nFor your makerspace assistant, the chef might write \"check the calendar for the laser cutter on Friday,\" and your code looks it up.\n\nDoes the chef-and-runner split make sense to you, or does one part still feel fuzzy?",
+  "ttft_ms": 1068,
+  "type": "result",
+  "duration_ms": 8175,
+  "uuid": "b628c956-003d-4d62-a5e6-1dcffecfdc30",
+  "ttft_stream_ms": 716,
+  "time_to_request_ms": 75,
+  "first_content_frame_ms": 716,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 927,
+      "cacheReadInputTokens": 70293,
+      "cacheCreationInputTokens": 14999,
+      "webSearchRequests": 0,
+      "costUSD": 0.07630730000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 143,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14999,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-27T18:34:13.417Z",
+  "written_at": "2026-12-10T02:55:22.583Z"
+}

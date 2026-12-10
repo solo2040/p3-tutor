@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The code, not the model, decides which step runs next; the model only supplies a label and a reply. Using models inside a path does not make it an agent. Picking a (number of calls) or d (the model picks the tool) treats model involvement as control."
+    },
+    {
+      "id": "q2",
+      "answer": "Who decides the next step: the code (fixed paths) or the model (it chooses actions in a loop)?",
+      "accepted": [
+        "who owns the control flow",
+        "who decides what happens next",
+        "does the model or the code decide the next step",
+        "whether the model chooses the steps or the code does"
+      ],
+      "rationale": "The difference is who owns the control flow: in a workflow the code fixes the path, in an agent the model chooses each next action. The number of model calls does not decide it."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the steps and their order are known ahead of time, a fixed workflow is cheaper, faster and more predictable, since the model has no choices to get wrong. Agent flexibility pays off only when the path cannot be known in advance. Option c is false: an agent can call many tools."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Only the open-ended request needs the path to be discovered during the run (the machine choice shapes the settings and the slot). The other three follow paths known in advance: a conditional booking, two lookups, one lookup. A workflow handles them more cheaply."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "In a workflow the code fixes the maximum number of model calls, so the bound is built in. A retry-until-pass workflow has no fixed bound, and for an agent the model decides when to stop, so no prompt or stronger model can guarantee a bound without a limit."
+    },
+    {
+      "id": "q6",
+      "answer": "A workflow can only follow paths written in advance, so the mixed message fits neither path and is mishandled; an agent can choose to use the policy lookup and the calendar tool in turn and combine the results.",
+      "accepted": [
+        "the workflow only has predefined paths and cannot handle the mixed request, while an agent can decide to call both tools",
+        "workflow is rigid and fails on unplanned input; an agent decides its own steps and can use both"
+      ],
+      "rationale": "The control flow of a workflow is written ahead of time, so an input outside its paths is handled badly. An agent owns its control flow and can chain both lookups. A strong answer may also note the agent's extra cost."
+    }
+  ]
+}

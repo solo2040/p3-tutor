@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Nice, that's it! The loop of the model picking an action, the program running it and the result coming back is what makes something an agent. A longer prompt or a bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Spot on. The model only writes a structured request naming check_calendar with the laser cutter and tomorrow's date. The program around it does the actual calling, which is worth holding onto for q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "This one missed, but you read the situation well: the agent really is stuck, and that's the right thing to notice. Here's a hint to try again: it has made the same edit and hit the same failing test for 40 steps. Would step 41 look any different, and what in the loop would ever make it stop?\n\nIf you want to check yourself: since more steps add nothing, the safeguard is a stopping condition, a step limit (b) that ends the loop and reports back."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right, and your count is spot on: three tool requests plus the final answer. The reasoning has one slip, though. You wrote that the model \"can only run one tool itself\". Look back at your own q2 answer: who actually runs check_calendar, the model or the program?\n\nIf you want to check yourself: the model only asks for each tool and the program runs it. The model is called once for the question and once after each of the three results, which gives 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, you have both halves: the result goes back in as the model's next input, and that's so the model can decide its next step. Your group chat comparison works well, with the tool result as the reply and the model taking its next turn with it in view."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name really is a clue, so you're partly there. Here's a hint: what if two tools had names that sounded alike, or a name that misled? What else could you hand the model so it could tell them apart?\n\nIf you want to check yourself: the model is also given a description of what each tool does and the parameters it takes, and it picks the tool whose description fits the request. The name is only part of what it reads."
+    }
+  ],
+  "summary": "You've got the core loop down: q1, q2 and q5 were solid, and your count in q4 was right. Two things to tidy up. In q4 you said the model runs the tools, but your q2 answer had it right: the model only requests and the program runs. Also, every agent needs a stopping condition (q3), and the model picks tools from their descriptions, not just their names (q6). A good next step: write out, call by call, who does what in the three-tool run from q4, marking what the model outputs and what the program does."
+}

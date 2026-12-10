@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who steers",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In your makerspace assistant, one model call labels each message as \"manual question\" or \"booking request\". Python code then sends a manual question to the manual search and a booking request to the calendar, and a second model call writes the reply. How is this best described?",
+      "options": [
+        {"id": "a", "text": "An agent, because it makes more than one model call for each request it handles"},
+        {"id": "b", "text": "A workflow, because no tools are involved anywhere in the path it takes"},
+        {"id": "c", "text": "A workflow, because the routes are written in advance, with models filling steps"},
+        {"id": "d", "text": "An agent, because the model reads each message and picks the tool to use"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says, \"Our design calls the model five times per request, so it must be an agent.\" In one or two sentences, what question should you ask about the design instead to tell whether it is an agent or a workflow?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request follows the same four steps in the same order: calendar check, training check, booking, confirmation. Which design is the better choice for this part of the assistant?",
+      "options": [
+        {"id": "a", "text": "An agent, because tool results differ and a loop can adapt to each one"},
+        {"id": "b", "text": "An agent, because the model can then check each step's result before going on"},
+        {"id": "c", "text": "A workflow, because an agent cannot call more than one tool for each request"},
+        {"id": "d", "text": "A workflow, because the path never varies, so model choices only add cost and risk"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these student requests would most justify letting an agent, rather than a fixed workflow, handle it?",
+      "options": [
+        {"id": "a", "text": "\"I need the laser cutter Friday afternoon, if it is free and I am trained on it.\""},
+        {"id": "b", "text": "\"My acrylic part must be cut by Friday: which machine, what settings, which slot?\""},
+        {"id": "c", "text": "\"Which woodshop machines need a safety training, and what are today's opening hours?\""},
+        {"id": "d", "text": "\"I forgot my training date, so is my laser cutter training still valid?\""}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At the design review, your sponsor asks for a hard guarantee that no request will ever cost more than three model calls, and you may not rely on a step limit. Which design can make that promise?",
+      "options": [
+        {"id": "a", "text": "A workflow built as a fixed sequence of at most three model calls"},
+        {"id": "b", "text": "A workflow that repeats a model call until a quality check passes"},
+        {"id": "c", "text": "An agent whose prompt tells it to finish quickly and never loop"},
+        {"id": "d", "text": "An agent running on a stronger model that needs fewer steps per task"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student writes, \"Can I bring my own filament, and if so is the printer free on Sunday?\" Your assistant's code has one path for policy questions and a separate path for bookings, and no path for a message that mixes the two. In one or two sentences, what is the weakness of a fixed workflow here, and what could an agent do differently?"
+    }
+  ]
+}

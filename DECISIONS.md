@@ -142,4 +142,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-No stretch
+Tried to vary the PREFERENCES.md to see if that would affect the lesson, tutor, grader, and quiz quality. It showed that it actually helped the quiz improve its answer key accuracy(0.88 vs 1.0). This is most likely due to the fact that analogies can cause confusion and trying to add them in a quiz question can cause confusion.

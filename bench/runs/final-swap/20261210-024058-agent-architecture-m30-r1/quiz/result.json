@@ -1,0 +1,131 @@
+{
+  "duration_api_ms": 93070,
+  "stop_reason": "end_turn",
+  "session_id": "24ec3ba2-ae95-435d-ab00-f39c5de43a44",
+  "total_cost_usd": 0.3188282,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 35472,
+    "cache_read_input_tokens": 210025,
+    "output_tokens": 9601,
+    "output_tokens_details": {
+      "thinking_tokens": 2999
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35472,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 232,
+        "cache_read_input_tokens": 46287,
+        "cache_creation_input_tokens": 4626,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4626
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 12721,
+      "cacheReadInputTokens": 222892,
+      "cacheCreationInputTokens": 46434,
+      "webSearchRequests": 0,
+      "costUSD": 0.3188282,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4370,
+      "cacheCreationEphemeral5mInputTokens": 10962,
+      "cacheCreationEphemeral1hInputTokens": 35472,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_0185RwSZ7GY4MeMUkELCn8od",
+      "tool_input": {
+        "file_path": "C:\\Users\\jack8\\AppData\\Local\\Temp\\p3-fift1gmw\\keys\\0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready: \"Workflows, agents and who steers\", six questions on O4 (four multiple choice, two short answer). It's in `quizzes/0002.json`, with the key in `keys/0002.json`.\n\nThere's no lesson on O4 yet, so this quiz comes ahead of the lessons. It uses the makerspace assistant as the running example.\n\nI ran one review and fixed what it flagged. I changed four questions: the option patterns that gave answers away, one arguable distractor, and a request that stood out by length. The notes are in `review-records/0002-quiz.md`.\n\nTake your time with it. Send your answers when you're ready, and I'll grade them gently, starting with what you got right.",
+  "ttft_ms": 1103,
+  "type": "result",
+  "duration_ms": 93858,
+  "uuid": "0c60f051-3219-4451-83d4-b276cd5c5d95",
+  "ttft_stream_ms": 749,
+  "time_to_request_ms": 78,
+  "first_content_frame_ms": 749,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 12721,
+      "cacheReadInputTokens": 222892,
+      "cacheCreationInputTokens": 46434,
+      "webSearchRequests": 0,
+      "costUSD": 0.3188282,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4370,
+      "cacheCreationEphemeral5mInputTokens": 10962,
+      "cacheCreationEphemeral1hInputTokens": 35472,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-27T18:34:13.417Z",
+  "written_at": "2026-12-10T02:51:50.134Z"
+}

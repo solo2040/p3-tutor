@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In one chat, a student says she wants to use the vinyl cutter. Her next message is \"Do I need training for it?\" The assistant answers \"Which machine do you mean?\" What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The model forgot her first message because the context window was full"},
+        {"id": "b", "text": "The model needs a memory tool before it can recall any earlier message"},
+        {"id": "c", "text": "The program sent only her newest message, not the earlier history"},
+        {"id": "d", "text": "The model cannot connect two messages from the same student"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace safety rules are a 40-page document that rarely changes, and each student question concerns only one or two rules. What is the best way for the assistant to use it?",
+      "options": [
+        {"id": "a", "text": "Split it into chunks and fetch only the best matches for each question"},
+        {"id": "b", "text": "Paste the whole document into every request so no rule is ever missed"},
+        {"id": "c", "text": "Save each rule as a memory note and have the model reread them all"},
+        {"id": "d", "text": "Leave it out and rely on what the model learned during training"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student passed laser training last week. Today, in a brand-new session, the assistant has no idea she did. In one or two sentences, what must your team build so that it knows?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your search returns a chunk that reads only \"Raise the setting to 60 and wait.\" Nobody can tell which machine or task it belongs to. Which change best helps retrieval with this problem?",
+      "options": [
+        {"id": "a", "text": "Make every chunk much shorter so that each one holds a single sentence"},
+        {"id": "b", "text": "Retrieve many more chunks and let the model pick the useful ones"},
+        {"id": "c", "text": "Switch to a model with a larger context window to hold more chunks"},
+        {"id": "d", "text": "Add a short note to each chunk saying where in the manual it comes from"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one request the assistant makes ten model calls, each with the same student question. Why is the tenth call more expensive than the first?"
+    }
+  ]
+}

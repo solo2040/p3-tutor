@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each call is stateless, so the model knows the first message only if the program re-sends it. A full window is unlikely after two short messages, and no memory tool is needed within one conversation: the program just keeps the history."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "A long, stable document that is queried a piece at a time is the case for retrieval: chunk it, index it, fetch the top few chunks. Loading all of it each time wastes tokens, notes are for small facts that must persist, and training knows nothing of this makerspace."
+    },
+    {
+      "id": "q3",
+      "answer": "A way to save her training status outside the model, such as a notes store, that the program writes to and reads back at the start of a new session.",
+      "accepted": ["a notes store", "a memory store", "save a note and read it back", "storage for notes that is read at the start of each session", "a memory tool with storage"],
+      "rationale": "The model keeps nothing between sessions, so the program must provide storage (a memory tool or database) where the status is written and read back. An answer that the model will just remember shows the misconception that memory is automatic."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "A chunk cut from a long manual loses its surroundings; prepending a short explanation of where it comes from restores them before indexing. Shorter chunks lose even more context, and more chunks or a bigger window only add tokens."
+    },
+    {
+      "id": "q5",
+      "answer": "The history is re-sent each call, so by the tenth call the input contains all earlier messages and tool results, which is many more tokens.",
+      "accepted": ["the context has grown", "it re-sends all the earlier history", "more tokens in the input because of the accumulated history", "the history keeps growing and is sent again each time"],
+      "rationale": "Each call is stateless, so the program re-sends the whole history. Every added message and tool result makes later calls bigger and costlier. Answers that blame the model getting tired or the question changing miss this."
+    }
+  ]
+}

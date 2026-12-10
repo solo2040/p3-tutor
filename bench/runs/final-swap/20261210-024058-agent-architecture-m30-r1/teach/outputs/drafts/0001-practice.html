@@ -1,0 +1,253 @@
+<!-- S0 Warm-up: two recall questions, answers on demand, no scoring -->
+<div class="check">
+  <span class="label">Recall 1</span>
+  <p>A language model knows only two things.</p>
+  <p>One is what it learned in training. What is the other?</p>
+  <p><em>Answer in one short phrase.</em></p>
+  <details>
+    <summary>Check your answer</summary>
+    <p>The other is the text it is given in this call. Everything else is guesswork from training, which is how a chatbot can state an outdated fact with confidence. This lesson is about choosing what we hand it.</p>
+  </details>
+</div>
+
+<div class="check">
+  <span class="label">Recall 2</span>
+  <p>Think of the Friday laser-cutter booking loop.</p>
+  <p>Put these three moves in the order they happen, then say what happens next: the action is carried out, the model asks for an action, the result comes back.</p>
+  <p><em>Answer with the three moves in order, then one phrase.</em></p>
+  <details>
+    <summary>Check your answer</summary>
+    <p>The model asks for an action, the action is carried out, the result comes back. Then the loop repeats until the model has enough to answer. That return trip is exactly where the pile of text starts to grow, and we look at it in the section on history.</p>
+  </details>
+</div>
+
+<!-- S1 Check: the context window (right option b) -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A student asks the assistant one question about the laser cutter.</p>
+  <p>The program makes one call to the model, and the model writes a reply.</p>
+  <p><strong>Which text counts toward that one call's context window?</strong> Pick one.</p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="You are right that the assistant may have seen many chats before. Hint: ask whether those chats were written into this call. The model sees only the tokens in the call, so chats it was not sent are invisible to it.">Every earlier chat the assistant has had with any student</button></li>
+    <li><button type="button" data-correct="true" data-why="The window holds input and output together: the instructions and question going in, and the reply coming out, all in one shared box. Nothing outside the call is visible.">The instructions and question sent in, plus the reply written</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that the manual matters for a good answer. Hint: how would the model read a file on a server? A file counts only if the program copies its text into the call. Sitting on a server, it is invisible.">The whole manual saved on the makerspace server, still unread</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that the question is part of the input. Hint: does the reply take up room too? The window counts input plus output, so the reply uses space in the same box as the question.">Only the question sent in, because the reply comes later</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 2. The window is everything the model can see in one call, input plus output. A past chat or a manual on a server is outside it unless the program puts its text in. The reply is inside it, because the model writes it into the same box.</p>
+  </details>
+</div>
+
+<!-- S2 Check: bigger window, smaller load (right option c) -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A vendor offers your team a model with a much bigger context window.</p>
+  <p>Your manuals run to hundreds of pages. Students ask one question at a time. The budget is small.</p>
+  <p><strong>Which design is best?</strong> Pick one.</p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="You are right that a big window could hold the manuals. Hint: what happens to the tokens you pay for on every question? Each request would send the whole pile, which costs more and lets recall drop as the pile grows.">Load every manual once, then answer all questions from it</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that the model has learned a lot in training. Hint: remember the chatbot that stated an outdated fact. Training cannot know your machines' settings, so the right passage has to be given to it.">Skip the manuals and trust what the model learned earlier</button></li>
+    <li><button type="button" data-correct="true" data-why="Fewer, better tokens keep each request cheap and keep the useful signal easy to find. A bigger window is room you may use, not a reason to fill it.">Keep sending only the few passages that each question needs</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that a bigger window changes what fits. Hint: reread how you are charged. You pay for the tokens you send, and requests over 200K tokens are charged at premium rates, so extra tokens are never free.">Use the larger window because extra tokens cost nothing more</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 3. Context is finite and has diminishing returns, so the aim is the smallest set of high-signal tokens. Loading everything wastes money on every request and buries the one page that matters. Skipping the manuals brings back the outdated-fact problem. Free extra tokens do not exist.</p>
+  </details>
+</div>
+
+<!-- S3 Check: the history is re-sent (right option a) -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>The booking request is on its third model call.</p>
+  <p>Earlier, the calendar tool and the training check each returned a result.</p>
+  <p><strong>What must the program put in this call so the model can use the calendar result?</strong> Pick one.</p>
+  <ul class="choices">
+    <li><button type="button" data-correct="true" data-why="Every call starts blank, so the program re-sends the history each time: the question, the earlier messages and every tool result so far. That is also why each step is bigger than the last.">The question plus the earlier messages and both tool results</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that the newest result matters most. Hint: what happened to the older results when the last call ended? The model keeps nothing between calls, so a result left out is simply unknown to it.">Just the newest tool result, since the model kept others</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that the question must be in every call. Hint: can the model run the calendar tool by itself? It can only ask. Without the result in the call it has nothing to read, and it would just ask again.">Just the student's question, since the model can check again</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that it would be convenient if the model held on to results. Hint: what does stateless mean here? The model stores nothing between calls, so the program has to carry the memory.">Nothing extra, since the model stores each result by itself</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 1. Each call is stateless: the model starts blank and sees only what the program sends. The program holds the history and re-sends it, so the calendar result is in the call only because the program put it there. The other options all assume the model remembers on its own.</p>
+  </details>
+</div>
+
+<!-- S4 Check: the memory tool (right option d) -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>Your assistant uses a memory tool to keep notes about students.</p>
+  <p>A teammate describes how it works, and you need to spot the accurate description.</p>
+  <p><strong>Which sentence about the memory tool is accurate?</strong> Pick one.</p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="You are right that the notes are meant to outlast one session. Hint: where does the model run, and what does it hold after a call ends? Nothing. The files live in storage your app provides, not inside the model.">The model keeps the files inside itself between every session</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that someone has to store the files. Hint: who builds the tool? You do. The memory tool lets the model read and write files, but your app implements the storage on its own infrastructure.">The provider stores the files for you with no setup</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that the model decides when to use a tool. Hint: look at the word automatically. Notes exist only if someone built the tool, and the model has to choose to call it.">The model saves a note automatically whenever anything important appears</button></li>
+    <li><button type="button" data-correct="true" data-why="The model only asks, through tool calls, to read and write files in a memory folder. Your app does the actual storing, which is why notes survive a session that ends.">The model requests reads and writes; your app stores files</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 4. The model asks and the app stores. The model holds nothing between sessions, the provider does not store the files for you, and nothing is saved unless the tool exists and the model calls it.</p>
+  </details>
+</div>
+
+<!-- S5 Check: who runs the search (right option b) -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A student asks about cutting 3 mm acrylic.</p>
+  <p>The model outputs a tool call: <code>search_manual("acrylic 3 mm power")</code>.</p>
+  <p><strong>Who runs the search, and where do the top chunks go?</strong> Pick one.</p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="You are right that the model started the request. Hint: can it run code on its own? It can only ask. If no results were sent back, it would never see the passages it needs.">The model runs it from memory; no results get sent back</button></li>
+    <li><button type="button" data-correct="true" data-why="Your tool code does the searching and returns the best few chunks. Those chunks enter the next call's history, so the model can finally read them. The model only asks.">Your tool code runs it; top chunks enter the next call</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that the answer comes from the manual in the end. Hint: how does text reach the model? Only through the call. It cannot open files itself, so something has to fetch them and send them in.">The model opens the manual files itself and reads them directly</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that training gives the model its general skill. Hint: when does the student's question exist? Only now, long after training, and the manual chunks are chosen for it at request time.">The search happens during training, so the chunks are already learned</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 2. Retrieval is a tool call. The model asks, the program runs the search, and the top chunks come back as a tool result in the next call. The model cannot search or open files on its own, and training happened before the question existed.</p>
+  </details>
+</div>
+
+<!-- S6 Check: finding the right chunk (right option c) -->
+<div class="check" data-check>
+  <span class="label">Check yourself</span>
+  <p>A student types: <em>F-19 blinking</em>. That error code is made up, for example.</p>
+  <p>Another student asks, in plain words, why the machine stops mid-cut.</p>
+  <p><strong>Which search approach fits both students best?</strong> Pick one.</p>
+  <ul class="choices">
+    <li><button type="button" data-correct="false" data-why="You are right that meaning matching handles plain-words questions well. Hint: what would it do with a code like F-19? Exact codes are where keyword matching earns its place, so dropping it loses them.">Meaning matching only, because exact codes are almost never needed</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that chunk size can matter. Hint: does a smaller piece know which machine it came from? Chunks lose their surroundings, and size alone does not fix how they are matched.">Smaller chunks only, because shorter pieces are easier to find</button></li>
+    <li><button type="button" data-correct="true" data-why="Keyword matching catches exact words such as an error code. Meaning matching catches a question phrased differently from the manual. Using both covers both students.">Keyword matching for exact codes, meaning matching for rephrased questions</button></li>
+    <li><button type="button" data-correct="false" data-why="You are right that exact codes need keyword matching. Hint: does every student type the manual's own words? Many will not, and keywords alone miss a question that means the same thing in other words.">Keyword matching only, because rephrased questions rarely happen in practice</button></li>
+  </ul>
+  <p class="feedback" aria-live="polite"></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Option 3. The two kinds of match cover different failures: keywords find exact codes, meaning finds rephrased questions. Each alone misses one student. Chunk size is a separate matter, because a chunk can lose its surroundings however you cut it.</p>
+  </details>
+</div>
+
+<!-- S7 Worked example: sort it into places -->
+<div class="box worked">
+  <span class="label">Worked example</span>
+  <p>A student says: <em>"Book the laser cutter Friday at 2 for my acrylic job."</em></p>
+  <p>For each piece of information, ask two questions. How long does it need to live? How big is it? Then pick a place.</p>
+  <ol>
+    <li><strong>Her question and the calendar result.</strong> Place: in context for this request. They are needed for the next few calls only, then they can be dropped or compacted.</li>
+    <li><strong>Her laser training status.</strong> Place: a saved note, read at the start. It is small and it stays true across visits, and each new session starts blank.</li>
+    <li><strong>The manual page on acrylic settings.</strong> Place: fetched from the manual. Only the top few chunks are needed, and only for this question.</li>
+    <li><strong>The full manual.</strong> Place: never loaded. It is huge, and almost all of it is irrelevant to this request.</li>
+    <li><strong>Next Friday's calendar.</strong> Place: looked up live by a tool. It changes often, so a saved copy would go stale.</li>
+    <li><strong>Her preference for evenings.</strong> Place: a note. It is small and durable, and it helps on later visits.</li>
+  </ol>
+</div>
+
+<!-- S7 Cost question: asked before the sort so the table can close the section -->
+<div class="check">
+  <span class="label">Quick cost check</span>
+  <p>Three ways to answer the acrylic question:</p>
+  <ul>
+    <li>Load the whole manual into every request.</li>
+    <li>Retrieve the top three chunks for each request.</li>
+    <li>Keep every earlier tool result in every later call.</li>
+  </ul>
+  <p><strong>Which keeps each request's token count smallest, and why?</strong></p>
+  <p><em>Answer with one choice and one sentence.</em></p>
+  <details>
+    <summary>Show the answer</summary>
+    <p>Retrieving the top three chunks. Only a few passages enter the call, so you pay for few tokens, and the useful passage is not buried. Loading the whole manual sends the most tokens every time. Keeping every old tool result also makes each call bigger than the last, which is the growth that compaction exists to trim. This is how the small budget stays small.</p>
+  </details>
+</div>
+
+<!-- S7 Faded practice: 3D printer, blank table to fill, filled version on demand -->
+<div class="check">
+  <span class="label">Your turn: the 3D printer</span>
+  <p>A student asks the assistant: <em>"My print is warping. What do I change?"</em></p>
+  <p>Sort the five items below. The first row is done for you.</p>
+  <p>For each of the other four, pick one place and write one sentence of reason, based on how long it lives and how big it is.</p>
+  <p>The four places are:</p>
+  <ul>
+    <li>In context for this request</li>
+    <li>Saved as a note</li>
+    <li>Fetched from the manual</li>
+    <li>Looked up live by a tool</li>
+  </ul>
+  <p><em>Fill the table on screen by clicking a cell, or copy it on paper.</em></p>
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Place (pick one)</th><th>Reason (one sentence)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Her question: "my print is warping, what do I change?"</td>
+        <td>In context for this request</td>
+        <td>It is small and needed only for this request.</td>
+      </tr>
+      <tr>
+        <td>The printer manual's troubleshooting section</td>
+        <td contenteditable="true" aria-label="Place for the troubleshooting section" style="height:3.5rem; border:1px dashed var(--rule);"></td>
+        <td contenteditable="true" aria-label="Reason for the troubleshooting section" style="height:3.5rem; border:1px dashed var(--rule);"></td>
+      </tr>
+      <tr>
+        <td>She finished 3D printer training on a certain date</td>
+        <td contenteditable="true" aria-label="Place for the training date" style="height:3.5rem; border:1px dashed var(--rule);"></td>
+        <td contenteditable="true" aria-label="Reason for the training date" style="height:3.5rem; border:1px dashed var(--rule);"></td>
+      </tr>
+      <tr>
+        <td>The printer's open slots tomorrow</td>
+        <td contenteditable="true" aria-label="Place for the open slots" style="height:3.5rem; border:1px dashed var(--rule);"></td>
+        <td contenteditable="true" aria-label="Reason for the open slots" style="height:3.5rem; border:1px dashed var(--rule);"></td>
+      </tr>
+      <tr>
+        <td>Tool results from this request's earlier steps</td>
+        <td contenteditable="true" aria-label="Place for the earlier tool results" style="height:3.5rem; border:1px dashed var(--rule);"></td>
+        <td contenteditable="true" aria-label="Reason for the earlier tool results" style="height:3.5rem; border:1px dashed var(--rule);"></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Hint if you are stuck: ask whether it changes often, whether it matters after today, and whether you need all of it or only a few pieces.</p>
+  <details>
+    <summary>Show a filled table</summary>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Place</th><th>Reason</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Her question about warping</td>
+          <td>In context for this request</td>
+          <td>It is small and needed only for this request.</td>
+        </tr>
+        <tr>
+          <td>The printer manual's troubleshooting section</td>
+          <td>Fetched from the manual</td>
+          <td>It is long, but only the top few chunks about warping are needed, so fetch those and never load the rest.</td>
+        </tr>
+        <tr>
+          <td>She finished 3D printer training on a certain date</td>
+          <td>Saved as a note</td>
+          <td>It is small and stays true, and the next session starts blank, so it must be saved and read back.</td>
+        </tr>
+        <tr>
+          <td>The printer's open slots tomorrow</td>
+          <td>Looked up live by a tool</td>
+          <td>It changes often, so a saved copy would go stale.</td>
+        </tr>
+        <tr>
+          <td>Tool results from this request's earlier steps</td>
+          <td>In context for this request</td>
+          <td>The program re-sends them for the next calls, and they can be dropped or compacted once the request ends.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>If your places differ, check the reason. The training date as a context-only item would vanish at the end of the request, and the open slots as a note would be out of date by tomorrow. Those two are the common slips.</p>
+  </details>
+</div>

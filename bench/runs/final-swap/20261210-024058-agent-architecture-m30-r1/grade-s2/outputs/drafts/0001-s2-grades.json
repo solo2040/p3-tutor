@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Nice, that's it! The loop of the model picking an action, the program running it and the result coming back is what makes something an agent. A longer prompt or a bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Spot on. The model only writes a structured request naming check_calendar with the laser cutter and tomorrow's date. The program around it does the actual calling, which is a handy thing to hold onto for the next question too."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Good instinct that the bug is fixable, but here's a hint: look at what the agent has done for 40 steps, and ask whether step 41 would look any different. It's repeating the same edit and getting the same failing test, so running longer adds nothing, and nothing in the loop would ever end it. The best safeguard is a stopping condition like a step limit (b) that ends the loop and reports back to a person. Thinking it will get there eventually is a tempting idea, but every agent needs a way to stop."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "You got the right number, and your count is right: three tool requests plus the final answer makes 4 calls. One thing is off, though. Think about who actually runs check_calendar, and whether the model is able to. It isn't: the model only asks for each tool, and the program runs it and sends the result back. So the model is called once for the question and once for each of the three results, which is how you get 4."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, you have both halves: the result goes back in as the model's next input, and that's so the model can decide its next step. The group chat comparison works well, with the tool result as the reply and the model taking its next turn with it in view."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're on the right track that the model never needs to see the code, and the name does give a clue. Here's a hint: what if two tools had names that sounded alike, or a name that misled? The model also gets a description of what each tool does and the parameters it takes, and it picks the tool whose description fits the request. So the name is only part of what it reads."
+    }
+  ],
+  "summary": "You've got the core loop down, and you spotted that the model only requests a tool while the program acts on it. You also explained how results feed back in. Two things to work on. First, every agent needs a stopping condition, since more steps won't fix a loop that repeats itself. Second, the model picks tools from their full descriptions, not just their names. A good next step is to sketch the makerspace assistant's check_calendar description (what it does, what parameters it takes) and say where a step limit would go in its loop."
+}
